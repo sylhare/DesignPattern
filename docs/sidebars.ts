@@ -193,7 +193,7 @@ const sidebars: SidebarsConfig = {
         description: 'Compound real-world patterns: Order Fulfillment Engine, Processing Pipelines, and Event-Driven systems.',
         slug: '/category/pattern-synergies',
       },
-      items: [],
+      items: ['synergies/order-fulfillment-engine'],
     },
     {
       type: 'category',

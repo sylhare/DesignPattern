@@ -1,3 +1,5 @@
+pub mod synergies;
+
 pub fn greeting() -> &'static str {
     "Design Patterns in Rust"
 }
