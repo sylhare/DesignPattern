@@ -25,7 +25,7 @@ const sidebars: SidebarsConfig = {
             title: 'SOLID Principles',
             slug: '/category/solid-principles',
           },
-          items: [],
+          items: ['principles/solid'],
         },
         {
           type: 'category',
@@ -35,7 +35,7 @@ const sidebars: SidebarsConfig = {
             title: 'Law of Demeter',
             slug: '/category/law-of-demeter',
           },
-          items: [],
+          items: ['principles/law-of-demeter'],
         },
         {
           type: 'category',
@@ -45,7 +45,7 @@ const sidebars: SidebarsConfig = {
             title: 'Code Reduction',
             slug: '/category/code-reduction',
           },
-          items: [],
+          items: ['principles/code-reduction-yagni'],
         },
       ],
     },
@@ -213,7 +213,7 @@ const sidebars: SidebarsConfig = {
             title: 'Hexagonal Architecture',
             slug: '/category/hexagonal-architecture',
           },
-          items: [],
+          items: ['architectures/hexagonal-ports-adapters'],
         },
         {
           type: 'category',
@@ -223,7 +223,7 @@ const sidebars: SidebarsConfig = {
             title: 'MVC Architecture',
             slug: '/category/mvc-architecture',
           },
-          items: [],
+          items: ['architectures/mvc'],
         },
         {
           type: 'category',
@@ -233,7 +233,7 @@ const sidebars: SidebarsConfig = {
             title: 'Domain-Driven Design',
             slug: '/category/ddd-architecture',
           },
-          items: [],
+          items: ['architectures/ddd-sample-slice'],
         },
       ],
     },
