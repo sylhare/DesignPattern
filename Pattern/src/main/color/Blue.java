@@ -1,7 +1,7 @@
 package main.color;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class Blue extends Color implements Paint {
 

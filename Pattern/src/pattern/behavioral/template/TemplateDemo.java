@@ -1,7 +1,7 @@
 package pattern.behavioral.template;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class TemplateDemo {
 

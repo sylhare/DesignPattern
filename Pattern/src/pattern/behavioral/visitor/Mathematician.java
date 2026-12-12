@@ -5,7 +5,7 @@ import main.shape.Rectangle;
 import main.shape.Square;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  * Implementation of the MathVisitor interface
  */
 public class Mathematician implements MathVisitor{

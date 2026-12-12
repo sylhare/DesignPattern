@@ -4,7 +4,7 @@ import main.shape.*;
 import main.color.*;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  *
  * Create Factory classes extending AbstractFactory to generate object of concrete class based on given information.
  */

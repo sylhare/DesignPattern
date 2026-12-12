@@ -1,7 +1,7 @@
 package pattern.behavioral.strategy;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class Context {
     private Strategy strategy;

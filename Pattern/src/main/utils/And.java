@@ -7,7 +7,7 @@ import pattern.structural.filter.Criteria;
 import java.util.List;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class And implements Criteria, Expression {
     private Criteria criteriaOne;

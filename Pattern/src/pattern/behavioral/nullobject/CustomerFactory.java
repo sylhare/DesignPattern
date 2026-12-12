@@ -3,7 +3,7 @@ package pattern.behavioral.nullobject;
 import main.people.User;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class CustomerFactory {
 

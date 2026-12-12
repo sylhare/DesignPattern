@@ -4,7 +4,7 @@ import main.color.Paint;
 import main.shape.Draw;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  * https://www.tutorialspoint.com/design_pattern/abstract_factory_pattern.htm
  */
 public class AbstractFactoryDemo{

@@ -1,7 +1,7 @@
 package pattern.structural.bridge;
 
 /**
- * Created by sylhare in 2017
+ * Created by Developer in 2017
  *
  * concrete bridge implementer classes implementing the CircleAPI interface.
  */

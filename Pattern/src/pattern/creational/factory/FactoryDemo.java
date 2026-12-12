@@ -3,7 +3,7 @@ package pattern.creational.factory;
 import main.shape.Draw;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  * https://www.tutorialspoint.com/design_pattern/factory_pattern.htm
  */
 public class FactoryDemo {

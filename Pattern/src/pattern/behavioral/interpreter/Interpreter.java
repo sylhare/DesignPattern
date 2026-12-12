@@ -1,7 +1,7 @@
 package pattern.behavioral.interpreter;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class Interpreter implements Expression{
     private String data;

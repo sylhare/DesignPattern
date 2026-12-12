@@ -4,7 +4,7 @@ import pattern.behavioral.visitor.GeometricElements;
 import pattern.behavioral.visitor.MathVisitor;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class Rectangle extends Shape implements Draw, GeometricElements {
 

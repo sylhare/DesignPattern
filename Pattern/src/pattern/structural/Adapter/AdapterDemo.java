@@ -1,7 +1,7 @@
 package pattern.structural.adapter;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  * https://www.tutorialspoint.com/design_pattern/adapter_pattern.htm
  */
 public class AdapterDemo {

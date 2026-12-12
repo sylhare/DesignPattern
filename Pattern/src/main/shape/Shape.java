@@ -4,7 +4,7 @@ import pattern.creational.builder.*;
 import pattern.structural.bridge.CircleAPI;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public abstract class Shape implements Item, Cloneable {
     private String id;

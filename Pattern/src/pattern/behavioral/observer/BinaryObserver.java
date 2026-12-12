@@ -3,7 +3,7 @@ package pattern.behavioral.observer;
 import main.people.Subject;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class BinaryObserver extends Observer {
 

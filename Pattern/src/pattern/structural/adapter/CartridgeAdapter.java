@@ -1,7 +1,7 @@
 package pattern.structural.adapter;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  * The Cartridge adapter does not require to implement or adapt everything from the Cartridge Class
  */
 public class CartridgeAdapter implements GamePlayer {

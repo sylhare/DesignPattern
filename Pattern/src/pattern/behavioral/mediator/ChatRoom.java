@@ -4,7 +4,7 @@ import main.people.User;
 
 import java.util.Date;
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class ChatRoom {
     public static void showMessage(User user, String message){

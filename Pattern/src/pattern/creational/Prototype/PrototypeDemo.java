@@ -3,7 +3,7 @@ package pattern.creational.Prototype;
 import main.shape.Shape;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class PrototypeDemo {
     public static void demo(){

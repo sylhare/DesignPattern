@@ -5,7 +5,7 @@ import main.shape.Circle;
 import pattern.creational.factory.ShapeFactory;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class FlyweightDemo {
     private static final Color colors[] = {new Blue(), new Green(), new Red()};

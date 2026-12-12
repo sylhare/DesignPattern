@@ -1,7 +1,7 @@
 package pattern.creational.singleton;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class SingletonDemo {
     public static void demo() {

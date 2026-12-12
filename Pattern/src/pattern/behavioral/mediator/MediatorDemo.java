@@ -3,7 +3,7 @@ package pattern.behavioral.mediator;
 import main.people.User;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  * https://www.tutorialspoint.com/design_pattern/mediator_pattern.htm
  */
 public class MediatorDemo {

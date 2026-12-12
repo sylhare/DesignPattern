@@ -3,7 +3,7 @@ package pattern.behavioral.memento;
 import main.people.Subject;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  * https://www.tutorialspoint.com/design_pattern/memento_pattern.htm
  */
 public class MementoDemo {

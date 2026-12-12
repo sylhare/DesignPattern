@@ -1,7 +1,7 @@
 package pattern.behavioral.chain;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public abstract class AbstractLogger {
     public static int INFO = 1;

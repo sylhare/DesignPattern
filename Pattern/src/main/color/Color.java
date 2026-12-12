@@ -5,7 +5,7 @@ import pattern.creational.builder.Item;
 import pattern.creational.builder.Packing;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public abstract class Color implements Item {
 

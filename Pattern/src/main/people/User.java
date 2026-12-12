@@ -4,7 +4,7 @@ import pattern.behavioral.mediator.ChatRoom;
 import pattern.behavioral.nullobject.AbstractCustomer;
 
 /**
- * Created by sylhare in 2017.
+ * Created by Developer in 2017.
  */
 public class User extends AbstractCustomer {
     private String name;
