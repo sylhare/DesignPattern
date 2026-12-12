@@ -1,0 +1,254 @@
+import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+
+const sidebars: SidebarsConfig = {
+  tutorialSidebar: [
+    {
+      type: 'doc',
+      id: 'intro',
+      label: 'Introduction',
+    },
+    {
+      type: 'category',
+      label: '1. Core Principles',
+      link: {
+        type: 'generated-index',
+        title: 'Core Principles',
+        description: 'Foundational design principles: SOLID, Law of Demeter, and Code Reduction.',
+        slug: '/category/core-principles',
+      },
+      items: [
+        {
+          type: 'category',
+          label: 'SOLID Principles',
+          link: {
+            type: 'generated-index',
+            title: 'SOLID Principles',
+            slug: '/category/solid-principles',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Law of Demeter',
+          link: {
+            type: 'generated-index',
+            title: 'Law of Demeter',
+            slug: '/category/law-of-demeter',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Code Reduction',
+          link: {
+            type: 'generated-index',
+            title: 'Code Reduction',
+            slug: '/category/code-reduction',
+          },
+          items: [],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: '2. GoF Design Patterns',
+      link: {
+        type: 'generated-index',
+        title: 'GoF Design Patterns',
+        description: 'Classic Gang of Four (GoF) patterns categorized by Creational, Structural, and Behavioral scopes.',
+        slug: '/category/gof-design-patterns',
+      },
+      items: [
+        {
+          type: 'category',
+          label: 'Creational Patterns',
+          link: {
+            type: 'generated-index',
+            title: 'Creational Patterns',
+            slug: '/category/creational-patterns',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Structural Patterns',
+          link: {
+            type: 'generated-index',
+            title: 'Structural Patterns',
+            slug: '/category/structural-patterns',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Behavioral Patterns',
+          link: {
+            type: 'generated-index',
+            title: 'Behavioral Patterns',
+            slug: '/category/behavioral-patterns',
+          },
+          items: [],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: '3. Concurrency Patterns',
+      link: {
+        type: 'generated-index',
+        title: 'Concurrency Patterns',
+        description: 'Thread safety, async/await, worker pools, reactive streams, and actors across polyglot runtimes.',
+        slug: '/category/concurrency-patterns',
+      },
+      items: [],
+    },
+    {
+      type: 'category',
+      label: '4. Idiomatic Language Patterns',
+      link: {
+        type: 'generated-index',
+        title: 'Idiomatic Language Patterns',
+        description: 'Language-specific idioms and paradigms across TypeScript, React, Go, Java, Kotlin, Rust, and Python.',
+        slug: '/category/idiomatic-language-patterns',
+      },
+      items: [
+        {
+          type: 'category',
+          label: 'TypeScript',
+          link: {
+            type: 'generated-index',
+            title: 'TypeScript Idiomatic Patterns',
+            slug: '/category/idioms-typescript',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'React',
+          link: {
+            type: 'generated-index',
+            title: 'React Design Patterns',
+            slug: '/category/idioms-react',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Go',
+          link: {
+            type: 'generated-index',
+            title: 'Go Idiomatic Patterns',
+            slug: '/category/idioms-go',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Java',
+          link: {
+            type: 'generated-index',
+            title: 'Java Modern Patterns',
+            slug: '/category/idioms-java',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Kotlin',
+          link: {
+            type: 'generated-index',
+            title: 'Kotlin Idiomatic Patterns',
+            slug: '/category/idioms-kotlin',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Rust',
+          link: {
+            type: 'generated-index',
+            title: 'Rust Idiomatic Patterns',
+            slug: '/category/idioms-rust',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Python',
+          link: {
+            type: 'generated-index',
+            title: 'Python Idiomatic Patterns',
+            slug: '/category/idioms-python',
+          },
+          items: [],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: '5. Pattern Synergies',
+      link: {
+        type: 'generated-index',
+        title: 'Pattern Synergies',
+        description: 'Compound real-world patterns: Order Fulfillment Engine, Processing Pipelines, and Event-Driven systems.',
+        slug: '/category/pattern-synergies',
+      },
+      items: [],
+    },
+    {
+      type: 'category',
+      label: '6. Architectural Layouts',
+      link: {
+        type: 'generated-index',
+        title: 'Architectural Layouts',
+        description: 'System architectural patterns: Hexagonal (Ports & Adapters), MVC, and Domain-Driven Design (DDD).',
+        slug: '/category/architectural-layouts',
+      },
+      items: [
+        {
+          type: 'category',
+          label: 'Hexagonal Architecture',
+          link: {
+            type: 'generated-index',
+            title: 'Hexagonal Architecture',
+            slug: '/category/hexagonal-architecture',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Model-View-Controller (MVC)',
+          link: {
+            type: 'generated-index',
+            title: 'MVC Architecture',
+            slug: '/category/mvc-architecture',
+          },
+          items: [],
+        },
+        {
+          type: 'category',
+          label: 'Domain-Driven Design (DDD)',
+          link: {
+            type: 'generated-index',
+            title: 'Domain-Driven Design',
+            slug: '/category/ddd-architecture',
+          },
+          items: [],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: '7. AI Design Advisor',
+      link: {
+        type: 'generated-index',
+        title: 'AI Design Advisor',
+        description: 'Interactive decision tree and trade-off analyzer for design pattern selection.',
+        slug: '/category/ai-design-advisor',
+      },
+      items: [],
+    },
+  ],
+};
+
+export default sidebars;
