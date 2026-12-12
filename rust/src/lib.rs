@@ -1,3 +1,4 @@
+pub mod patterns;
 pub mod synergies;
 
 pub fn greeting() -> &'static str {

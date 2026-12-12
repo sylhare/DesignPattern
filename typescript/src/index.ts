@@ -19,3 +19,5 @@ export * from './synergies/order_fulfillment/order-commands.js';
 export * from './synergies/order_fulfillment/order-events.js';
 export * from './synergies/order_fulfillment/order-fulfillment-facade.js';
 
+export * from './patterns/index.js';
+
