@@ -1,11 +1,13 @@
 pub mod behavioral;
 pub mod concurrency;
 pub mod creational;
+pub mod idiomatic;
 pub mod structural;
 
 pub use behavioral::*;
 pub use concurrency::*;
 pub use creational::*;
+pub use idiomatic::*;
 pub use structural::*;
 
 #[cfg(test)]

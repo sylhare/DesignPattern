@@ -152,7 +152,7 @@ const sidebars: SidebarsConfig = {
             title: 'TypeScript Idiomatic Patterns',
             slug: '/category/idioms-typescript',
           },
-          items: [],
+          items: ['idiomatic/typescript'],
         },
         {
           type: 'category',
@@ -162,7 +162,7 @@ const sidebars: SidebarsConfig = {
             title: 'React Design Patterns',
             slug: '/category/idioms-react',
           },
-          items: [],
+          items: ['idiomatic/react'],
         },
         {
           type: 'category',
@@ -172,7 +172,7 @@ const sidebars: SidebarsConfig = {
             title: 'Go Idiomatic Patterns',
             slug: '/category/idioms-go',
           },
-          items: [],
+          items: ['idiomatic/go'],
         },
         {
           type: 'category',
@@ -182,7 +182,7 @@ const sidebars: SidebarsConfig = {
             title: 'Java Modern Patterns',
             slug: '/category/idioms-java',
           },
-          items: [],
+          items: ['idiomatic/java'],
         },
         {
           type: 'category',
@@ -192,7 +192,7 @@ const sidebars: SidebarsConfig = {
             title: 'Kotlin Idiomatic Patterns',
             slug: '/category/idioms-kotlin',
           },
-          items: [],
+          items: ['idiomatic/kotlin'],
         },
         {
           type: 'category',
@@ -202,7 +202,7 @@ const sidebars: SidebarsConfig = {
             title: 'Rust Idiomatic Patterns',
             slug: '/category/idioms-rust',
           },
-          items: [],
+          items: ['idiomatic/rust'],
         },
         {
           type: 'category',
@@ -212,7 +212,7 @@ const sidebars: SidebarsConfig = {
             title: 'Python Idiomatic Patterns',
             slug: '/category/idioms-python',
           },
-          items: [],
+          items: ['idiomatic/python'],
         },
       ],
     },
