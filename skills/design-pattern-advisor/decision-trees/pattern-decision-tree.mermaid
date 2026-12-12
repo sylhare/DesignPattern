@@ -1,0 +1,50 @@
+flowchart TD
+    Start([What is your core design challenge?]) --> Cat{Categorize Challenge}
+
+    %% Main Branches
+    Cat -->|Object Creation & Setup| Creational[Creational Patterns]
+    Cat -->|Class/Object Assembly & Interfaces| Structural[Structural Patterns]
+    Cat -->|Algorithms, Communication & State| Behavioral[Behavioral Patterns]
+    Cat -->|Thread Safety, Tasks & Streams| Concurrency[Concurrency Patterns]
+
+    %% Creational Branch
+    Creational --> C1{Creation Challenge}
+    C1 -->|Multi-step setup or >4 constructor params| Builder["<b>Builder Pattern</b><br/>Fluent step-by-step assembly; enforces invariants"]
+    C1 -->|Decouple client from concrete classes| C2{Single product or family?}
+    C2 -->|Single product type / subclass decides| FactoryMethod["<b>Factory Method</b><br/>Subclasses or registries instantiate concrete product"]
+    C2 -->|Family of related / dependent products| AbstractFactory["<b>Abstract Factory</b><br/>Creates families of compatible objects without concrete names"]
+    C1 -->|Expensive initialization / clone runtime state| Prototype["<b>Prototype Pattern</b><br/>Clone pre-configured existing instance"]
+    C1 -->|Single global instance required| C3{Strict requirement?}
+    C3 -->|Modern clean architecture| DI["<b>Dependency Injection (DI)</b><br/>Scoped or singleton lifecycle managed by container"]
+    C3 -->|Legacy / standalone utility| Singleton["<b>Singleton (Thread-Safe)</b><br/>Private constructor with OnceLock / Double-Checked lock"]
+
+    %% Structural Branch
+    Structural --> S1{Structural Challenge}
+    S1 -->|Incompatible interface needs to work with client| Adapter["<b>Adapter Pattern</b><br/>Wraps incompatible adaptee in expected interface"]
+    S1 -->|Add responsibilities dynamically without subclassing| Decorator["<b>Decorator Pattern</b><br/>Wraps component with identical interface; stacks behaviors"]
+    S1 -->|Simplify complex subsystem behind clean API| Facade["<b>Facade Pattern</b><br/>High-level entry point delegating to internal subsystem"]
+    S1 -->|Tree hierarchy; treat leaf and container uniformly| Composite["<b>Composite Pattern</b><br/>Recursive tree traversal with uniform component interface"]
+    S1 -->|Decouple abstraction from implementation| Bridge["<b>Bridge Pattern</b><br/>Separates orthogonal axes of variation via composition"]
+    S1 -->|Millions of tiny objects causing memory bloat| Flyweight["<b>Flyweight Pattern</b><br/>Share intrinsic immutable state; pass extrinsic context"]
+    S1 -->|Access control, lazy initialization, caching or remote| Proxy["<b>Proxy Pattern</b><br/>Surrogate object controlling access to real subject"]
+
+    %% Behavioral Branch
+    Behavioral --> B1{Behavioral Challenge}
+    B1 -->|Multiple algorithm variants / switch statement| Strategy["<b>Strategy Pattern</b><br/>Encapsulates interchangeable algorithms in swappable classes"]
+    B1 -->|Object behavior changes as internal state alters| State["<b>State Pattern</b><br/>Encapsulate state-specific behavior in state objects"]
+    B1 -->|Queue, log, schedule or undo/redo actions| Command["<b>Command Pattern</b><br/>Encapsulate request as object with execute and undo methods"]
+    B1 -->|1-to-many change notification; decouple publisher| Observer["<b>Observer / Pub-Sub</b><br/>Subject broadcasts state changes to registered listeners"]
+    B1 -->|Sequence of potential handlers / validation pipeline| CoR["<b>Chain of Responsibility</b><br/>Pass request along chain until a handler processes it"]
+    B1 -->|Chaotic many-to-many peer communication| Mediator["<b>Mediator Pattern</b><br/>Central coordinator handles communication between colleagues"]
+    B1 -->|Invariant workflow skeleton with customizable steps| TemplateMethod["<b>Template Method</b><br/>Base class defines algorithm skeleton; subclasses hook steps"]
+    B1 -->|New operations on heterogeneous class structures| Visitor["<b>Visitor Pattern</b><br/>Double dispatch routes operations without modifying classes"]
+    B1 -->|Traverse collection without exposing representation| Iterator["<b>Iterator Pattern</b><br/>Sequential access abstraction (or language built-in generators)"]
+    B1 -->|Capture & restore state without breaking encapsulation| Memento["<b>Memento Pattern</b><br/>Originator saves and restores state snapshots via Caretaker"]
+
+    %% Concurrency Branch
+    Concurrency --> CC1{Concurrency Challenge}
+    CC1 -->|Limit concurrent execution of flood of tasks| WorkerPool["<b>Worker Pool</b><br/>Fixed pool of worker threads/goroutines consuming from queue"]
+    CC1 -->|Frequent concurrent reads, rare atomic writes| RWLock["<b>Read-Write Lock</b><br/>Shared read access, exclusive write lock"]
+    CC1 -->|Staged streaming data transformation pipeline| Pipeline["<b>Pipeline / Channel Pattern</b><br/>Asynchronous stages connected by buffered channels"]
+    CC1 -->|Autonomous state machine processing async messages| Actor["<b>Active Object / Actor</b><br/>Private queue and single execution thread eliminate locks"]
+    CC1 -->|Thread-safe one-time initialization| OnceInit["<b>Once / Double-Checked Lock</b><br/>Thread-safe lazy initialization with minimal lock overhead"]

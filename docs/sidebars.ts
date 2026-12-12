@@ -246,7 +246,10 @@ const sidebars: SidebarsConfig = {
         description: 'Interactive decision tree and trade-off analyzer for design pattern selection.',
         slug: '/category/ai-design-advisor',
       },
-      items: [],
+      items: [
+        'advisor-skill/index',
+        'advisor-skill/smell-to-pattern-matrix',
+      ],
     },
   ],
 };

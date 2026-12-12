@@ -1,0 +1,29 @@
+flowchart TD
+    Start([System Architecture Decision: Where to begin?]) --> Q1{What is the primary nature of the application?}
+
+    %% Branch 1: Simple CRUD
+    Q1 -->|Simple CRUD, reporting or script| CRUD{Does it have complex business rules?}
+    CRUD -->|No: Straightforward data pass-through| Layered["<b>Minimal Layered / Transaction Script</b><br/>Controller -> Service -> Repository / ORM<br/><i>Warning: Do not over-architect with DDD or Hexagonal!</i>"]
+    CRUD -->|Yes: Growing business logic| Transition["<b>Transition toward Hexagonal Ports & Adapters</b><br/>Isolate growing domain logic before coupling deeper"]
+
+    %% Branch 2: Web UI / SSR
+    Q1 -->|Server-rendered UI / Traditional Web App| MVC_Branch{Is UI logic tied directly to server routes?}
+    MVC_Branch -->|Yes: Server templates, form posts| MVC["<b>Model-View-Controller (MVC)</b><br/>Model: Domain/Data<br/>View: Rendered Templates<br/>Controller: HTTP routing and input handling"]
+    MVC_Branch -->|No: Decoupled Single-Page App / Mobile Backend| API_Backend[REST / GraphQL API Backend]
+    API_Backend --> Q2{Evaluate Domain Complexity}
+
+    %% Branch 3: API & Enterprise Backend
+    Q1 -->|Enterprise Service, Microservice, or API Core| Q2
+
+    %% Domain Complexity Branch
+    Q2 -->|Low to Moderate: Standard services and workflows| Hex_Check{Is testability and swappable persistence critical?}
+    Hex_Check -->|Yes: Need 100% in-memory testing without DB/network| Hexagonal["<b>Hexagonal Architecture (Ports & Adapters)</b><br/>• Core Domain in center (pure logic)<br/>• Driving Ports: Inbound Use Cases<br/>• Driven Ports: Outbound Repositories/Gateways<br/>• Adapters: DB, HTTP, Messaging"]
+    Hex_Check -->|No: Standard framework conventions suffice| StandardLayered["<b>Three-Tier Layered Architecture</b><br/>API -> Service Layer -> Persistence Layer"]
+
+    Q2 -->|High: Rich business invariants, domain events, ubiquitous language| DDD_Check{Team scale & bounded contexts?}
+    DDD_Check -->|Single team, monolithic domain core| DDDTactical["<b>Tactical Domain-Driven Design (DDD)</b><br/>• Entities (Identity)<br/>• Value Objects (Immutability)<br/>• Aggregates (Consistency boundary)<br/>• Domain Repositories & Domain Events"]
+    DDD_Check -->|Multiple teams, distinct subdomains, enterprise scale| DDDStrategic["<b>Strategic + Tactical DDD</b><br/>• Bounded Contexts & Context Mapping<br/>• Anti-Corruption Layers (ACL)<br/>• Microservices or Modular Monolith"]
+
+    %% Clean Architecture comparison
+    Hexagonal -.->|Strict enterprise multi-ring onion model| CleanArch["<b>Clean Architecture (Onion Rings)</b><br/>Concentric circles: Entities -> Use Cases -> Interface Adapters -> Frameworks.<br/>Strict inward Dependency Inversion Rule."]
+    DDDTactical -.->|Frequently composed with| Hexagonal
