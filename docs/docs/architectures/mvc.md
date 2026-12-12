@@ -5,6 +5,9 @@ sidebar_label: MVC Architecture
 description: Comprehensive breakdown of Model-View-Controller architecture, component responsibilities, data flow, and reference implementations.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Model-View-Controller (MVC)
 
 **Model-View-Controller (MVC)** is an architectural pattern that separates an interactive application into three interconnected components: **Model** (business logic and state), **View** (presentation format), and **Controller** (input handling and coordination).
@@ -17,6 +20,20 @@ flowchart TD
     Controller -->|Selects view & passes model| View
     View -->|4. Renders output / presentation| User
 ```
+
+---
+
+## Problems Solved & Intent
+
+In monolithic codebases, UI presentation code often gets tightly intertwined with database queries, business validations, and user input decoding. This produces:
+- **Spaghetti Code**: Changing a UI button or template inadvertently breaks underlying calculation logic.
+- **Zero Reusability**: Domain logic cannot be reused across different clients (web, mobile, CLI, automated tests).
+- **High Cognitive Load**: A single file handles rendering HTML/JSON, querying SQL, and validating form parameters.
+
+MVC solves these challenges by establishing strict separation of concerns:
+1. **Model** remains completely unaware of how its data is visually presented.
+2. **View** focuses strictly on presentation and layout without business logic ("Pure UI").
+3. **Controller** routes inputs to domain actions and selects the appropriate view.
 
 ---
 
@@ -45,13 +62,27 @@ flowchart TD
 
 ---
 
-## Reference Implementation (Python)
+## When to Use & When NOT to Use
 
-Below is the complete reference implementation from the repository showcasing clear decoupling between state (`TaskModel`), presentation (`TaskView`), and mediation (`TaskController`).
+### When to Use
+- **Interactive Applications**: Web applications, CLI tools, and desktop applications with distinct user interfaces and user actions.
+- **Multi-View Requirements**: Systems where the same underlying domain model must be rendered in multiple representations (e.g. HTML dashboard, JSON API, CSV export, CLI table).
+- **Team Specialization**: Teams where UI/frontend designers and backend engineers work concurrently on separate layers without merge conflicts.
 
-### 1. Model: Domain State & Business Rules
+### When NOT to Use
+- **Headless Backend Pipelines**: ETL jobs, streaming data pipelines, and message consumers with no presentation layer (prefer Hexagonal Architecture or Pipeline Pattern).
+- **Modern Component-Driven Web Frontends**: In modern React, Vue, or Svelte, state and rendering are composed via declarative functional components and hooks rather than classic server-side MVC controllers.
+
+---
+
+## Polyglot Reference Implementations
+
+<Tabs groupId="language">
+<TabItem value="python" label="Python" default>
+
 ```python
 from dataclasses import dataclass
+from typing import Sequence
 
 @dataclass
 class Task:
@@ -82,11 +113,6 @@ class TaskModel:
         task = self._tasks[task_id]
         task.completed = not task.completed
         return task
-```
-
-### 2. View: Pure Presentation Formatting
-```python
-from typing import Sequence
 
 class TaskView:
     def render_task_list(self, tasks: Sequence[Task]) -> str:
@@ -100,10 +126,7 @@ class TaskView:
 
     def render_error(self, error_message: str) -> str:
         return f"ERROR: {error_message}"
-```
 
-### 3. Controller: Orchestrating User Actions
-```python
 class TaskController:
     def __init__(self, model: TaskModel, view: TaskView) -> None:
         self._model = model
@@ -128,6 +151,86 @@ class TaskController:
         except KeyError as err:
             return self._view.render_error(str(err))
 ```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```typescript
+export interface Task {
+  id: number;
+  title: string;
+  completed: boolean;
+}
+
+export class TaskModel {
+  private tasks: Map<number, Task> = new Map();
+  private nextId = 1;
+
+  addTask(title: string): Task {
+    const cleaned = title.trim();
+    if (!cleaned) throw new Error('Task title cannot be empty.');
+    const task: Task = { id: this.nextId++, title: cleaned, completed: false };
+    this.tasks.set(task.id, task);
+    return task;
+  }
+
+  getAllTasks(): Task[] {
+    return Array.from(this.tasks.values());
+  }
+
+  toggleTask(taskId: number): Task {
+    const task = this.tasks.get(taskId);
+    if (!task) throw new Error(`Task with id ${taskId} not found.`);
+    task.completed = !task.completed;
+    return task;
+  }
+}
+
+export class TaskView {
+  renderTaskList(tasks: Task[]): string {
+    if (tasks.length === 0) return 'No tasks found.';
+    return tasks.map(t => `${t.id}. [${t.completed ? 'x' : ' '}] ${t.title}`).join('\n');
+  }
+
+  renderMessage(message: string): string {
+    return `SUCCESS: ${message}`;
+  }
+
+  renderError(error: string): string {
+    return `ERROR: ${error}`;
+  }
+}
+
+export class TaskController {
+  constructor(private model: TaskModel, private view: TaskView) {}
+
+  addTask(title: string): string {
+    try {
+      const task = this.model.addTask(title);
+      return this.view.renderMessage(`Added task '${task.title}' with ID ${task.id}`);
+    } catch (err: any) {
+      return this.view.renderError(err.message);
+    }
+  }
+
+  listTasks(): string {
+    return this.view.renderTaskList(this.model.getAllTasks());
+  }
+
+  toggleTask(taskId: number): string {
+    try {
+      const task = this.model.toggleTask(taskId);
+      const state = task.completed ? 'completed' : 'reopened';
+      return this.view.renderMessage(`Task ${task.id} marked as ${state}`);
+    } catch (err: any) {
+      return this.view.renderError(err.message);
+    }
+  }
+}
+```
+
+</TabItem>
+</Tabs>
 
 ---
 

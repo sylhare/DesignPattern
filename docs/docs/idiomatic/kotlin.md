@@ -97,6 +97,15 @@ class UserAccount(initialUsername: String, initialScore: Int = 0) {
 - **GoF Decorator / Proxy Pattern**: In Java, decorating an interface with 15 methods requires 15 forwarding methods. In Kotlin, `class MyDecorator(inner: Service) : Service by inner` delegates all 15 methods in a single line, allowing developers to override only the targeted operations.
 - **GoF Observer Pattern**: `Delegates.observable` eliminates the need to maintain observer registration lists, notify loops, and event payload classes for simple property monitoring.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Implementing Decorator, Proxy, or Adapter patterns without writing repetitive forwarding boilerplate.
+- Enforcing cross-cutting property semantics (e.g. lazy evaluation, change notifications, bounds clamping, vetoable mutations).
+
+#### When NOT to Use
+- Trivial classes where no decoration or delegation exists and simple private fields suffice.
+
 ---
 
 ## 2. Type-Safe DSL Builders
@@ -190,3 +199,12 @@ Lambdas with receiver give code blocks direct access to member functions of a ta
 
 ### Comparison to GoF Patterns
 - **GoF Builder Pattern**: Classic Builder builds a single flat product. A Kotlin Type-Safe DSL dynamically builds nested, tree-structured composite objects with native language syntax that looks like a declarative markup language while remaining strictly type-checked by the compiler.
+
+### When to Use & When NOT to Use
+
+#### When to Use
+- Declarative configuration trees, nested HTML/XML builders, UI layouts, and test assertion DSLs.
+- Multi-level hierarchical object graphs where nesting visually conveys ownership and parent-child relationships.
+
+#### When NOT to Use
+- Flat object construction where standard Kotlin data classes with default and named arguments are simpler and carry zero syntactic overhead.

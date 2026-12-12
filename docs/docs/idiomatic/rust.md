@@ -110,6 +110,15 @@ println!("{}", published.render());
 ### Comparison to GoF Patterns
 - **GoF State Pattern**: In GoF, a Context delegates to a polymorphic `State` interface, and invalid transitions throw runtime `IllegalStateException`. In Rust's Typestate, invalid transitions are rejected by the compiler. Because phantom markers are zero-sized types (ZST), there is zero memory or pointer-chasing overhead.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Multi-step entity lifecycles where operations are strictly illegal until prerequisites complete (e.g. `Draft -> UnderReview -> Published`, raw socket -> connected socket -> authenticated session).
+- Fluent builders that must guarantee mandatory configuration fields are populated before `.build()` is available.
+
+#### When NOT to Use
+- Highly cyclic or dynamic state machines where transitions bounce arbitrarily between states based on continuous external runtime inputs (prefer an `enum` with a transition function).
+
 ---
 
 ## 2. RAII Drop Guard Pattern
@@ -165,6 +174,15 @@ impl<'a> Drop for TransactionGuard<'a> {
 ### Comparison to GoF Patterns
 - **GoF Command / Memento Pattern**: GoF Command often includes an `undo()` method that must be manually invoked if an operation fails midway through execution. An RAII guard automatically rolls back state or releases locks if early return occurs, preventing resource leaks by design.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Managing scoped resources that require deterministic cleanup (e.g. database transactions, mutex locks, temporary directory cleanup).
+- Guaranteeing rollback or audit logging on error, early return, or thread panic.
+
+#### When NOT to Use
+- Operations requiring asynchronous cleanup or complex user confirmation before release (cannot be handled inside synchronous `drop()`).
+
 ---
 
 ## 3. Newtype Pattern
@@ -204,3 +222,13 @@ impl Email {
 
 ### Comparison to GoF Patterns
 - **GoF Adapter Pattern**: The newtype pattern acts as a lightweight, compile-time adapter for types, restricting or modifying available methods (encapsulation) without allocating a wrapper on the heap.
+
+### When to Use & When NOT to Use
+
+#### When to Use
+- Distinguishing domain identifiers that share identical underlying primitives (`UserId(u64)` vs `OrderId(u64)`) to eliminate accidental argument swapping.
+- Implementing external traits on external types without violating Rust's orphan rules.
+- Enforcing domain invariants at creation time (`Email`, `PositiveAmount`).
+
+#### When NOT to Use
+- Simple internal variables or temporary scratchpad calculations where wrapping primitive values produces unnecessary dereference ceremony (`val.0`).

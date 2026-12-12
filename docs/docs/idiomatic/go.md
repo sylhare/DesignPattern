@@ -122,6 +122,15 @@ Go does not have method overloading, default arguments, or optional named parame
 ### Comparison to GoF Patterns
 - **GoF Builder Pattern**: In classic OOP, the Builder pattern requires creating a separate `ServerBuilder` class with setter methods and state storage. Functional Options achieves the same builder benefits in a single constructor function using first-class functions (closures), eliminating builder class proliferation and boilerplate.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Constructors for structs with multiple optional parameters, timeouts, credentials, or sensible defaults.
+- Public library or package APIs where configuration options will expand over time without breaking existing callers.
+
+#### When NOT to Use
+- Simple internal structs with 1-2 mandatory fields where standard constructor parameters or struct literals are clearer and simpler.
+
 ---
 
 ## 2. Goroutine & Channel Pipelines
@@ -168,3 +177,12 @@ func SquareStage(ctx context.Context, in <-chan int) <-chan int {
 ### Comparison to GoF Patterns
 - **GoF Iterator Pattern**: Iterators in OOP require imperative `hasNext()` / `next()` cursor methods and synchronization for concurrent consumption. Go channels natively function as thread-safe, non-blocking or blocking iterators over streams (`for val := range ch`).
 - **GoF Pipeline / Active Object**: Active Objects serialize requests via thread queues. In Go, channels and select statements provide lock-free concurrency directly at the language runtime level.
+
+### When to Use & When NOT to Use
+
+#### When to Use
+- Multi-stage data processing streams requiring bounded memory and asynchronous backpressure.
+- Parallel compute or I/O workloads benefiting from concurrent fan-out and fan-in worker pools.
+
+#### When NOT to Use
+- Simple synchronous transformations over small in-memory collections where plain slices and `for` loops have significantly lower overhead and fewer moving parts.

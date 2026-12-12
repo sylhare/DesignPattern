@@ -83,6 +83,15 @@ export function formatPaymentStatus(state: PaymentState): string {
 - **GoF State Pattern**: In GoF, each state is a class holding references to context and mutating state machines via polymorphic methods. In TypeScript, discriminated unions represent pure data snapshots, decoupled from behavior. State transitions become pure reducer functions `(state, event) => newState`.
 - **GoF Visitor Pattern**: Adding new operations across all state variants in GoF requires modifying the Visitor interface and re-implementing visit methods. With discriminated unions, any function can pattern-match across the variants without modifying existing classes or interfaces.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Managing domain entities with mutually exclusive states (e.g. payment lifecycle, network response variants, parser AST tokens).
+- Reducer-based state architectures (Redux, React `useReducer`) where actions and states map to discrete tagged variants with strict exhaustiveness checking.
+
+#### When NOT to Use
+- Open, dynamic plugin hierarchies where external consumers must introduce new states at runtime without modifying the central union definition (prefer polymorphic interfaces or Strategy).
+
 ---
 
 ## 2. Nominal Branding (Branded Types)
@@ -138,3 +147,12 @@ Because JavaScript has no nominal types and TypeScript erases all type annotatio
 
 ### Comparison to GoF Patterns
 - **Primitive Obsession / Value Object**: In classic OOP, preventing primitive obsession requires creating full classes (e.g. `class UserId { constructor(private val: string) {} }`), adding GC pressure and serialization ceremony. Branded types yield true zero-cost Value Objects that remain plain JSON strings or numbers at runtime.
+
+### When to Use & When NOT to Use
+
+#### When to Use
+- Preventing argument transposition bugs when multiple identifiers share the same primitive representation (`UserId`, `OrderId`, `AccountId`).
+- Enforcing validated string/number formats at compile time (`Email`, `PositiveNumber`, `NonEmptyString`) with smart constructors.
+
+#### When NOT to Use
+- Internal utility scripts where primitive obsessions pose no domain integrity risks and the validation overhead outweighs safety benefits.

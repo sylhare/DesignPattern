@@ -43,8 +43,8 @@ graph LR
 
 Below is an example comparing a classic **Singleton / Thread-Safe Instance Provider** across languages:
 
-<Tabs groupId="languages">
-  <TabItem value="ts" label="TypeScript" default>
+<Tabs groupId="language">
+  <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
 export class ConfigurationRegistry {
@@ -175,7 +175,7 @@ import java.util.concurrent.ConcurrentHashMap
 object ConfigurationRegistry {
     private val config = ConcurrentHashMap<String, String>()
 
-    fun get(key: string): String? = config[key]
+    fun get(key: String): String? = config[key]
 
     fun set(key: String, value: String) {
         config[key] = value

@@ -134,6 +134,15 @@ export const Tabs = Object.assign(TabsRoot, {
 - **GoF Composite**: Compound components form a component tree where child nodes participate in a coordinated structure, but unlike GoF Composite, children do not need to implement a uniform interface with uniform leaf/branch methods.
 - **GoF Mediator**: The root `<Tabs>` component acts as an implicit Mediator via Context, decoupling sibling components (`Tabs.Trigger` and `Tabs.Panel`) so they never reference each other directly.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Multi-part interactive UI controls with shared state (e.g. Tabs, Accordions, Dialogs, Select menus, Steppers).
+- Design system libraries where consumers require complete flexibility over layout and placement of subcomponents.
+
+#### When NOT to Use
+- Simple atomic components with no shared state or coordination (adds unnecessary Context indirection).
+
 ---
 
 ## 2. Custom Hooks Pattern
@@ -188,3 +197,12 @@ export function useCounter(
 ### Comparison to GoF Patterns
 - **GoF Strategy Pattern**: In GoF, behaviors are injected as strategy objects implementing an interface. Custom hooks act as declarative functional strategies: components inject and invoke them to obtain reactive state slices and dispatch functions.
 - **GoF Observer Pattern**: Custom hooks replace manual Observer subscriptions. React's reconciliation engine automatically re-renders consumers whenever the hook's underlying state changes, eliminating manual subscription cleanup and memory leaks.
+
+### When to Use & When NOT to Use
+
+#### When to Use
+- Reusing stateful logic across multiple independent components (e.g. data fetching, pagination, form validation, event listeners).
+- Separating UI rendering concerns ("Pure UI") from reactive business state and side effects.
+
+#### When NOT to Use
+- Pure stateless calculations or formatters (prefer standard pure TypeScript functions).

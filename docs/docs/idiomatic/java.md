@@ -85,6 +85,15 @@ public class RecordPatternMatching {
 - **GoF Visitor Pattern**: In classic Java, extending operations across domain classes required implementing `accept(Visitor)` and `visit(ConcreteType)`. With sealed hierarchies and pattern matching, new operations are written as simple pure functions with a `switch` expression—no double-dispatch or visitor interfaces required.
 - **GoF State Pattern**: In GoF, state logic is distributed across mutable state classes. With records and pattern matching, domain states are immutable data snapshots and state transitions are pure expressions.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Closed domain state hierarchies with compile-time exhaustiveness checking (payments, order statuses, AST nodes, event payloads).
+- Data-Oriented Programming (DOP) pipelines where domain models represent pure data and behaviors are externalized into focused functional transformers.
+
+#### When NOT to Use
+- Open, extensible framework libraries intended for arbitrary subclassing by external downstream developers.
+
 ---
 
 ## 2. Virtual Threads Concurrency (Project Loom)
@@ -156,3 +165,12 @@ public class VirtualThreadsConcurrency {
 
 ### Comparison to GoF Patterns
 - **GoF Worker Thread Pool**: In traditional Java, pools like `ThreadPoolExecutor` bounded the number of concurrent OS threads (e.g. 200 threads). With Virtual Threads, pooling is an anti-pattern for I/O tasks. Instead, an ephemeral virtual thread is spawned per task (`Executors.newVirtualThreadPerTaskExecutor()`), maximizing throughput with simple synchronous code.
+
+### When to Use & When NOT to Use
+
+#### When to Use
+- High-throughput, I/O-bound server applications (REST APIs, microservices, blocking database access) where thousands of concurrent requests are handled simultaneously.
+- Codebases that value synchronous, easy-to-read sequential code and complete stack traces over reactive streams or callback complexity.
+
+#### When NOT to Use
+- CPU-intensive computational workloads (e.g. video rendering, cryptography, ML training) where thread count is constrained by physical CPU cores and platform threads are required.

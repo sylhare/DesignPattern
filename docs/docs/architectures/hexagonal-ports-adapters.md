@@ -5,11 +5,28 @@ sidebar_label: Hexagonal Architecture
 description: Hexagonal / Ports and Adapters architecture breakdown, inward dependency rule, and polyglot reference implementations in TypeScript, Go, Python, and Java.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Hexagonal Architecture (Ports & Adapters)
 
 **Hexagonal Architecture**, conceived by Alistair Cockburn, isolates core application domain logic from external infrastructure concerns (databases, UI frameworks, external web APIs). 
 
 All interaction with the domain flows through **Ports** (interfaces), which are satisfied by **Adapters** (concrete implementations).
+
+---
+
+## Problems Solved & Intent
+
+In traditional layered architectures, domain entities often depend directly on persistence frameworks (e.g. ORM models), HTTP controllers, or third-party service SDKs. This tight coupling creates:
+- **Fragile Tests**: Testing core business rules requires standing up external databases, Docker containers, or complex mock hierarchies.
+- **Framework Lock-In**: Upgrading or swapping an ORM, messaging transport, or HTTP server breaks core domain models.
+- **Leaky Domain Logic**: Persistence details (table schemas, lazy loading quirks) contaminate business calculations.
+
+Hexagonal Architecture solves this by inverting all dependencies:
+1. **Domain Isolation**: Domain entities and use cases contain zero external framework imports.
+2. **Ports as Inward Contracts**: The domain defines driven ports (interfaces) for what it requires from the outside world.
+3. **Plug-and-Play Adapters**: Concrete adapters satisfy port contracts without the domain ever knowing their implementation details.
 
 ```mermaid
 flowchart LR
@@ -83,11 +100,26 @@ flowchart RL
 
 ---
 
+## When to Use & When NOT to Use
+
+### When to Use
+- **Rich Business Domains**: Enterprise applications with complex business rules, multiple data stores, or evolving third-party integration needs.
+- **Long-Lived Core Applications**: Systems where databases, external vendor APIs, or communication protocols are likely to change over time without altering core business rules.
+- **High Testability Mandates**: Projects requiring fast, deterministic in-memory unit testing of use cases and entities without spinning up databases or HTTP mocks.
+
+### When NOT to Use
+- **Simple CRUD Applications**: Flat data-entry applications where services merely pass database rows to HTTP responses (adds unnecessary interface indirection).
+- **Rapid Prototyping / MVPs**: Time-sensitive exploratory proof-of-concept projects where domain boundaries are not yet understood.
+
+---
+
 ## Polyglot Reference Implementations
 
-### TypeScript Slice
+<Tabs groupId="language">
+<TabItem value="typescript" label="TypeScript" default>
 
 #### Inbound Use Case & Outbound Ports
+
 ```typescript
 // ports/user-repository.port.ts
 export interface UserRepository {
@@ -117,11 +149,11 @@ export class RegisterUserUseCase {
 }
 ```
 
----
-
-### Go Slice
+</TabItem>
+<TabItem value="go" label="Go">
 
 #### Domain Entity & Application Service
+
 ```go
 // domain/account.go
 type Account struct {
@@ -156,11 +188,11 @@ func (s *TransferService) Transfer(ctx context.Context, fromID, toID string, amo
 }
 ```
 
----
-
-### Python Slice
+</TabItem>
+<TabItem value="python" label="Python">
 
 #### Domain, Port, and In-Memory Adapter
+
 ```python
 # ports.py
 class UserRepository(ABC):
@@ -182,11 +214,11 @@ class InMemoryUserRepository(UserRepository):
         return self._users.get(user_id)
 ```
 
----
-
-### Java Slice
+</TabItem>
+<TabItem value="java" label="Java">
 
 #### Domain Entity & Outbound Port
+
 ```java
 // PaymentPort.java (Driven Port)
 public interface PaymentPort {
@@ -212,3 +244,6 @@ public class OrderService {
     }
 }
 ```
+
+</TabItem>
+</Tabs>

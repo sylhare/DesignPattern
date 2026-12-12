@@ -82,6 +82,15 @@ def timing(collector: list[float] | None = None) -> Callable[[F], F]:
 ### Comparison to GoF Patterns
 - **GoF Decorator Pattern**: In GoF, every decorator is a class inheriting from a shared component interface and wrapping another instance. In Python, decorators wrap any callable directly at declaration time, avoiding deep class hierarchies and adapter boilerplate.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Reusable cross-cutting concerns (retries, execution timing, rate limiting, logging, caching) applied across disparate functions.
+- Preserving function introspection, docstrings, and type annotations via `@functools.wraps`.
+
+#### When NOT to Use
+- Complex, stateful lifecycle management requiring explicit cleanup or mutation (prefer Context Managers).
+
 ---
 
 ## 2. Generator Context Managers (`@contextmanager`)
@@ -144,6 +153,15 @@ with managed_transaction(db_session):
 ### Comparison to GoF Patterns
 - **GoF Template Method**: In GoF, invariant setup and teardown steps surround a primitive operation via subclassing. Python context managers encapsulate the setup/teardown bracket into a reusable context manager without forcing inheritance.
 
+### When to Use & When NOT to Use
+
+#### When to Use
+- Bounded setup and teardown operations (database transaction rollback/commit, tempfile cleanup, mock patching).
+- Timing and telemetry collection around arbitrary code blocks (`with timed_block(...)`).
+
+#### When NOT to Use
+- Stateful resources requiring complex multiple methods or re-entrant lifecycle coordination (write a dedicated class with `__enter__` and `__exit__`).
+
 ---
 
 ## 3. Structural Subtyping with Protocols (`typing.Protocol`)
@@ -196,3 +214,12 @@ Protocols allow Python developers to preserve the idiomatic dynamic duck-typing 
 
 ### Comparison to GoF Patterns
 - **GoF Strategy / Interface Segregation**: In Java or C++, implementing a Strategy requires inheriting from an interface. With Python Protocols, third-party libraries and existing domain models can be used as strategies without modifying their source code or injecting adapter classes.
+
+### When to Use & When NOT to Use
+
+#### When to Use
+- Defining lightweight contracts for consumers without coupling concrete classes to framework base classes.
+- Decoupling domain models from third-party libraries using static duck typing (PEP 544).
+
+#### When NOT to Use
+- Internal implementation inheritance where code sharing and default method implementations are required (prefer Abstract Base Classes or composition).

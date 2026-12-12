@@ -240,9 +240,22 @@ sequenceDiagram
 
 ---
 
+## When to Use & When NOT to Use
+
+### When to Use
+- **Complex Transaction Lifecycles**: Multi-step workflows (e.g. e-commerce orders, insurance claims, booking engines) requiring strict invariant validation, reversible mutations, and side-effect dispatching.
+- **Dynamic Pricing & Billing Pipelines**: Systems where base pricing must be layered with discounts, taxes, surcharges, and currency rules without modifying core domain models.
+- **Auditable State Transitions**: Domain models that must enforce explicit, legal state progressions (`Draft -> Paid -> Shipped`) while isolating notification and inventory subsystems.
+
+### When NOT to Use
+- **Simple CRUD Applications**: If order records are simply written to a database without complex lifecycle validation or side effects (violates YAGNI).
+- **Asynchronous Microservice Choreography**: When steps execute across separate microservices via asynchronous message queues, prefer Sagas or distributed workflow orchestrators over an in-process Facade.
+
+---
+
 ## Polyglot Reference Implementations
 
-<Tabs>
+<Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript

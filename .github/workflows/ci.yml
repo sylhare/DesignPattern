@@ -79,3 +79,19 @@ jobs:
         run: gradle -p java test
       - name: Test Kotlin
         run: gradle -p kotlin test
+
+  docs:
+    name: Documentation Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - name: Install dependencies
+        run: npm --prefix docs install
+      - name: Build Docusaurus
+        run: npm --prefix docs run build
