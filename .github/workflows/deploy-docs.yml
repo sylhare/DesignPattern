@@ -3,9 +3,7 @@ name: Deploy Documentation
 on:
   push:
     branches:
-      - main
       - master
-      - v2
     paths:
       - 'docs/**'
       - '.github/workflows/deploy-docs.yml'
@@ -50,6 +48,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/master'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
