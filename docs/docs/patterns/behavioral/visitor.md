@@ -10,24 +10,27 @@ import TabItem from '@theme/TabItem';
 
 # Visitor Pattern
 
-The **Visitor Pattern** is a behavioral design pattern that allows adding new operations to existing object structures without modifying those structures.
+The **Visitor Pattern** is a behavioral design pattern that allows adding new operations to existing object structures
+without modifying those structures.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of a building inspector visiting a neighborhood of homes, schools, and factories. Rather than training each building's owner to run fire-safety, plumbing, and electrical audits, specialized inspectors visit each building and apply the rules tailored to that building type.
+Think of a building inspector visiting a neighborhood of homes, schools, and factories.
+Rather than training each building's owner to run fire-safety, plumbing, and electrical audits,
+specialized inspectors visit each building and apply the rules tailored to that building type.
 
-Consider a document object model or AST with diverse nodes (e.g., `Paragraph`, `Table`, `Image`). If you need to add export functions (e.g. Export to HTML, Export to Markdown, Export to PDF), modifying every node class to add export methods pollutes the core data models with presentation and export logic.
+Consider a document object model or AST with diverse nodes (e.g., `Paragraph`, `Table`, `Image`).
+If you need to add export functions (e.g. Export to HTML, Export to Markdown, Export to PDF),
+modifying every node class to add export methods pollutes the core data models with presentation and export logic.
 
 The Visitor pattern solves this by:
 - Moving operational algorithms into a separate `Visitor` hierarchy.
 - Adding a single `accept(visitor: Visitor)` method to the element classes.
 - Using double-dispatch (`element.accept(visitor)` calls `visitor.visitElement(this)`), allowing the right method to execute based on both the element type and visitor type.
 
----
 
 ## Structural Diagram
 
@@ -67,7 +70,6 @@ classDiagram
     Rectangle ..> ShapeVisitor : double-dispatch
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -80,7 +82,6 @@ classDiagram
 - When the element hierarchy changes frequently (adding a new element requires adding a `visit` method to every visitor class).
 - When elements do not expose enough public state for visitors to perform their work without breaking encapsulation.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -254,9 +255,10 @@ fun calculateArea(shape: Shape): Double = when (shape) {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Visitor](https://refactoring.guru/design-patterns/visitor).
+- **Refactoring.Guru**: [Visitor][1].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Visitor, p. 331).
+
+[1]: https://refactoring.guru/design-patterns/visitor

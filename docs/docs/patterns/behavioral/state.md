@@ -10,17 +10,22 @@ import TabItem from '@theme/TabItem';
 
 # State Pattern
 
-The **State Pattern** is a behavioral design pattern that allows an object to alter its behavior when its internal state changes. The object will appear to change its class.
+The **State Pattern** is a behavioral design pattern that allows an object to alter its behavior when its internal
+state changes. The object will appear to change its class.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of the buttons on a smartphone. Pressing the side button wakes the screen when the phone is locked, takes a photo when the camera app is open, or silences an incoming call when the phone is ringing. The hardware button stays the same, while its behavior depends on the phone's current state.
+Think of the buttons on a smartphone. Pressing the side button wakes the screen when the phone is locked,
+takes a photo when the camera app is open, or silences an incoming call when the phone is ringing.
+The hardware button stays the same, while its behavior depends on the phone's current state.
 
-Finite state machines often suffer from massive conditional branching (nested `switch` or `if/else` statements across dozens of methods) to check current state flags (`if (state == DRAFT) ... else if (state == PAID) ...`). Adding new states or altering transition rules requires editing every method, which is fragile and violates the Open/Closed Principle.
+Finite state machines often suffer from massive conditional branching (nested `switch` or `if/else` statements across
+dozens of methods) to check current state flags (`if (state == DRAFT) ... else if (state == PAID) ...`).
+Adding new states or altering transition rules requires editing every method,
+which is fragile and violates the Open/Closed Principle.
 
 The State pattern solves this by:
 - Extracting state-specific behaviors into separate state classes.
@@ -28,7 +33,6 @@ The State pattern solves this by:
 - Delegating state-dependent operations from the context object to the active state object.
 - Managing transitions cleanly by having states or the context swap the active state reference.
 
----
 
 ## Structural Diagram
 
@@ -71,27 +75,25 @@ classDiagram
     TrafficLightState <|.. YellowState
 ```
 
----
 
 ## When to Use & When NOT to Use
 
 ### When to Use
 - When you have an object that behaves differently depending on its current state, the number of states is enormous, and the state-specific code changes frequently.
-- When you have a class polluted with massive conditionals that alter how the class’s fields behave according to the current values of the class’s fields.
+- When you have a class polluted with massive conditionals that alter how the class's fields behave according to the current values of the class's fields.
 - When you want to eliminate duplicate code across similar states and transitions.
 
 ### When NOT to Use
-- When a state machine has only 2–3 simple states that rarely change (a simple boolean or enum switch is simpler).
+- When a state machine has only 2-3 simple states that rarely change (a simple boolean or enum switch is simpler).
 - When applying the pattern would over-engineer a simple workflow.
 
----
 
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`examples/typescript/src/patterns/behavioral/state.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/state.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/state.ts`][1]
 
 ```typescript
 export interface StateContext {
@@ -163,7 +165,7 @@ func (t *TrafficLight) Change() string { return t.state.Next(t) }
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`examples/python/src/design_patterns/patterns/behavioral/state.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/state.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/state.py`][2]
 
 ```python
 from abc import ABC, abstractmethod
@@ -201,7 +203,7 @@ class TrafficLight:
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`examples/rust/src/patterns/behavioral/state.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/state.rs)
+> Source: [`examples/rust/src/patterns/behavioral/state.rs`][3]
 
 ```rust
 pub trait TrafficLightState {
@@ -238,7 +240,7 @@ impl TrafficLight {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Order-fulfillment synergy example: [`examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java)
+> Order-fulfillment synergy example: [`examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java`][4]
 
 ```java
 public interface TrafficLightState {
@@ -265,7 +267,7 @@ public class TrafficLight {
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
 
-> Order-fulfillment synergy example: [`examples/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt)
+> Order-fulfillment synergy example: [`examples/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt`][5]
 
 ```kotlin
 sealed interface TrafficLightState {
@@ -298,10 +300,17 @@ class TrafficLight {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [State](https://refactoring.guru/design-patterns/state).
+- **Refactoring.Guru**: [State][6].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (State, p. 305).
-- **The Rust Book**: [Implementing an Object-Oriented Design Pattern (State)](https://doc.rust-lang.org/book/ch18-03-oo-design-patterns.html).
+- **The Rust Book**: [Implementing an Object-Oriented Design Pattern (State)][7].
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/state.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/state.py
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/state.rs
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java
+[5]: https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt
+[6]: https://refactoring.guru/design-patterns/state
+[7]: https://doc.rust-lang.org/book/ch18-03-oo-design-patterns.html

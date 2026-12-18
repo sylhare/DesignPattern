@@ -10,17 +10,22 @@ import TabItem from '@theme/TabItem';
 
 # Strategy Pattern
 
-The **Strategy Pattern** is a behavioral design pattern that defines a family of algorithms, encapsulates each one, and makes them interchangeable. Strategy lets the algorithm vary independently from clients that use it.
+The **Strategy Pattern** is a behavioral design pattern that defines a family of algorithms, encapsulates each one,
+and makes them interchangeable. Strategy lets the algorithm vary independently from clients that use it.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of getting to the airport. You can take a taxi, ride the subway, or cycle—all reach the same destination, but each trades off time, cost, and comfort differently. You pick the transport option that fits your current trip without changing your destination.
+Think of getting to the airport. You can take a taxi, ride the subway, or cycle; all reach the same destination,
+and each trades off time, cost, and comfort differently.
+You pick the transport option that fits your current trip without changing your destination.
 
-When a class needs to execute an operation in various ways (e.g. shipping calculation, routing paths, sorting algorithms, payment processing), embedding all algorithm variants into a single class with `if-else` or `switch` statements creates code rot. Extending or tuning an algorithm risks regressions across other variants.
+When a class needs to execute an operation in various ways (e.g. shipping calculation, routing paths,
+sorting algorithms, payment processing),
+embedding all algorithm variants into a single class with `if-else` or `switch` statements creates code rot.
+Extending or tuning an algorithm risks regressions across other variants.
 
 The Strategy pattern solves this by:
 - Extracting the algorithms into separate classes called *Strategies*.
@@ -28,7 +33,6 @@ The Strategy pattern solves this by:
 - Allowing the context class (`ShippingCostCalculator`) to hold a reference to a strategy and delegate work to it.
 - Permitting clients to swap strategies dynamically at runtime.
 
----
 
 ## Structural Diagram
 
@@ -63,7 +67,6 @@ classDiagram
     ShippingStrategy <|.. OvernightShippingStrategy
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -76,14 +79,13 @@ classDiagram
 - When you only have a couple of algorithms that rarely change (a simple function argument or closure is simpler).
 - When clients do not need to be aware of the differences between algorithms.
 
----
 
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`examples/typescript/src/patterns/behavioral/strategy.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/strategy.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/strategy.ts`][1]
 
 ```typescript
 export interface ShippingStrategy {
@@ -109,7 +111,7 @@ export class ShippingCostCalculator {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`examples/go/pkg/patterns/behavioral/strategy.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/strategy.go)
+> Source: [`examples/go/pkg/patterns/behavioral/strategy.go`][2]
 
 ```go
 package patterns
@@ -144,7 +146,7 @@ func (c *ShippingCostCalculator) CalculateCost(weightKg float64) float64 {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`examples/python/src/design_patterns/patterns/behavioral/strategy.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/strategy.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/strategy.py`][3]
 
 ```python
 from abc import ABC, abstractmethod
@@ -175,7 +177,7 @@ class ShippingCostCalculator:
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`examples/rust/src/patterns/behavioral/strategy.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/strategy.rs)
+> Source: [`examples/rust/src/patterns/behavioral/strategy.rs`][4]
 
 ```rust
 pub trait ShippingStrategy: Send + Sync {
@@ -243,9 +245,14 @@ class ShippingCostCalculator(var strategy: ShippingStrategy) {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Strategy](https://refactoring.guru/design-patterns/strategy).
+- **Refactoring.Guru**: [Strategy][5].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Strategy, p. 315).
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/strategy.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/strategy.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/strategy.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/strategy.rs
+[5]: https://refactoring.guru/design-patterns/strategy

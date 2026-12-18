@@ -10,24 +10,29 @@ import TabItem from '@theme/TabItem';
 
 # Bridge Pattern
 
-The **Bridge Pattern** is a structural design pattern that divides a large class or a set of closely related classes into two separate hierarchies (**Abstraction** and **Implementation**) that can be developed independently.
+The **Bridge Pattern** is a structural design pattern that divides a large class or a set of closely related classes
+into two separate hierarchies (**Abstraction** and **Implementation**) that can be developed independently.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-A universal remote control and a television vary independently: you can buy a basic or voice-enabled remote, and pair either one with a Sony TV or a Samsung soundbar. Because the remote delegates low-level actions through a shared device protocol, manufacturers do not have to build a separate remote for every brand and feature combination.
+A universal remote control and a television vary independently: you can buy a basic or voice-enabled remote,
+and pair either one with a Sony TV or a Samsung soundbar.
+Because the remote delegates low-level actions through a shared device protocol,
+manufacturers do not have to build a separate remote for every brand and feature combination.
 
-Inheritance cartesian explosion occurs when a class hierarchy branches in two orthogonal dimensions (e.g. `Shape` having variants `Circle` and `Square`, while also needing platform renderers `VectorRenderer` and `RasterRenderer`). Creating subclasses like `VectorCircle`, `RasterCircle`, `VectorSquare`, and `RasterSquare` scales multiplicatively (`N * M`).
+Inheritance cartesian explosion occurs when a class hierarchy branches in two orthogonal dimensions (e.g.
+`Shape` having variants `Circle` and `Square`,
+while also needing platform renderers `VectorRenderer` and `RasterRenderer`). Creating subclasses like `VectorCircle`,
+`RasterCircle`, `VectorSquare`, and `RasterSquare` scales multiplicatively (`N * M`).
 
 The Bridge pattern solves this by:
 - Replacing class inheritance with object composition.
 - Extracting the implementation dimension into a separate interface hierarchy.
 - Holding a reference to the implementation inside the abstraction.
 
----
 
 ## Structural Diagram
 
@@ -72,7 +77,6 @@ classDiagram
     Renderer <|.. RasterRenderer
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -85,7 +89,6 @@ classDiagram
 - When your classes only vary along a single dimension.
 - In small projects where simple polymorphism or function arguments provide enough flexibility.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -202,10 +205,12 @@ class Circle(renderer: Renderer, private val radius: Double) : Shape(renderer) {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Bridge](https://refactoring.guru/design-patterns/bridge)
+- [Refactoring.Guru: Bridge][1]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 151-161.
-- [Java SE API: `java.sql.Driver`](https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Driver.html) (JDBC decouples the SQL abstraction from vendor drivers)
+- [Java SE API: `java.sql.Driver`][2] (JDBC decouples the SQL abstraction from vendor drivers)
+
+[1]: https://refactoring.guru/design-patterns/bridge
+[2]: https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Driver.html

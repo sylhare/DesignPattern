@@ -10,23 +10,27 @@ import TabItem from '@theme/TabItem';
 
 # Flyweight Pattern
 
-The **Flyweight Pattern** is a structural design pattern that lets you fit more objects into the available RAM by sharing common parts of state among multiple objects instead of keeping all of the data in each object.
+The **Flyweight Pattern** is a structural design pattern that lets you fit more objects into the available RAM by
+sharing common parts of state among multiple objects instead of keeping all of the data in each object.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-A printed book uses the letter "e" tens of thousands of times, yet a font file only stores the glyph outline for "e" once. Each character on the page only records its position and size while pointing back to that single shared glyph definition.
+A printed book uses the letter "e" tens of thousands of times,
+yet a font file only stores the glyph outline for "e" once.
+Each character on the page only records its position and size while pointing back to that single shared glyph
+definition.
 
-Rendering millions of particle effects, trees in a game world, or characters in a text document requires immense RAM if each instance stores full textures, fonts, and geometry. However, most of this state is identical across instances.
+Rendering millions of particle effects, trees in a game world,
+or characters in a text document requires immense RAM if each instance stores full textures, fonts, and geometry.
+However, most of this state is identical across instances.
 
 The Flyweight pattern divides object state into two parts:
 1. **Intrinsic State**: Constant, read-only data shared across all instances (e.g., texture, font family, color schema), stored inside the Flyweight.
 2. **Extrinsic State**: Context-dependent, unique data passed into flyweight methods from the outside (e.g., coordinates `(x, y)`, velocity).
 
----
 
 ## Structural Diagram
 
@@ -55,7 +59,6 @@ classDiagram
     TreeFactory o--> TreeType : pools & caches
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -68,7 +71,6 @@ classDiagram
 - When your system has plenty of memory or only manages dozens/hundreds of instances.
 - When the CPU overhead of looking up flyweights in a registry outweighs memory savings.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -183,10 +185,12 @@ object TreeFactory {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Flyweight](https://refactoring.guru/design-patterns/flyweight)
+- [Refactoring.Guru: Flyweight][1]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 195-206.
-- [Java SE API: `Integer.valueOf(int)`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html#valueOf(int)) (caches `-128` to `127` as flyweights)
+- [Java SE API: `Integer.valueOf(int)`][2]) (caches `-128` to `127` as flyweights)
+
+[1]: https://refactoring.guru/design-patterns/flyweight
+[2]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html#valueOf(int

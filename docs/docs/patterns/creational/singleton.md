@@ -10,24 +10,27 @@ import TabItem from '@theme/TabItem';
 
 # Singleton Pattern
 
-The **Singleton Pattern** is a creational design pattern that guarantees that a class has only one instance while providing a global point of access to that instance.
+The **Singleton Pattern** is a creational design pattern that guarantees that a class has only one instance while
+providing a global point of access to that instance.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-An air traffic control tower for a given airport is a singleton: every pilot landing or taking off coordinates with the exact same tower. Spinning up a second independent tower for the same runway would create conflicting instructions and collisions.
+An air traffic control tower for a given airport is a singleton: every pilot landing or taking off coordinates with the
+exact same tower.
+Spinning up a second independent tower for the same runway would create conflicting instructions and collisions.
 
-Certain shared resources across an application (such as connection pools, hardware drivers, or global configuration stores) must maintain a single authoritative state. Creating multiple instances can lead to data races, resource exhaustion, or inconsistent behavior.
+Certain shared resources across an application (such as connection pools, hardware drivers,
+or global configuration stores) must maintain a single authoritative state.
+Creating multiple instances can lead to data races, resource exhaustion, or inconsistent behavior.
 
 The Singleton pattern solves this by:
 - Making the default constructor private to prevent direct instantiation.
 - Storing the unique instance in a private static field.
 - Providing a static access method (`getInstance`) with thread-safe initialization.
 
----
 
 ## Structural Diagram
 
@@ -43,7 +46,6 @@ classDiagram
     }
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -56,7 +58,6 @@ classDiagram
 - In unit-test-heavy codebases where singletons introduce hidden dependencies and shared mutable state between tests (prefer Dependency Injection).
 - When multithreaded contention on the singleton creates concurrency bottlenecks.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -181,17 +182,24 @@ object AppConfig {
 
 ### Full Runnable Code
 
-- **TypeScript**: [`examples/typescript/src/patterns/creational/singleton.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/singleton.ts)
-- **Go**: [`examples/go/pkg/patterns/creational/singleton.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/singleton.go)
-- **Python**: [`examples/python/src/design_patterns/patterns/creational/singleton.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/singleton.py)
-- **Rust**: [`examples/rust/src/patterns/creational/singleton.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/creational/singleton.rs)
+- **TypeScript**: [`examples/typescript/src/patterns/creational/singleton.ts`][1]
+- **Go**: [`examples/go/pkg/patterns/creational/singleton.go`][2]
+- **Python**: [`examples/python/src/design_patterns/patterns/creational/singleton.py`][3]
+- **Rust**: [`examples/rust/src/patterns/creational/singleton.rs`][4]
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Singleton](https://refactoring.guru/design-patterns/singleton)
+- [Refactoring.Guru: Singleton][5]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 127-134.
 - Bloch, Joshua (2018), *Effective Java* (3rd ed.), Item 3: "Enforce the singleton property with a private constructor or an enum type".
-- [Go Standard Library: `sync.Once`](https://pkg.go.dev/sync#Once)
-- [Rust Standard Library: `std::sync::OnceLock`](https://doc.rust-lang.org/std/sync/struct.OnceLock.html)
+- [Go Standard Library: `sync.Once`][6]
+- [Rust Standard Library: `std::sync::OnceLock`][7]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/singleton.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/singleton.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/singleton.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/creational/singleton.rs
+[5]: https://refactoring.guru/design-patterns/singleton
+[6]: https://pkg.go.dev/sync#Once
+[7]: https://doc.rust-lang.org/std/sync/struct.OnceLock.html

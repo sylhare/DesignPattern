@@ -10,24 +10,27 @@ import TabItem from '@theme/TabItem';
 
 # Mediator Pattern
 
-The **Mediator Pattern** is a behavioral design pattern that reduces chaotic dependencies between objects. The pattern restricts direct communications between the objects and forces them to collaborate only via a mediator object.
+The **Mediator Pattern** is a behavioral design pattern that reduces chaotic dependencies between objects.
+The pattern restricts direct communications between the objects and forces them to collaborate only via a mediator
+object.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of an airport air traffic control tower. Pilots do not radio every other plane in the sky to negotiate who lands first; instead, every pilot talks solely to the tower, which coordinates takeoffs and landings safely.
+Think of an airport air traffic control tower. Every pilot talks solely to the tower,
+which coordinates takeoffs and landings across all planes in the airspace.
 
-In rich GUI dialogue boxes, microservice coordinators, or chat systems, individual components (text fields, checkboxes, buttons) often need to react to one another's state. When every component holds references to all other components, a complex "many-to-many" spaghetti network forms. Modifying or reusing a single component becomes very difficult.
+In rich GUI dialogue boxes, microservice coordinators, or chat systems, individual components (text fields, checkboxes,
+buttons) often need to react to one another's state. When every component holds references to all other components,
+a complex "many-to-many" spaghetti network forms. Modifying or reusing a single component becomes very difficult.
 
 The Mediator pattern solves this by:
 - Replacing `M:N` tangled relationships with `1:N` relationships centered around a mediator.
 - Encapsulating interaction rules and state orchestration in the mediator.
 - Allowing individual colleague components to remain completely decoupled from one another.
 
----
 
 ## Structural Diagram
 
@@ -57,20 +60,18 @@ classDiagram
     User o--> ChatMediator : communicates via
 ```
 
----
 
 ## When to Use & When NOT to Use
 
 ### When to Use
-- When it’s hard to change some of the classes because they are tightly coupled to dozens of other classes.
-- When you can’t reuse a component in a different program because it’s too dependent on other components.
+- When it's hard to change some of the classes because they are tightly coupled to dozens of other classes.
+- When you can't reuse a component in a different program because it's too dependent on other components.
 - When you find yourself creating tons of component subclasses just to reuse basic behavior in different contexts.
 
 ### When NOT to Use
 - When the mediator grows over time into an unmaintainable "God Object" with too many responsibilities.
-- When the number of communicating parties is small (2–3) and direct references are clearer.
+- When the number of communicating parties is small (2-3) and direct references are clearer.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -232,9 +233,10 @@ class ChatRoom {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Mediator](https://refactoring.guru/design-patterns/mediator).
+- **Refactoring.Guru**: [Mediator][1].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Mediator, p. 273).
+
+[1]: https://refactoring.guru/design-patterns/mediator

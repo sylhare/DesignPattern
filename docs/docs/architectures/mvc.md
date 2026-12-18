@@ -10,7 +10,9 @@ import TabItem from '@theme/TabItem';
 
 # Model-View-Controller (MVC)
 
-**Model-View-Controller (MVC)** is an architectural pattern that separates an interactive application into three interconnected components: **Model** (business logic and state), **View** (presentation format), and **Controller** (input handling and coordination).
+**Model-View-Controller (MVC)** is an architectural pattern that separates an interactive application into three
+interconnected components: **Model** (business logic and state), **View** (presentation format),
+and **Controller** (input handling and coordination).
 
 ```mermaid
 flowchart TD
@@ -21,11 +23,11 @@ flowchart TD
     View -->|4. Renders output / presentation| User
 ```
 
----
 
 ## Problem Solved & Intent
 
-In monolithic codebases, UI presentation code often gets tightly intertwined with database queries, business validations, and user input decoding. This produces:
+In monolithic codebases, UI presentation code often gets tightly intertwined with database queries,
+business validations, and user input decoding. This produces:
 - **Spaghetti Code**: Changing a UI button or template inadvertently breaks underlying calculation logic.
 - **Zero Reusability**: Domain logic cannot be reused across different clients (web, mobile, CLI, automated tests).
 - **High Cognitive Load**: A single file handles rendering HTML/JSON, querying SQL, and validating form parameters.
@@ -35,7 +37,6 @@ MVC solves these challenges by establishing strict separation of concerns:
 2. **View** focuses strictly on presentation and layout without business logic ("Pure UI").
 3. **Controller** routes inputs to domain actions and selects the appropriate view.
 
----
 
 ## Component Responsibilities
 
@@ -60,7 +61,6 @@ MVC solves these challenges by establishing strict separation of concerns:
   - Validates request shape / input syntax, then invokes Model methods.
   - Selects the appropriate View to render based on the Model result.
 
----
 
 ## When to Use & When NOT to Use
 
@@ -73,7 +73,6 @@ MVC solves these challenges by establishing strict separation of concerns:
 - **Headless Backend Pipelines**: ETL jobs, streaming data pipelines, and message consumers with no presentation layer (prefer Hexagonal Architecture or Pipeline Pattern).
 - **Modern Component-Driven Web Frontends**: In modern React, Vue, or Svelte, state and rendering are composed via declarative functional components and hooks rather than classic server-side MVC controllers.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -191,25 +190,29 @@ class TaskController:
 
 ### Source & Test Files on GitHub
 
-- Python Model: [`model.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/model.py)
-- Python View: [`view.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/view.py)
-- Python Controller: [`controller.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/controller.py)
-- Python Tests: [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_architectures.py)
+- Python Model: [`model.py`][1]
+- Python View: [`view.py`][2]
+- Python Controller: [`controller.py`][3]
+- Python Tests: [`test_architectures.py`][4]
 
----
 
 ## Architectural Comparison
 
-| Dimension | MVC | Hexagonal (Ports & Adapters) | DDD Tactical Slice |
-| :--- | :--- | :--- | :--- |
-| **Primary Scope** | Presentation & user interface layering | Decoupling domain core from all external infrastructure | Complex domain modeling, invariants, and events |
-| **Orchestrator** | Controller | Application Service / Use Case | Aggregate Root & Domain Service |
-| **Storage Role** | Often tightly bound inside Model | Driven Secondary Adapter via Outbound Port | Repository interface managing Aggregate lifecycle |
+| Dimension         | MVC                                    | Hexagonal (Ports & Adapters)                            | DDD Tactical Slice                                |
+| :---------------- | :------------------------------------- | :------------------------------------------------------ | :------------------------------------------------ |
+| **Primary Scope** | Presentation & user interface layering | Decoupling domain core from all external infrastructure | Complex domain modeling, invariants, and events   |
+| **Orchestrator**  | Controller                             | Application Service / Use Case                          | Aggregate Root & Domain Service                   |
+| **Storage Role**  | Often tightly bound inside Model       | Driven Secondary Adapter via Outbound Port              | Repository interface managing Aggregate lifecycle |
 
----
 
 ## Further Reading & References
 
-- [Martin Fowler — GUI Architectures (MVC, MVP, MVVM)](https://martinfowler.com/eaaDev/uiArchs.html)
-- Martin Fowler — *Patterns of Enterprise Application Architecture* (Addison-Wesley, 2002)
-- Trygve Reenskaug — *Thing-Model-View-Editor: An Example from a planningsystem* (Xerox PARC, 1979)
+- [Martin Fowler, GUI Architectures (MVC, MVP, MVVM)][5]
+- Martin Fowler, *Patterns of Enterprise Application Architecture* (Addison-Wesley, 2002)
+- Trygve Reenskaug, *Thing-Model-View-Editor: An Example from a planningsystem* (Xerox PARC, 1979)
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/model.py
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/view.py
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/controller.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_architectures.py
+[5]: https://martinfowler.com/eaaDev/uiArchs.html

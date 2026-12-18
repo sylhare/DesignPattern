@@ -1,6 +1,8 @@
 # Design Pattern & Architecture Recommendation Rules
 
-This guide maps architectural and design problems to appropriate patterns across six categories: Creational, Structural, Behavioral, Concurrency, Architectural Layouts, and React UI Idioms. Each pattern includes its trigger conditions, mechanics, trade-offs, and critical **"When NOT to use"** guardrails.
+This guide maps architectural and design problems to appropriate patterns across six categories: Creational, Structural,
+Behavioral, Concurrency, Architectural Layouts, and React UI Idioms. Each pattern includes its trigger conditions,
+mechanics, trade-offs, and critical **"When NOT to use"** guardrails.
 
 ### Repository Cross-References
 - **Documentation**: `docs/docs/patterns/` (`creational/`, `structural/`, `behavioral/`, `concurrency/`), `docs/docs/architectures/`, `docs/docs/idiomatic/`, `docs/docs/principles/solid.md`, `docs/docs/synergies/order-fulfillment-engine.md`
@@ -12,11 +14,11 @@ This guide maps architectural and design problems to appropriate patterns across
   - **Kotlin**: `examples/kotlin/src/main/kotlin/com/designpattern/patterns/`, `examples/kotlin/src/main/kotlin/com/designpattern/synergies/`
   - **Rust**: `examples/rust/src/patterns/`, `examples/rust/src/synergies/`
 
----
 
 ## 1. Creational Patterns
 
-Creational patterns abstract the instantiation process, making systems independent of how objects are created, composed, and represented.
+Creational patterns abstract the instantiation process, making systems independent of how objects are created, composed,
+and represented.
 
 ### 1.1 Factory Method
 - **Problem Signature**: A class cannot anticipate the exact class of objects it must create, or wants subclasses to specify the object to be instantiated.
@@ -25,7 +27,7 @@ Creational patterns abstract the instantiation process, making systems independe
   - *Pros*: Eliminates tight coupling between creator and concrete products; adheres to Single Responsibility and Open-Closed principles.
   - *Cons*: Might require subclassing the creator class solely to instantiate a specific product.
 - **When NOT to Use**:
-  - When the list of concrete products is static, small (1–2 classes), and never changes. Simple direct instantiation (`new MyClass()`) is clearer.
+  - When the list of concrete products is static, small (1-2 classes), and never changes. Simple direct instantiation (`new MyClass()`) is clearer.
 
 ### 1.2 Abstract Factory
 - **Problem Signature**: A system must be independent of how its products are created, and needs to work with multiple families of related or dependent products (e.g., cross-platform UI widgets: Mac vs Windows vs Linux).
@@ -43,7 +45,7 @@ Creational patterns abstract the instantiation process, making systems independe
   - *Pros*: Clear fluent syntax; prevents telescoping constructors; enforces object invariants before building (`build()`).
   - *Cons*: Increases code size with boilerplate builder classes (mitigated in Kotlin with default arguments, in Python with kwargs/dataclasses).
 - **When NOT to Use**:
-  - When objects are simple (1–3 fields) or immutable records with clear constructor semantics.
+  - When objects are simple (1-3 fields) or immutable records with clear constructor semantics.
 
 ### 1.4 Prototype
 - **Problem Signature**: Object creation is costly (e.g., requires database/network lookup), or classes to instantiate are specified at runtime by cloning a prototype instance.
@@ -63,7 +65,6 @@ Creational patterns abstract the instantiation process, making systems independe
 - **When NOT to Use**:
   - **Almost always favor Dependency Injection (DI)** with singleton lifecycle scope over classic GoF Singleton. Never use to hide global variables.
 
----
 
 ## 2. Structural Patterns
 
@@ -112,7 +113,7 @@ Structural patterns deal with object and class composition to form larger, flexi
   - *Pros*: Decouples clients from subsystem internal details; promotes subsystem modularity.
   - *Cons*: Risk of turning the Facade into a God object if it begins accumulating domain logic rather than delegating.
 - **When NOT to Use**:
-  - When the subsystem is already small (1–2 classes) or when clients genuinely require fine-grained access to individual subsystem methods.
+  - When the subsystem is already small (1-2 classes) or when clients genuinely require fine-grained access to individual subsystem methods.
 
 ### 2.6 Flyweight
 - **Problem Signature**: A program must create thousands or millions of small objects that cause memory exhaustion due to duplicate state.
@@ -132,7 +133,6 @@ Structural patterns deal with object and class composition to form larger, flexi
 - **When NOT to Use**:
   - When access control, caching, or lazy initialization can be cleanly solved at the framework or infrastructure level.
 
----
 
 ## 3. Behavioral Patterns
 
@@ -197,7 +197,7 @@ Behavioral patterns focus on algorithms, communication, and the assignment of re
 - **Core Mechanics**: Encapsulate state-specific behavior in separate state classes; context delegates requests to current state object.
 - **Trade-offs**:
   - *Pros*: Cleans up large switch/if statements; makes state transitions explicit.
-  - *Cons*: Overkill for state machines with only 2–3 states and rare transitions.
+  - *Cons*: Overkill for state machines with only 2-3 states and rare transitions.
 - **When NOT to Use**:
   - When state transitions are trivial flags (`isActive: boolean`). Prefer pattern matching / discriminated unions in modern languages.
 
@@ -208,7 +208,7 @@ Behavioral patterns focus on algorithms, communication, and the assignment of re
   - *Pros*: Eliminates conditional statements; enables runtime swapping; isolates algorithm implementations.
   - *Cons*: Clients must be aware of differences between strategies to select the right one; increases class count.
 - **When NOT to Use**:
-  - When there are only 1–2 algorithms that rarely change. In modern functional languages, pass a closure or lambda instead of a class.
+  - When there are only 1-2 algorithms that rarely change. In modern functional languages, pass a closure or lambda instead of a class.
 
 ### 3.9 Template Method
 - **Problem Signature**: Two or more classes share the exact same algorithm invariant skeleton, but differ in specific invariant steps.
@@ -234,12 +234,11 @@ Behavioral patterns focus on algorithms, communication, and the assignment of re
 - **Core Mechanics**: Represent each grammar rule as a Terminal or Non-Terminal Expression node in an Abstract Syntax Tree (AST) with a uniform `interpret(context)` method.
 - **Trade-offs**:
   - *Pros*: Easy to extend or compose grammar rules via AST nodes; clear mapping from BNF grammar to code.
-  - *Cons*: Class explosion and performance degradation for complex grammars; hard to maintain once grammar exceeds ~15–20 rules.
+  - *Cons*: Class explosion and performance degradation for complex grammars; hard to maintain once grammar exceeds ~15-20 rules.
 - **When NOT to Use**:
-  - For complex languages or high-throughput parsing—use a dedicated parser generator (ANTLR, Tree-sitter, Pest) or an embedded scripting engine instead.
+  - For complex languages or high-throughput parsing, use a dedicated parser generator (ANTLR, Tree-sitter, Pest) or an embedded scripting engine instead.
 - **Repo Docs**: `docs/docs/patterns/behavioral/interpreter.md`
 
----
 
 ## 4. Concurrency Patterns
 
@@ -292,7 +291,6 @@ Concurrency patterns coordinate simultaneous execution across threads, event loo
   - When work is strictly request-response with low latency requirements and no rate mismatch between caller and processor.
 - **Repo Docs**: `docs/docs/patterns/concurrency/producer-consumer.md`
 
----
 
 ## 5. Architectural Layouts
 
@@ -322,7 +320,7 @@ System-level architectural patterns organize boundaries, dependencies, and respo
   - *Strategic*: Bounded Contexts, Ubiquitous Language, Context Mapping.
   - *Tactical*: Entities (identity), Value Objects (immutability), Aggregates (consistency boundary), Repositories, Domain Events.
 - **Trade-offs**:
-  - *Pros*: Unmatched alignment between business domain and software architecture; prevents domain model corruption.
+  - *Pros*: Strong alignment between business domain and software architecture; prevents domain model corruption.
   - *Cons*: Very high upfront design cost; excessive overhead for simple data stores.
 - **When NOT to Use**:
   - For simple CRUD tools, data reporting pipelines, or projects lacking access to business domain experts.
@@ -336,11 +334,12 @@ System-level architectural patterns organize boundaries, dependencies, and respo
 - **When NOT to Use**:
   - Small to mid-sized projects or startups optimizing for fast iteration and rapid product validation.
 
----
 
 ## 6. React Idiomatic Patterns (UI Component Composition)
 
-React models UI as declarative functions of state. Prefer these idiomatic patterns over GoF class hierarchies, Higher-Order Components (HOCs), or prop drilling. See `docs/docs/idiomatic/react.md` and `examples/typescript/src/patterns/idiomatic/`.
+React models UI as declarative functions of state. Prefer these idiomatic patterns over GoF class hierarchies,
+Higher-Order Components (HOCs), or prop drilling.
+See `docs/docs/idiomatic/react.md` and `examples/typescript/src/patterns/idiomatic/`.
 
 ### 6.1 Compound Components
 - **Problem Signature**: Multi-part UI controls (Tabs, Accordions, Dialogs, Select menus) share coordinated state, causing fragile prop drilling or rigid configuration objects.
@@ -353,14 +352,13 @@ React models UI as declarative functions of state. Prefer these idiomatic patter
 
 ### 6.2 Custom Hooks
 - **Problem Signature**: Multiple unrelated components duplicate stateful logic or side effects (data fetching, pagination, form state, subscriptions).
-- **Core Mechanics**: Encapsulate React hooks (`useState`, `useEffect`, `useCallback`) inside a `use*` function returning reactive state and actions—serving as a declarative functional Strategy/Observer without altering the component tree.
+- **Core Mechanics**: Encapsulate React hooks (`useState`, `useEffect`, `useCallback`) inside a `use*` function returning reactive state and actions, serving as a declarative functional Strategy/Observer without altering the component tree.
 - **Trade-offs**:
   - *Pros*: Eliminates HOC "wrapper hell"; separates reactive state from Pure UI presentation; easily unit-testable.
   - *Cons*: Hook dependency arrays require discipline to avoid stale closures or redundant re-renders.
 - **When NOT to Use**:
   - Pure stateless transformations or formatters (use plain TypeScript functions instead).
 
----
 
 ## 7. SOLID Principle-to-Pattern Mapping
 

@@ -7,20 +7,25 @@ description: "Idiomatic compile-time and memory-safe design patterns in Rust: Ty
 
 # Rust Idiomatic Patterns
 
-Rust's ownership model, affine type system (move semantics), and zero-cost abstractions enable safety and correctness guarantees at compile time that dynamically typed or garbage-collected languages can only verify at runtime.
+Rust's ownership model, affine type system (move semantics),
+and zero-cost abstractions enable safety and correctness guarantees at compile time that dynamically typed or
+garbage-collected languages can only verify at runtime.
 
----
 
 ## 1. Typestate Pattern
 
 ### Intent & Problem
-In classic object-oriented programming (e.g., the GoF State Pattern), invalid operations are typically caught at runtime by throwing exceptions (e.g., attempting to publish an unapproved draft, or calling `.read()` on an uninitialized socket).
+In classic object-oriented programming (e.g., the GoF State Pattern),
+invalid operations are typically caught at runtime by throwing exceptions (e.g.,
+attempting to publish an unapproved draft, or calling `.read()` on an uninitialized socket).
 
-The **Typestate Pattern** leverages Rust's type system and move semantics to encode an entity's lifecycle state directly into its type parameters. Transitions consume `self` by value, making obsolete states inaccessible and enforcing valid state progressions at compile time.
+The **Typestate Pattern** leverages Rust's type system and move semantics to encode an entity's lifecycle state
+directly into its type parameters. Transitions consume `self` by value,
+making obsolete states inaccessible and enforcing valid state progressions at compile time.
 
 ### Implementation
 
-> Source: [`examples/rust/src/patterns/idiomatic/typestate.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/typestate.rs)
+> Source: [`examples/rust/src/patterns/idiomatic/typestate.rs`][1]
 
 ```rust
 use std::marker::PhantomData;
@@ -83,18 +88,21 @@ println!("{}", published.render());
 #### When NOT to Use
 - Highly cyclic or dynamic state machines where transitions bounce arbitrarily between states based on continuous external runtime inputs (prefer an `enum` with a transition function).
 
----
 
 ## 2. RAII Drop Guard Pattern
 
 ### Intent & Problem
-Managing resources (file handles, database transactions, mutex locks, temporary files) manually across error paths is error-prone. In languages without deterministic destruction, developers must rely on `finally` blocks, `defer`, or `using` statements.
+Managing resources (file handles, database transactions, mutex locks,
+temporary files) manually across error paths is error-prone. In languages without deterministic destruction,
+developers must rely on `finally` blocks, `defer`, or `using` statements.
 
-In Rust, **Resource Acquisition Is Initialization (RAII)** is guaranteed by the `Drop` trait. When a guard leaves scope—whether normally or via early returns or panics—its `drop(&mut self)` method is deterministically invoked.
+In Rust, **Resource Acquisition Is Initialization (RAII)** is guaranteed by the `Drop` trait.
+When a guard leaves scope,whether normally or via early returns or panics,its `drop(&mut self)` method is
+deterministically invoked.
 
 ### Implementation
 
-> Source: [`examples/rust/src/patterns/idiomatic/raii_guard.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/raii_guard.rs)
+> Source: [`examples/rust/src/patterns/idiomatic/raii_guard.rs`][2]
 
 ```rust
 pub struct TransactionGuard<'a> {
@@ -138,18 +146,21 @@ impl<'a> Drop for TransactionGuard<'a> {
 #### When NOT to Use
 - Operations requiring asynchronous cleanup or complex user confirmation before release (cannot be handled inside synchronous `drop()`).
 
----
 
 ## 3. Newtype Pattern
 
 ### Intent & Problem
-Type aliases (e.g. `type UserId = u64; type OrderId = u64;`) in languages with structural or type-synonym systems do not create distinct types. A function `fn process_order(user: UserId, order: OrderId)` can accidentally be called with swapped arguments without compiler warning.
+Type aliases (e.g.
+`type UserId = u64; type OrderId = u64;`) in languages with structural or type-synonym systems do not create distinct
+types. A function `fn process_order(user: UserId,
+order: OrderId)` can accidentally be called with swapped arguments without compiler warning.
 
-The **Newtype Pattern** wraps an existing type in a single-field tuple struct (`struct UserId(pub u64);`), creating a distinct nominal type with zero runtime overhead.
+The **Newtype Pattern** wraps an existing type in a single-field tuple struct (`struct UserId(pub u64);`),
+creating a distinct nominal type with zero runtime overhead.
 
 ### Implementation
 
-> Source: [`examples/rust/src/patterns/idiomatic/newtype.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/newtype.rs)
+> Source: [`examples/rust/src/patterns/idiomatic/newtype.rs`][3]
 
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -190,9 +201,16 @@ impl Email {
 #### When NOT to Use
 - Simple internal variables or temporary scratchpad calculations where wrapping primitive values produces unnecessary dereference ceremony (`val.0`).
 
----
 
 ## Further Reading & References
 
-- **The Rust Book**: [Encoding States and Behavior as Types](https://doc.rust-lang.org/book/ch18-03-oo-design-patterns.html#encoding-states-and-behavior-as-types) and [Running Code on Cleanup with the `Drop` Trait](https://doc.rust-lang.org/book/ch15-03-drop.html).
-- **Rust Design Patterns**: [RAII with Guards](https://rust-unofficial.github.io/patterns/patterns/behavioural/RAII.html) and [Newtype Idiom](https://rust-unofficial.github.io/patterns/patterns/behavioural/newtype.html).
+- **The Rust Book**: [Encoding States and Behavior as Types][4] and [Running Code on Cleanup with the `Drop` Trait][5].
+- **Rust Design Patterns**: [RAII with Guards][6] and [Newtype Idiom][7].
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/typestate.rs
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/raii_guard.rs
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/newtype.rs
+[4]: https://doc.rust-lang.org/book/ch18-03-oo-design-patterns.html#encoding-states-and-behavior-as-types
+[5]: https://doc.rust-lang.org/book/ch15-03-drop.html
+[6]: https://rust-unofficial.github.io/patterns/patterns/behavioural/RAII.html
+[7]: https://rust-unofficial.github.io/patterns/patterns/behavioural/newtype.html

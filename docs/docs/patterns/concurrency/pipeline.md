@@ -10,17 +10,21 @@ import TabItem from '@theme/TabItem';
 
 # Pipeline Pattern
 
-The **Pipeline Pattern** (also known as *Pipes and Filters* or *Fan-Out/Fan-In Pipeline*) is a concurrency pattern that structures data processing into discrete sequential stages connected by communication channels or queues. Each stage performs a specific transformation and passes the result downstream.
+The **Pipeline Pattern** (also known as *Pipes and Filters* or *Fan-Out/Fan-In Pipeline*) is a concurrency pattern that
+structures data processing into discrete sequential stages connected by communication channels or queues.
+Each stage performs a specific transformation and passes the result downstream.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of a car wash conveyor belt. One station rinses the car, the next applies soap, the third scrubs, and the last dries it—all at the same time on different cars. Rather than washing one car from start to finish before the next enters, each station stays busy and cars leave the tunnel continuously.
+Think of a car wash conveyor belt. One station rinses the car, the next applies soap, the third scrubs,
+and the last dries it, all at the same time on different cars.
+Each station stays busy while cars leave the tunnel continuously.
 
-Monolithic batch-processing pipelines force an entire dataset through one operation before starting the next (e.g. read 100,000 records, then parse all 100,000, then filter all, then write all). This causes:
+Monolithic batch-processing pipelines force an entire dataset through one operation before starting the next (e.g.
+read 100,000 records, then parse all 100,000, then filter all, then write all). This causes:
 1. High memory consumption storing intermediate collections.
 2. Low CPU utilization, since cores sit idle waiting for I/O operations.
 3. High latency before first results are produced.
@@ -30,7 +34,6 @@ The Pipeline pattern solves this by:
 - Allowing upstream stages to produce item `N + 1` while downstream stages are still processing item `N`.
 - Scaling individual bottlenecks via Fan-Out (parallel workers per stage) and Fan-In (merging results).
 
----
 
 ## Structural Diagram
 
@@ -46,7 +49,6 @@ flowchart LR
     Stage3 --> Out([Output Results])
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -59,14 +61,13 @@ flowchart LR
 - When stages are tightly coupled and cannot process items independently.
 - When dataset size is negligible and channel synchronization overhead exceeds sequential computation cost.
 
----
 
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`examples/typescript/src/patterns/concurrency/pipeline.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/concurrency/pipeline.ts)
+> Source: [`examples/typescript/src/patterns/concurrency/pipeline.ts`][1]
 
 ```typescript
 export type PipelineStage<TIn, TOut> = (input: TIn) => Promise<TOut> | TOut;
@@ -98,7 +99,7 @@ export class AsyncPipeline<TIn, TOut> {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`examples/go/pkg/patterns/concurrency/pipeline.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/pipeline.go) · See also [Go Idiomatic Channel Pipelines](../../idiomatic/go.md#2-goroutine--channel-pipelines) for `context.Context` cancellation.
+> Source: [`examples/go/pkg/patterns/concurrency/pipeline.go`][2] · See also [Go Idiomatic Channel Pipelines](../../idiomatic/go.md#2-goroutine--channel-pipelines) for `context.Context` cancellation.
 
 ```go
 package concurrency
@@ -136,7 +137,7 @@ func FanIn(channels ...<-chan int) <-chan int {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`examples/python/src/design_patterns/patterns/concurrency/pipeline.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/concurrency/pipeline.py)
+> Source: [`examples/python/src/design_patterns/patterns/concurrency/pipeline.py`][3]
 
 ```python
 import asyncio
@@ -237,11 +238,17 @@ fun processPipeline(input: Flow<Int>): Flow<String> = input
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Go Concurrency Patterns**: [Pipelines and cancellation — The Go Blog](https://go.dev/blog/pipelines).
-- **Java Documentation**: [`CompletableFuture` — Java SE API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html).
-- **Kotlin Documentation**: [Asynchronous Flow — Kotlin Docs](https://kotlinlang.org/docs/flow.html).
+- **Go Concurrency Patterns**: [Pipelines and cancellation - The Go Blog][4].
+- **Java Documentation**: [`CompletableFuture` - Java SE API][5].
+- **Kotlin Documentation**: [Asynchronous Flow - Kotlin Docs][6].
 - **POSA1**: Frank Buschmann et al., *Pattern-Oriented Software Architecture, Volume 1* (Pipes and Filters).
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/concurrency/pipeline.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/pipeline.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/concurrency/pipeline.py
+[4]: https://go.dev/blog/pipelines
+[5]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html
+[6]: https://kotlinlang.org/docs/flow.html

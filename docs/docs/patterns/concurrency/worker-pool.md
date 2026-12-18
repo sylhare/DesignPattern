@@ -10,17 +10,21 @@ import TabItem from '@theme/TabItem';
 
 # Worker Pool Pattern
 
-The **Worker Pool Pattern** (also known as *Thread Pool*) maintains a fixed or dynamic pool of worker threads, goroutines, or async worker coroutines to process incoming tasks from a shared work queue. It limits the total number of concurrently executing tasks, preventing resource exhaustion while maximizing throughput.
+The **Worker Pool Pattern** (also known as *Thread Pool*) maintains a fixed or dynamic pool of worker threads,
+goroutines, or async worker coroutines to process incoming tasks from a shared work queue.
+It limits the total number of concurrently executing tasks, preventing resource exhaustion while maximizing throughput.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of a bank branch with four teller windows and a single velvet-rope queue. Even if fifty customers walk in at once, the bank does not hire fifty temporary tellers; instead, customers wait in line and step up as soon as one of the four tellers finishes. Work stays steady, and the floor never runs out of space.
+Think of a bank branch with four teller windows and a single velvet-rope queue. Even if fifty customers walk in at once,
+they wait in line and step up as soon as one of the four tellers finishes. Work stays steady,
+and the floor never runs out of space.
 
-Spawning an unbounded number of OS threads or async tasks for every incoming request (e.g. `10,000` concurrent requests) quickly crashes an application through:
+Spawning an unbounded number of OS threads or async tasks for every incoming request (e.g.
+`10,000` concurrent requests) quickly crashes an application through:
 1. Out-of-memory errors due to thread stack allocations.
 2. Crippling CPU context-switching overhead.
 3. Overwhelming downstream databases or third-party APIs with connection flooding.
@@ -31,7 +35,6 @@ The Worker Pool pattern solves this by:
 - Reusing existing workers rather than continuously creating and destroying threads.
 - Providing controlled throughput and smooth backpressure during traffic spikes.
 
----
 
 ## Structural Diagram
 
@@ -48,7 +51,6 @@ flowchart TD
     WorkerN --> Results
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -61,14 +63,13 @@ flowchart TD
 - When tasks block indefinitely on external events without timeouts, which can starve the pool.
 - In low-concurrency environments where creating a worker pool introduces unnecessary complexity.
 
----
 
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`examples/typescript/src/patterns/concurrency/worker-pool.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/concurrency/worker-pool.ts)
+> Source: [`examples/typescript/src/patterns/concurrency/worker-pool.ts`][1]
 
 ```typescript
 export type Task<T> = () => Promise<T>;
@@ -102,7 +103,7 @@ export class WorkerPool {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`examples/go/pkg/patterns/concurrency/worker_pool.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/worker_pool.go)
+> Source: [`examples/go/pkg/patterns/concurrency/worker_pool.go`][2]
 
 ```go
 package concurrency
@@ -144,7 +145,7 @@ func (wp *WorkerPool) Process(jobs []Job, processFn func(Job) Result) []Result {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`examples/python/src/design_patterns/patterns/concurrency/worker_pool.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/concurrency/worker_pool.py)
+> Source: [`examples/python/src/design_patterns/patterns/concurrency/worker_pool.py`][3]
 
 ```python
 import asyncio
@@ -174,7 +175,7 @@ class WorkerPool:
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`examples/rust/src/patterns/concurrency/worker_pool.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/concurrency/worker_pool.rs)
+> Source: [`examples/rust/src/patterns/concurrency/worker_pool.rs`][4]
 
 ```rust
 use std::sync::{mpsc, Arc, Mutex};
@@ -255,11 +256,18 @@ class WorkerPool(private val concurrency: Int) {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Rust Book**: [Building a Multithreaded Web Server (ThreadPool) — The Rust Programming Language](https://doc.rust-lang.org/book/ch21-02-multithreaded.html).
-- **Go by Example**: [Worker Pools — Go by Example](https://gobyexample.com/worker-pools).
-- **Java Documentation**: [`ExecutorService` — Java SE API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html).
+- **Rust Book**: [Building a Multithreaded Web Server (ThreadPool) - The Rust Programming Language][5].
+- **Go by Example**: [Worker Pools - Go by Example][6].
+- **Java Documentation**: [`ExecutorService` - Java SE API][7].
 - **Java Concurrency**: Brian Goetz et al., *Java Concurrency in Practice* (Chapter 6 & 8: Task Execution and Applying Thread Pools).
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/concurrency/worker-pool.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/worker_pool.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/concurrency/worker_pool.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/concurrency/worker_pool.rs
+[5]: https://doc.rust-lang.org/book/ch21-02-multithreaded.html
+[6]: https://gobyexample.com/worker-pools
+[7]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html

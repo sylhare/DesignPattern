@@ -10,17 +10,20 @@ import TabItem from '@theme/TabItem';
 
 # Iterator Pattern
 
-The **Iterator Pattern** is a behavioral design pattern that lets you traverse elements of a collection without exposing its underlying representation (list, stack, tree, graph, etc.).
+The **Iterator Pattern** is a behavioral design pattern that lets you traverse elements of a collection without
+exposing its underlying representation (list, stack, tree, graph, etc.).
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of a TV remote's "Next Channel" button. You press the same button to step through channels one by one without needing to know whether they are stored on a cable box, a satellite dish, or a streaming app.
+Think of a TV remote's "Next Channel" button.
+You press the same button to step through channels one by one without needing to know whether they are stored on a
+cable box, a satellite dish, or a streaming app.
 
-Collections store data in diverse structures (arrays, linked lists, trees, hash maps). If client code directly accesses underlying pointers or indexing, two problems arise:
+Collections store data in diverse structures (arrays, linked lists, trees, hash maps).
+If client code directly accesses underlying pointers or indexing, two problems arise:
 1. Client code is tightly coupled to the storage structure.
 2. Multiple simultaneous traversals with independent positions become difficult or dangerous.
 
@@ -29,7 +32,6 @@ The Iterator pattern solves this by:
 - Providing standard traversal methods (`hasNext()`, `next()`, `current()`).
 - Allowing multiple iterators to traverse the same collection independently.
 
----
 
 ## Structural Diagram
 
@@ -66,7 +68,6 @@ classDiagram
     ItemCollection ..> ArrayIterator : instantiates
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -79,14 +80,13 @@ classDiagram
 - When working with simple linear arrays in languages that already provide native loops and generator expressions.
 - When traversing requires non-sequential random-access operations.
 
----
 
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`examples/typescript/src/patterns/behavioral/iterator.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/iterator.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/iterator.ts`][1]
 
 ```typescript
 export interface CustomIterator<T> {
@@ -155,7 +155,7 @@ func (s *SliceIterator[T]) Next() (T, bool) {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`examples/python/src/design_patterns/patterns/behavioral/iterator.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/iterator.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/iterator.py`][2]
 
 ```python
 from typing import Generic, List, Optional, TypeVar
@@ -240,10 +240,14 @@ class ItemCollection<T>(private val items: List<T>) : Iterable<T> {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Iterator](https://refactoring.guru/design-patterns/iterator).
+- **Refactoring.Guru**: [Iterator][3].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Iterator, p. 257).
-- **Rust Book**: [Processing a Series of Items with Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html).
+- **Rust Book**: [Processing a Series of Items with Iterators][4].
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/iterator.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/iterator.py
+[3]: https://refactoring.guru/design-patterns/iterator
+[4]: https://doc.rust-lang.org/book/ch13-02-iterators.html

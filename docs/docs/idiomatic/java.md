@@ -7,20 +7,27 @@ description: "Modern Java 21 idioms: Record Pattern Matching, Sealed Types, and 
 
 # Java Modern Patterns
 
-Modern Java (Java 21 LTS) moves beyond class-heavy object-oriented hierarchies. By combining **Data-Oriented Programming (DOP)**—Records, Sealed Interfaces, and Pattern Matching—with **Project Loom Virtual Threads**, Java supports lightweight concurrency and algebraic domain modeling.
+Modern Java (Java 21 LTS) moves beyond class-heavy object-oriented hierarchies.
+By combining **Data-Oriented Programming (DOP)** (Records, Sealed Interfaces,
+and Pattern Matching) with **Project Loom Virtual Threads**,
+Java supports lightweight concurrency and algebraic domain modeling.
 
----
 
 ## 1. Sealed Types & Record Pattern Matching
 
 ### Intent & Problem
-Classic Java applications often model domain state using class hierarchies with abstract methods or the GoF Visitor pattern. Adding new operations across class hierarchies required modifying every class or adding Visitor double-dispatch ceremony. Furthermore, inspecting and extracting fields from payloads resulted in verbose `instanceof` checks and explicit casting.
+Classic Java applications often model domain state using class hierarchies with abstract methods or the GoF Visitor
+pattern.
+Adding new operations across class hierarchies required modifying every class or adding Visitor double-dispatch
+ceremony. Inspecting and extracting fields from payloads also required verbose `instanceof` checks and explicit casting.
 
-In Java 21, **Sealed Interfaces**, **Records**, and **Pattern Matching for `switch`** allow modeling closed algebraic data types with compile-time exhaustiveness checking and direct component deconstruction.
+In Java 21, **Sealed Interfaces**, **Records**,
+and **Pattern Matching for `switch`** allow modeling closed algebraic data types with compile-time exhaustiveness
+checking and direct component deconstruction.
 
 ### Implementation
 
-> Source: [`examples/java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java)
+> Source: [`examples/java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java`][1]
 
 ```java
 public sealed interface PaymentMethod permits CreditCard, BankTransfer, Crypto, Cash {}
@@ -50,7 +57,7 @@ public static String formatPayment(PaymentMethod method) {
 ```
 
 ### Comparison to GoF Patterns
-- **GoF Visitor Pattern**: In classic Java, extending operations across domain classes required implementing `accept(Visitor)` and `visit(ConcreteType)`. With sealed hierarchies and pattern matching, new operations are written as simple pure functions with a `switch` expression—no double-dispatch or visitor interfaces required.
+- **GoF Visitor Pattern**: In classic Java, extending operations across domain classes required implementing `accept(Visitor)` and `visit(ConcreteType)`. With sealed hierarchies and pattern matching, new operations are written as simple pure functions with a `switch` expression, without double-dispatch or visitor interfaces.
 - **GoF State Pattern**: In GoF, state logic is distributed across mutable state classes. With records and pattern matching, domain states are immutable data snapshots and state transitions are pure expressions.
 
 ### When to Use & When NOT to Use
@@ -62,18 +69,22 @@ public static String formatPayment(PaymentMethod method) {
 #### When NOT to Use
 - Open, extensible framework libraries intended for arbitrary subclassing by external downstream developers.
 
----
 
 ## 2. Virtual Threads Concurrency (Project Loom)
 
 ### Intent & Problem
-In traditional Java, a `java.lang.Thread` mapped 1:1 to an operating system (OS) kernel thread. Because OS threads consume significant memory (~1MB stack) and context switching is costly, servers were constrained to a few thousand concurrent threads. Developers were forced into complex reactive programming frameworks (WebFlux, RxJava) to handle high concurrency, resulting in hard-to-debug "callback hell" and lost stack traces.
+In traditional Java, a `java.lang.Thread` mapped 1:1 to an operating system (OS) kernel thread.
+Because OS threads consume significant memory (~1MB stack) and context switching is costly,
+servers were constrained to a few thousand concurrent threads.
+Developers were forced into complex reactive programming frameworks (WebFlux, RxJava) to handle high concurrency,
+resulting in hard-to-debug "callback hell" and lost stack traces.
 
-**Project Loom** introduces **Virtual Threads**—lightweight user-mode threads managed by the JVM runtime rather than the OS. Millions of virtual threads can run concurrently using standard blocking I/O APIs.
+**Project Loom** introduces **Virtual Threads**, lightweight user-mode threads managed by the JVM runtime.
+Millions of virtual threads can run concurrently using standard blocking I/O APIs.
 
 ### Implementation
 
-> Source: [`examples/java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java)
+> Source: [`examples/java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java`][2]
 
 ```java
 public record DashboardData(String userProfile, List<String> orders, int loyaltyPoints) {}
@@ -107,11 +118,18 @@ public static DashboardData fetchDashboard(
 #### When NOT to Use
 - CPU-intensive computational workloads (e.g. video rendering, cryptography, ML training) where thread count is constrained by physical CPU cores and platform threads are required.
 
----
 
 ## Further Reading & References
 
-- **Java Language Specs**: [JEP 409: Sealed Classes](https://openjdk.org/jeps/409), [JEP 440: Record Patterns](https://openjdk.org/jeps/440), [JEP 441: Pattern Matching for `switch`](https://openjdk.org/jeps/441).
-- **Project Loom**: [JEP 444: Virtual Threads](https://openjdk.org/jeps/444).
-- **Data-Oriented Programming**: Brian Goetz, [*Data Oriented Programming in Java*](https://www.infoq.com/articles/data-oriented-programming-java/).
+- **Java Language Specs**: [JEP 409: Sealed Classes][3], [JEP 440: Record Patterns][4], [JEP 441: Pattern Matching for `switch`][5].
+- **Project Loom**: [JEP 444: Virtual Threads][6].
+- **Data-Oriented Programming**: Brian Goetz, [*Data Oriented Programming in Java*][7].
 - **Effective Java**: Joshua Bloch, *Effective Java* (3rd Edition).
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java
+[3]: https://openjdk.org/jeps/409
+[4]: https://openjdk.org/jeps/440
+[5]: https://openjdk.org/jeps/441
+[6]: https://openjdk.org/jeps/444
+[7]: https://www.infoq.com/articles/data-oriented-programming-java/

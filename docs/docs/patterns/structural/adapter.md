@@ -10,24 +10,27 @@ import TabItem from '@theme/TabItem';
 
 # Adapter Pattern
 
-The **Adapter Pattern** (also known as *Wrapper*) is a structural design pattern that allows incompatible interfaces to work together by converting the interface of one class into an interface that clients expect.
+The **Adapter Pattern** (also known as *Wrapper*) is a structural design pattern that allows incompatible interfaces to
+work together by converting the interface of one class into an interface that clients expect.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-A travel power adapter lets a US two-prong plug draw power from a European wall socket without rewiring the laptop or replacing the wall outlet. It sits between two incompatible shapes and translates one physical interface into the other.
+A travel power adapter lets a US two-prong plug draw power from a European wall socket without rewiring the laptop or
+replacing the wall outlet. It sits between two incompatible shapes and translates one physical interface into the other.
 
-When integrating third-party SDKs, legacy systems, or refactored domain libraries, their APIs often do not match your application's domain interfaces. For instance, your billing domain expects `PaymentProcessor.pay(amountInDollars: number)`, but a third-party gateway requires `StripeService.charge(amountInCents: number)`.
+When integrating third-party SDKs, legacy systems, or refactored domain libraries,
+their APIs often do not match your application's domain interfaces. For instance,
+your billing domain expects `PaymentProcessor.pay(amountInDollars: number)`,
+but a third-party gateway requires `StripeService.charge(amountInCents: number)`.
 
 The Adapter solves this by:
 - Wrapping the incompatible service (*Adaptee*).
 - Implementing the standard target interface (*Target*).
 - Translating method signatures, parameters, and return types transparently without modifying either legacy code or client code.
 
----
 
 ## Structural Diagram
 
@@ -51,7 +54,6 @@ classDiagram
     StripePaymentAdapter o--> LegacyStripeService : translates & delegates
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -64,7 +66,6 @@ classDiagram
 - When you control both interfaces and can refactor them to conform to a shared standard directly.
 - When the conceptual mismatch is so severe that simple parameter mapping produces fragile runtime hacks.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -171,15 +172,21 @@ class StripePaymentAdapter(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`examples/typescript/src/patterns/structural/adapter.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/adapter.ts)
-- **Go**: [`examples/go/pkg/patterns/structural/adapter.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/adapter.go)
-- **Python**: [`examples/python/src/design_patterns/patterns/structural/adapter.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/adapter.py)
-- **Rust**: [`examples/rust/src/patterns/structural/adapter.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/adapter.rs)
+- **TypeScript**: [`examples/typescript/src/patterns/structural/adapter.ts`][1]
+- **Go**: [`examples/go/pkg/patterns/structural/adapter.go`][2]
+- **Python**: [`examples/python/src/design_patterns/patterns/structural/adapter.py`][3]
+- **Rust**: [`examples/rust/src/patterns/structural/adapter.rs`][4]
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Adapter](https://refactoring.guru/design-patterns/adapter)
+- [Refactoring.Guru: Adapter][5]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 139-150.
-- [Java SE API: `InputStreamReader`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html) (adapts a byte stream to a character stream)
+- [Java SE API: `InputStreamReader`][6] (adapts a byte stream to a character stream)
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/adapter.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/adapter.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/adapter.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/adapter.rs
+[5]: https://refactoring.guru/design-patterns/adapter
+[6]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html

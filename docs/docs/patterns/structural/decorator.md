@@ -10,24 +10,27 @@ import TabItem from '@theme/TabItem';
 
 # Decorator Pattern
 
-The **Decorator Pattern** (also known as *Wrapper*) is a structural design pattern that lets you attach new behaviors to objects dynamically by placing them inside special wrapper objects that contain the behaviors.
+The **Decorator Pattern** (also known as *Wrapper*) is a structural design pattern that lets you attach new behaviors
+to objects dynamically by placing them inside special wrapper objects that contain the behaviors.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Dressing for winter weather works like the decorator pattern: you put on a base shirt, layer a sweater over it for warmth, and add a raincoat on top for waterproofing. Each layer wraps the previous one and adds a capability without changing the person underneath.
+Dressing for winter weather works like the decorator pattern: you put on a base shirt,
+layer a sweater over it for warmth, and add a raincoat on top for waterproofing.
+Each layer wraps the previous one and adds a capability without changing the person underneath.
 
-Extending functionality via subclassing produces static inheritance trees that cannot be changed at runtime. When features can be combined in arbitrary ways (e.g., logging, encryption, compression, authentication, caching), creating subclasses for every combination causes class explosion.
+Extending functionality via subclassing produces static inheritance trees that cannot be changed at runtime.
+When features can be combined in arbitrary ways (e.g., logging, encryption, compression, authentication, caching),
+creating subclasses for every combination causes class explosion.
 
 The Decorator pattern solves this by:
 - Wrapping the target object with another object implementing the same interface.
 - Passing requests down the chain while adding custom behaviors before or after delegation.
 - Permitting dynamic, runtime composition of multiple decorators in arbitrary orders.
 
----
 
 ## Structural Diagram
 
@@ -63,20 +66,18 @@ classDiagram
     MessageSenderDecorator o--> MessageSender : wraps
 ```
 
----
 
 ## When to Use & When NOT to Use
 
 ### When to Use
 - When you want to assign extra behaviors to objects at runtime without breaking the code that uses these objects.
-- When it is awkward or impossible to extend an object’s logic using inheritance (e.g. final classes).
+- When it is awkward or impossible to extend an object's logic using inheritance (e.g. final classes).
 - When layering middleware or filter chains around service execution.
 
 ### When NOT to Use
 - When the order of decorators is difficult to manage or prone to subtle sequencing bugs.
 - When clients rely heavily on concrete component identities rather than the abstract interface.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -185,18 +186,27 @@ class TimestampDecorator(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`examples/typescript/src/patterns/structural/decorator.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/decorator.ts)
-- **Go**: [`examples/go/pkg/patterns/structural/decorator.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/decorator.go)
-- **Python**: [`examples/python/src/design_patterns/patterns/structural/decorator.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/decorator.py)
-- **Rust**: [`examples/rust/src/patterns/structural/decorator.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/decorator.rs)
-- **Java**: [`PricingDecorator.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/PricingDecorator.java)
-- **Kotlin**: [`Delegation.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt)
+- **TypeScript**: [`examples/typescript/src/patterns/structural/decorator.ts`][1]
+- **Go**: [`examples/go/pkg/patterns/structural/decorator.go`][2]
+- **Python**: [`examples/python/src/design_patterns/patterns/structural/decorator.py`][3]
+- **Rust**: [`examples/rust/src/patterns/structural/decorator.rs`][4]
+- **Java**: [`PricingDecorator.java`][5]
+- **Kotlin**: [`Delegation.kt`][6]
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Decorator](https://refactoring.guru/design-patterns/decorator)
+- [Refactoring.Guru: Decorator][7]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 175-184.
-- [Java SE API: `BufferedInputStream`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedInputStream.html) (classic `java.io` decorator)
-- [Kotlin Documentation: Delegation (`by`)](https://kotlinlang.org/docs/delegation.html)
+- [Java SE API: `BufferedInputStream`][8] (classic `java.io` decorator)
+- [Kotlin Documentation: Delegation (`by`)][9]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/decorator.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/decorator.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/decorator.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/decorator.rs
+[5]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/PricingDecorator.java
+[6]: https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt
+[7]: https://refactoring.guru/design-patterns/decorator
+[8]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedInputStream.html
+[9]: https://kotlinlang.org/docs/delegation.html

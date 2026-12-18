@@ -7,20 +7,24 @@ description: "Modern Pythonic design patterns: Parametrized Decorators, Generato
 
 # Python Idiomatic Patterns
 
-Python balances dynamic flexibility with modern static type checking (via PEP 544 and `typing`). Rather than replicating rigid object-oriented class hierarchies, idiomatic Python leverages first-class functions, generators, and structural subtyping to solve classic architectural problems with minimal boilerplate.
+Python balances dynamic flexibility with modern static type checking (via PEP 544 and `typing`).
+Idiomatic Python uses first-class functions, generators,
+and structural subtyping to solve classic architectural problems with minimal boilerplate.
 
----
 
 ## 1. Parametrized Decorators (`@functools.wraps`)
 
 ### Intent & Problem
-In traditional object-oriented designs, extending or intercepting behavior across disparate methods requires creating Decorator classes, Dynamic Proxies, or Aspect-Oriented Programming (AOP) pointcuts. In Python, functions and methods are first-class citizens.
+In traditional object-oriented designs,
+extending or intercepting behavior across disparate methods requires creating Decorator classes, Dynamic Proxies,
+or Aspect-Oriented Programming (AOP) pointcuts. In Python, functions and methods are first-class citizens.
 
-The **Decorator Pattern** in Python wraps functions or methods using `@decorator` syntax. Using `@functools.wraps`, decorators preserve the original function's metadata (docstrings, function name, annotations).
+The **Decorator Pattern** in Python wraps functions or methods using `@decorator` syntax. Using `@functools.wraps`,
+decorators preserve the original function's metadata (docstrings, function name, annotations).
 
 ### Implementation
 
-> Source: [`examples/python/src/design_patterns/patterns/idiomatic/decorators.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/decorators.py)
+> Source: [`examples/python/src/design_patterns/patterns/idiomatic/decorators.py`][1]
 
 ```python
 import functools, time
@@ -64,18 +68,21 @@ def retry(
 #### When NOT to Use
 - Complex, stateful lifecycle management requiring explicit cleanup or mutation (prefer Context Managers).
 
----
 
 ## 2. Generator Context Managers (`@contextmanager`)
 
 ### Intent & Problem
-Resource management (file handles, database transactions, environment overrides, lock acquisition) requires guaranteed execution of cleanup logic. Writing full context manager classes with `__enter__` and `__exit__` methods introduces boilerplate for simple bracket patterns.
+Resource management (file handles, database transactions, environment overrides,
+lock acquisition) requires guaranteed execution of cleanup logic.
+Writing full context manager classes with `__enter__` and `__exit__` methods introduces boilerplate for simple bracket
+patterns.
 
-The `@contextlib.contextmanager` decorator converts a simple generator function with a `yield` statement into a complete context manager.
+The `@contextlib.contextmanager` decorator converts a simple generator function with a `yield` statement into a
+complete context manager.
 
 ### Implementation
 
-> Source: [`examples/python/src/design_patterns/patterns/idiomatic/context_managers.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/context_managers.py)
+> Source: [`examples/python/src/design_patterns/patterns/idiomatic/context_managers.py`][2]
 
 ```python
 from contextlib import contextmanager
@@ -120,18 +127,23 @@ with managed_transaction(db_session):
 #### When NOT to Use
 - Stateful resources requiring complex multiple methods or re-entrant lifecycle coordination (write a dedicated class with `__enter__` and `__exit__`).
 
----
 
 ## 3. Structural Subtyping with Protocols (`typing.Protocol`)
 
 ### Intent & Problem
-In classic Python, duck typing ("if it walks like a duck, it's a duck") allowed high flexibility but offered no static type safety. Conversely, Abstract Base Classes (ABCs) require explicit nominal inheritance, creating rigid coupling between domain classes and framework packages.
+In classic Python, duck typing ("if it walks like a duck,
+it's a duck") allowed high flexibility but offered no static type safety. Conversely,
+Abstract Base Classes (ABCs) require explicit nominal inheritance,
+creating rigid coupling between domain classes and framework packages.
 
-**PEP 544 Protocols** enable **structural subtyping** (static duck typing). A class satisfies a `Protocol` simply by implementing its methods and attributes—no explicit inheritance or base class registration required. Decorating with `@runtime_checkable` allows `isinstance()` checks at runtime.
+**PEP 544 Protocols** enable **structural subtyping** (static duck typing).
+A class satisfies a `Protocol` by implementing its methods and attributes,
+with no explicit inheritance or base class registration.
+Decorating with `@runtime_checkable` allows `isinstance()` checks at runtime.
 
 ### Implementation
 
-> Source: [`examples/python/src/design_patterns/patterns/idiomatic/protocols.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/protocols.py)
+> Source: [`examples/python/src/design_patterns/patterns/idiomatic/protocols.py`][3]
 
 ```python
 from typing import Any, Protocol, runtime_checkable
@@ -153,7 +165,8 @@ def export_rendered(item: Renderable) -> str:
 ```
 
 ### Why Python Provides This Idiom
-Protocols allow Python developers to preserve the idiomatic dynamic duck-typing philosophy while gaining static analysis and autocomplete support in tools like `mypy` and `pyright`.
+Protocols allow Python developers to preserve the idiomatic dynamic duck-typing philosophy while gaining static
+analysis and autocomplete support in tools like `mypy` and `pyright`.
 
 ### Comparison to GoF Patterns
 - **GoF Strategy / Interface Segregation**: In Java or C++, implementing a Strategy requires inheriting from an interface. With Python Protocols, third-party libraries and existing domain models can be used as strategies without modifying their source code or injecting adapter classes.
@@ -167,9 +180,17 @@ Protocols allow Python developers to preserve the idiomatic dynamic duck-typing 
 #### When NOT to Use
 - Internal implementation inheritance where code sharing and default method implementations are required (prefer Abstract Base Classes or composition).
 
----
 
 ## Further Reading & References
 
-- **Python PEPs**: [PEP 318 — Decorators for Functions and Methods](https://peps.python.org/pep-0318/), [PEP 343 — The `with` Statement](https://peps.python.org/pep-0343/), [PEP 544 — Protocols: Structural subtyping](https://peps.python.org/pep-0544/).
-- **Python Documentation**: [`functools.wraps`](https://docs.python.org/3/library/functools.html#functools.wraps) and [`contextlib.contextmanager`](https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager).
+- **Python PEPs**: [PEP 318: Decorators for Functions and Methods][4], [PEP 343: The `with` Statement][5], [PEP 544: Protocols: Structural subtyping][6].
+- **Python Documentation**: [`functools.wraps`][7] and [`contextlib.contextmanager`][8].
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/decorators.py
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/context_managers.py
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/protocols.py
+[4]: https://peps.python.org/pep-0318/
+[5]: https://peps.python.org/pep-0343/
+[6]: https://peps.python.org/pep-0544/
+[7]: https://docs.python.org/3/library/functools.html#functools.wraps
+[8]: https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager

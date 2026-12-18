@@ -7,20 +7,24 @@ description: "Language-level patterns in Kotlin: Class and Property Delegation a
 
 # Kotlin Idiomatic Patterns
 
-Kotlin is designed to eliminate common Java boilerplate while enforcing expressive, type-safe constructs. Two of Kotlin's defining language features are native **Delegation** (for both classes and properties) and **Type-Safe DSL Builders** (enabled by function literals with receiver and `@DslMarker`).
+Kotlin is designed to eliminate common Java boilerplate while enforcing expressive, type-safe constructs.
+Two of Kotlin's defining language features are native **Delegation** (for both classes and properties) and **Type-Safe
+DSL Builders** (enabled by function literals with receiver and `@DslMarker`).
 
----
 
 ## 1. Class & Property Delegation
 
 ### Intent & Problem
-In traditional OOP languages, implementing the Decorator or Proxy patterns requires forwarding every method call on an interface to the underlying wrapped object. In large interfaces, this produces repetitive delegation code. Furthermore, managing state observers, lazy initialization, and field validation often clutters class bodies with repetitive getter/setter logic.
+In traditional OOP languages,
+implementing the Decorator or Proxy patterns requires forwarding every method call on an interface to the underlying
+wrapped object. In large interfaces, this produces repetitive delegation code. Managing state observers,
+lazy initialization, and field validation also clutters class bodies with repetitive getter/setter logic.
 
 Kotlin introduces the `by` keyword to support first-class **Class Delegation** and **Property Delegation**.
 
 ### Class Delegation Implementation
 
-> Source: [`examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt)
+> Source: [`examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt`][1]
 
 ```kotlin
 interface DocumentService {
@@ -77,18 +81,20 @@ class UserAccount(initialUsername: String, initialScore: Int = 0) {
 #### When NOT to Use
 - Trivial classes where no decoration or delegation exists and simple private fields suffice.
 
----
 
 ## 2. Type-Safe DSL Builders
 
 ### Intent & Problem
-Constructing complex, hierarchical structures (e.g., HTML, SQL queries, UI hierarchies, build scripts) with classic Builder classes requires verbose method chaining (`builder.startTag("div").addChild(...)`) that fails to visually mirror the nested hierarchy and lacks compile-time scope isolation.
+Constructing complex, hierarchical structures (e.g., HTML, SQL queries, UI hierarchies,
+build scripts) with classic Builder classes requires verbose method chaining (`builder.startTag("div").addChild(...)`)
+that fails to visually mirror the nested hierarchy and lacks compile-time scope isolation.
 
-Kotlin's **Type-Safe Builders** combine **function literals with receiver** (`T.() -> Unit`) and the `@DslMarker` annotation to provide declarative syntax with compile-time nesting safety.
+Kotlin's **Type-Safe Builders** combine **function literals with receiver** (`T.() -> Unit`) and the `@DslMarker`
+annotation to provide declarative syntax with compile-time nesting safety.
 
 ### Implementation
 
-> Source: [`examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt)
+> Source: [`examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt`][2]
 
 ```kotlin
 @DslMarker
@@ -138,7 +144,9 @@ val page = html {
 ```
 
 ### Why Kotlin Provides This Idiom
-Lambdas with receiver give code blocks direct access to member functions of a target object without explicit prefixes (`it.` or `this.`). The `@DslMarker` annotation prevents cross-scope method leaks (e.g. calling an outer tag's helper inside an inner tag without an explicit label).
+Lambdas with receiver give code blocks direct access to member functions of a target object without explicit prefixes
+(`it.` or `this.`). The `@DslMarker` annotation prevents cross-scope method leaks (e.g.
+calling an outer tag's helper inside an inner tag without an explicit label).
 
 ### Comparison to GoF Patterns
 - **GoF Builder Pattern**: Classic Builder builds a single flat product. A Kotlin Type-Safe DSL dynamically builds nested, tree-structured composite objects with native language syntax that looks like a declarative markup language while remaining strictly type-checked by the compiler.
@@ -152,9 +160,14 @@ Lambdas with receiver give code blocks direct access to member functions of a ta
 #### When NOT to Use
 - Flat object construction where standard Kotlin data classes with default and named arguments are simpler and carry zero syntactic overhead.
 
----
 
 ## Further Reading & References
 
-- **Kotlin Documentation**: [Delegation](https://kotlinlang.org/docs/delegation.html) and [Delegated Properties](https://kotlinlang.org/docs/delegated-properties.html).
-- **Kotlin Documentation**: [Type-Safe Builders](https://kotlinlang.org/docs/type-safe-builders.html).
+- **Kotlin Documentation**: [Delegation][3] and [Delegated Properties][4].
+- **Kotlin Documentation**: [Type-Safe Builders][5].
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt
+[3]: https://kotlinlang.org/docs/delegation.html
+[4]: https://kotlinlang.org/docs/delegated-properties.html
+[5]: https://kotlinlang.org/docs/type-safe-builders.html

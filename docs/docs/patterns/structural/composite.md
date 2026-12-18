@@ -10,24 +10,29 @@ import TabItem from '@theme/TabItem';
 
 # Composite Pattern
 
-The **Composite Pattern** is a structural design pattern that lets you compose objects into tree structures to represent part-whole hierarchies. Composite allows clients to treat individual objects and compositions of objects uniformly.
+The **Composite Pattern** is a structural design pattern that lets you compose objects into tree structures to
+represent part-whole hierarchies.
+Composite allows clients to treat individual objects and compositions of objects uniformly.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Shipping boxes containing smaller boxes and individual products follow the composite pattern: to find the total weight of a shipment, you ask the outer parcel for its weight. A single item returns its own weight, while a box sums the weights of everything packed inside it.
+Shipping boxes containing smaller boxes and individual products follow the composite pattern: to find the total weight
+of a shipment, you ask the outer parcel for its weight. A single item returns its own weight,
+while a box sums the weights of everything packed inside it.
 
-In hierarchical models like file systems, GUI component trees, or corporate organizational charts, client code often needs to distinguish between leaf nodes (e.g. `File`) and branch containers (e.g. `Directory`). Checking node types and casting before performing operations (such as calculating size or rendering) scatters brittle branching throughout clients.
+In hierarchical models like file systems, GUI component trees, or corporate organizational charts,
+client code often needs to distinguish between leaf nodes (e.g. `File`) and branch containers (e.g. `Directory`).
+Checking node types and casting before performing operations (such as calculating size or rendering) scatters brittle
+branching throughout clients.
 
 The Composite pattern solves this by:
 - Defining a unified component interface common to both leaf and composite elements.
 - Allowing composite nodes to contain collections of components and delegate calls recursively.
 - Treating single objects and entire trees interchangeably from the caller's perspective.
 
----
 
 ## Structural Diagram
 
@@ -60,7 +65,6 @@ classDiagram
     DirectoryNode o--> FileSystemNode : children
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -72,7 +76,6 @@ classDiagram
 - When components have substantially different capabilities and forcing a common interface produces empty, stubbed, or throwing methods.
 - When the structure is purely flat without nesting.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -198,13 +201,17 @@ class DirectoryNode(override val name: String) : FileSystemNode {
 
 ### Full Runnable Code
 
-- **TypeScript**: [`examples/typescript/src/patterns/structural/composite.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/composite.ts)
-- **Python**: [`examples/python/src/design_patterns/patterns/structural/composite.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/composite.py)
+- **TypeScript**: [`examples/typescript/src/patterns/structural/composite.ts`][1]
+- **Python**: [`examples/python/src/design_patterns/patterns/structural/composite.py`][2]
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Composite](https://refactoring.guru/design-patterns/composite)
+- [Refactoring.Guru: Composite][3]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 163-173.
-- [MDN Web Docs: Document Object Model (DOM)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) (real-world tree of uniform `Node` objects)
+- [MDN Web Docs: Document Object Model (DOM)][4] (real-world tree of uniform `Node` objects)
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/composite.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/composite.py
+[3]: https://refactoring.guru/design-patterns/composite
+[4]: https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model

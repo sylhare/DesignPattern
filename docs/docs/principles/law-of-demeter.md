@@ -10,7 +10,9 @@ import TabItem from '@theme/TabItem';
 
 # Law of Demeter (Principle of Least Knowledge)
 
-The **Law of Demeter (LoD)**, also known as the **Principle of Least Knowledge**, states that a given unit of software should only have knowledge of closely related units and should avoid reaching deeply into collaborator internals.
+The **Law of Demeter (LoD)**, also known as the **Principle of Least Knowledge**,
+states that a given unit of software should only have knowledge of closely related units and should avoid reaching
+deeply into collaborator internals.
 
 > *"Each unit should have only limited knowledge about other units: only units 'closely' related to the current unit. Talk only to your immediate friends; don't talk to strangers."*
 
@@ -27,7 +29,6 @@ flowchart TD
     end
 ```
 
----
 
 ## The "Train Wreck" Smell
 
@@ -45,7 +46,6 @@ function getCustomerPostalCode(order: Order): string {
 2. **Leaky Encapsulation**: Callers assume internal domain structure and object relationships.
 3. **Testing Overhead**: Mocking requires deep hierarchies: `order.getCustomer()` returning a mock, whose `getDeliveryAddress()` returns another mock, etc.
 
----
 
 ## Remedy 1: Tell, Don't Ask
 
@@ -113,7 +113,6 @@ class Customer:
 </TabItem>
 </Tabs>
 
----
 
 ## Remedy 2: Delegation & Wrapper Queries
 
@@ -228,24 +227,32 @@ class Order:
 </TabItem>
 </Tabs>
 
----
 
 ## Fluent APIs vs. Law of Demeter
 
-Does a builder pattern (`builder.withName("A").withAge(30).build()`) or stream pipeline (`list.stream().filter().map().collect()`) violate the Law of Demeter?
+Does a builder pattern (`builder.withName("A").withAge(30).build()`) or stream pipeline
+(`list.stream().filter().map().collect()`) violate the Law of Demeter?
 
 **No.** The Law of Demeter governs *structural coupling between different domain concepts*.
 - Returning `this` in a fluent builder does not expose foreign collaborator boundaries. See the runnable [Builder](../patterns/creational/builder.md) and [Facade](../patterns/structural/facade.md) examples in the repository:
-  - TypeScript: [`facade.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/facade.ts), [`builder.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/builder.ts)
-  - Go: [`facade.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/facade.go), [`builder.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/builder.go)
-  - Python: [`aggregate.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/aggregate.py) (Aggregate Root encapsulating `OrderLine` access)
+  - TypeScript: [`facade.ts`][1], [`builder.ts`][2]
+  - Go: [`facade.go`][3], [`builder.go`][4]
+  - Python: [`aggregate.py`][5] (Aggregate Root encapsulating `OrderLine` access)
 - Stream transformations return new data structures of the same abstraction pipeline rather than navigating deep object hierarchies.
 
----
 
 ## Further Reading & References
 
-- Karl J. Lieberherr & Ian M. Holland — *Assuring Good Style for Object-Oriented Programs* (IEEE Software, 1989)
-- [Martin Fowler — TellDontAsk](https://martinfowler.com/bliki/TellDontAsk.html)
-- [Refactoring.Guru — Message Chains Code Smell](https://refactoring.guru/smells/message-chains)
-- [Refactoring.Guru — Hide Delegate](https://refactoring.guru/hide-delegate)
+- Karl J. Lieberherr & Ian M. Holland, *Assuring Good Style for Object-Oriented Programs* (IEEE Software, 1989)
+- [Martin Fowler: TellDontAsk][6]
+- [Refactoring.Guru: Message Chains Code Smell][7]
+- [Refactoring.Guru: Hide Delegate][8]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/facade.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/builder.ts
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/facade.go
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/builder.go
+[5]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/aggregate.py
+[6]: https://martinfowler.com/bliki/TellDontAsk.html
+[7]: https://refactoring.guru/smells/message-chains
+[8]: https://refactoring.guru/hide-delegate

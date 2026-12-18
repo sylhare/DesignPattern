@@ -1,10 +1,11 @@
 # Design Patterns
 
-A modern polyglot repository showcasing classic and contemporary Design Patterns, Idiomatic Language Paradigms, Compound Synergies, and Architectural Layouts across 7 primary language toolchains and runtimes.
+A modern polyglot repository showcasing classic and contemporary Design Patterns, Idiomatic Language Paradigms,
+Compound Synergies, and Architectural Layouts across 7 primary language toolchains and runtimes.
 
-📖 **Live Documentation & Interactive Reference Hub**: [https://sylhare.github.io/DesignPattern/](https://sylhare.github.io/DesignPattern/)
+📖 **Live Documentation & Interactive Reference Hub**:
+[https://sylhare.github.io/DesignPattern/][1]
 
----
 
 ## Table of Contents
 
@@ -32,7 +33,6 @@ A modern polyglot repository showcasing classic and contemporary Design Patterns
 - [CI / Automation & Deployment](#ci--automation--deployment)
 - [License](#license)
 
----
 
 ## Overview
 
@@ -46,7 +46,6 @@ This repository is a multi-language monorepo demonstrating idiomatic design patt
 - **Rust** (`examples/rust/`): Rust 2021 edition, Cargo, and native unit/integration tests.
 - **Documentation Hub** (`docs/`): Production Docusaurus v3 site with Mermaid diagrams and polyglot code tabs.
 
----
 
 ## Repository Structure
 
@@ -69,11 +68,11 @@ This repository is a multi-language monorepo demonstrating idiomatic design patt
     └── deploy-docs.yml   # Builds and deploys Docusaurus to GitHub Pages
 ```
 
----
 
 ## Quick Start (Monorepo)
 
-A root `Makefile` provides unified targets to run the complete test suite across all languages or target specific stacks:
+A root `Makefile` provides unified targets to run the complete test suite across all languages or target specific
+stacks:
 
 ```bash
 # Run tests for all languages (TypeScript, Python, Go, Rust, Java, Kotlin)
@@ -88,7 +87,6 @@ make test-java     # Java / Gradle
 make test-kotlin   # Kotlin / Gradle
 ```
 
----
 
 ## Language Project Quickstarts
 
@@ -158,11 +156,11 @@ cargo test --manifest-path examples/rust/Cargo.toml
 cargo test --manifest-path examples/rust/Cargo.toml -- --nocapture
 ```
 
----
 
 ## Documentation Development
 
-The documentation hub is powered by **Docusaurus v3** with support for Mermaid diagrams, dark/light theme, search, and synchronized polyglot code tabs (`<Tabs groupId="language">`).
+The documentation hub is powered by **Docusaurus v3** with support for Mermaid diagrams, dark/light theme, search,
+and synchronized polyglot code tabs (`<Tabs groupId="language">`).
 
 ```bash
 # Install documentation dependencies
@@ -178,9 +176,10 @@ npm --prefix docs run build
 npm --prefix docs run serve
 ```
 
-Published documentation is automatically deployed to GitHub Pages at [https://sylhare.github.io/DesignPattern/](https://sylhare.github.io/DesignPattern/) via `.github/workflows/deploy-docs.yml`.
+Published documentation is automatically deployed to GitHub Pages at
+[https://sylhare.github.io/DesignPattern/][1] via
+`.github/workflows/deploy-docs.yml`.
 
----
 
 ## Pattern & Architecture Catalog
 
@@ -246,7 +245,6 @@ Published documentation is automatically deployed to GitHub Pages at [https://sy
 - **Deterministic Decision Trees**: Algorithmic routing from design problem space to matching GoF, concurrency, and architectural patterns.
 - **Smell-to-Pattern Matrix**: Diagnostic lookup table mapping 9 classic structural smells (God Class, Primitive Obsession, Feature Envy, Shotgun Surgery, etc.) to primary remedies, lightweight non-pattern alternatives, and overkill risks.
 
----
 
 ## CI / Automation & Deployment
 
@@ -254,8 +252,9 @@ All codebases and documentation are continuously validated via GitHub Actions:
 - **CI Pipeline** (`.github/workflows/ci.yml`): Executes TypeScript Vitest, Go test, Python Pytest, Rust cargo test, Java Gradle test, Kotlin Gradle test, and Docusaurus production build on every push and pull request.
 - **Docs Deployment** (`.github/workflows/deploy-docs.yml`): Automatically builds and deploys static documentation assets to GitHub Pages on every push to `master` (and `v2` when configured).
 
----
 
 ## License
 
 This repository is maintained by DesignPattern Maintainers. Distributed under the MIT License.
+
+[1]: https://sylhare.github.io/DesignPattern/

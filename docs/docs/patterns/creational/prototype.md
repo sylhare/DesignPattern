@@ -10,24 +10,26 @@ import TabItem from '@theme/TabItem';
 
 # Prototype Pattern
 
-The **Prototype Pattern** is a creational design pattern that allows copying existing objects without making your code dependent on their concrete classes.
+The **Prototype Pattern** is a creational design pattern that allows copying existing objects without making your code
+dependent on their concrete classes.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-When you need twenty copies of a pre-formatted contract template, you do not retype the document from scratch each time. You duplicate the master copy and fill in the client-specific fields on each independent copy.
+When you need twenty copies of a pre-formatted contract template, you do not retype the document from scratch each time.
+You duplicate the master copy and fill in the client-specific fields on each independent copy.
 
-Direct object duplication via `new` operators requires knowing private state, nested references, and exact concrete types. If an object contains deep collections or configuration graphs, copying from the outside leads to leaky abstractions or shallow reference bugs.
+Direct object duplication via `new` operators requires knowing private state, nested references,
+and exact concrete types. If an object contains deep collections or configuration graphs,
+copying from the outside leads to leaky abstractions or shallow reference bugs.
 
 The Prototype pattern solves this by:
 - Declaring a common `clone()` interface on the object itself.
 - Encapsulating the deep copying mechanics inside the class that owns the data.
 - Enabling runtime composition of pre-configured prototype instances.
 
----
 
 ## Structural Diagram
 
@@ -49,7 +51,6 @@ classDiagram
     Cloneable <|.. DocumentPrototype
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -62,7 +63,6 @@ classDiagram
 - When cloning complex circular reference graphs creates brittle or impossible clone routines.
 - For simple value objects where standard copy semantics or spread operators suffice.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -178,14 +178,19 @@ data class DocumentPrototype(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`examples/typescript/src/patterns/creational/prototype.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/prototype.ts)
-- **Python**: [`examples/python/src/design_patterns/patterns/creational/prototype.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/prototype.py)
+- **TypeScript**: [`examples/typescript/src/patterns/creational/prototype.ts`][1]
+- **Python**: [`examples/python/src/design_patterns/patterns/creational/prototype.py`][2]
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Prototype](https://refactoring.guru/design-patterns/prototype)
+- [Refactoring.Guru: Prototype][3]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 117-126.
-- [Python Documentation: `copy` module](https://docs.python.org/3/library/copy.html)
-- [Rust Standard Library: `std::clone::Clone`](https://doc.rust-lang.org/std/clone/trait.Clone.html)
+- [Python Documentation: `copy` module][4]
+- [Rust Standard Library: `std::clone::Clone`][5]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/prototype.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/prototype.py
+[3]: https://refactoring.guru/design-patterns/prototype
+[4]: https://docs.python.org/3/library/copy.html
+[5]: https://doc.rust-lang.org/std/clone/trait.Clone.html

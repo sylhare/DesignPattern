@@ -10,7 +10,9 @@ import TabItem from '@theme/TabItem';
 
 # Domain-Driven Design (DDD) Tactical Slice
 
-**Domain-Driven Design (DDD)**, introduced by Eric Evans, aligns software design with complex business logic through a shared **Ubiquitous Language** and a suite of tactical patterns.
+**Domain-Driven Design (DDD)**, introduced by Eric Evans,
+aligns software design with complex business logic through a shared **Ubiquitous Language** and a suite of tactical
+patterns.
 
 ```mermaid
 graph TD
@@ -31,11 +33,12 @@ graph TD
     Repo[OrderRepository] -->|loads & saves whole aggregate| AR
 ```
 
----
 
 ## Problem Solved & Intent
 
-In large enterprise systems, domain logic often degenerates into an **Anemic Domain Model**—classes with public getters and setters with zero invariant validation. Business logic becomes scattered across controllers, services, and database triggers.
+In large enterprise systems, domain logic often degenerates into an **Anemic Domain Model**,
+where classes expose public getters and setters with no invariant validation.
+Business logic becomes scattered across controllers, services, and database triggers.
 This causes:
 - **Corrupted Invariants**: Entities end up in illegal states (e.g. an order with negative totals, or confirmed orders missing line items).
 - **Transactional Anomalies**: Multiple users or threads concurrently modify related child entities without aggregate-level consistency boundaries.
@@ -47,7 +50,6 @@ Tactical DDD resolves these issues by enforcing:
 3. **Domain Events**: Decoupling side effects from transactional state mutations.
 4. **Repositories**: Managing whole aggregate lifecycles as cohesive units.
 
----
 
 ## When to Use & When NOT to Use
 
@@ -60,7 +62,6 @@ Tactical DDD resolves these issues by enforcing:
 - **Simple CRUD Applications**: Flat database record-keeping apps where entities are just data holders (imposing DDD creates unnecessary abstraction layers).
 - **Reporting & Read-Heavy Services**: Analytic dashboards or CQRS query sides where flat DTO projections or raw SQL queries are far more efficient.
 
----
 
 ## Tactical Building Blocks
 
@@ -117,14 +118,12 @@ class Money:
 </TabItem>
 </Tabs>
 
----
 
 ### 2. Entities
-- **Characteristics**: Defined by their identity thread across time and state mutations, not just their attributes.
+- **Characteristics**: Defined by their continuous identity across time and state mutations.
 - **Example**: `OrderLine` has an identifier (`line_id`), references a `ProductId`, and holds quantity and price.
 - **Access**: External consumers cannot manipulate `OrderLine` directly; all changes must pass through the Aggregate Root.
 
----
 
 ### 3. Aggregate Root
 - **Characteristics**: The primary entry entity guarding an entire cluster of associated entities and value objects.
@@ -196,7 +195,6 @@ class Order:
 </TabItem>
 </Tabs>
 
----
 
 ### 4. Domain Events
 - **Characteristics**: Immutable records describing an important domain occurrence that took place in the past.
@@ -223,7 +221,6 @@ sequenceDiagram
     Client->>Bus: publish(OrderConfirmedEvent)
 ```
 
----
 
 ### 5. Repositories
 - **Characteristics**: Encapsulates persistence logic for an entire aggregate root as if it were an in-memory collection.
@@ -258,17 +255,25 @@ class OrderRepository(ABC):
 
 ### Source & Test Files on GitHub
 
-- Value Objects: [`value_objects.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/value_objects.py)
-- Aggregate Root: [`aggregate.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/aggregate.py)
-- Domain Events: [`events.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/events.py)
-- Repository: [`repository.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/repository.py)
-- Tests: [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_architectures.py)
+- Value Objects: [`value_objects.py`][1]
+- Aggregate Root: [`aggregate.py`][2]
+- Domain Events: [`events.py`][3]
+- Repository: [`repository.py`][4]
+- Tests: [`test_architectures.py`][5]
 
----
 
 ## Further Reading & References
 
-- Eric Evans — *Domain-Driven Design: Tackling Complexity in the Heart of Software* (Addison-Wesley, 2003)
-- [Martin Fowler — DDD_Aggregate](https://martinfowler.com/bliki/DDD_Aggregate.html)
-- [Martin Fowler — ValueObject](https://martinfowler.com/bliki/ValueObject.html)
-- [Martin Fowler — AnemicDomainModel](https://martinfowler.com/bliki/AnemicDomainModel.html)
+- Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (Addison-Wesley, 2003)
+- [Martin Fowler: DDD_Aggregate][6]
+- [Martin Fowler: ValueObject][7]
+- [Martin Fowler: AnemicDomainModel][8]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/value_objects.py
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/aggregate.py
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/events.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/repository.py
+[5]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_architectures.py
+[6]: https://martinfowler.com/bliki/DDD_Aggregate.html
+[7]: https://martinfowler.com/bliki/ValueObject.html
+[8]: https://martinfowler.com/bliki/AnemicDomainModel.html

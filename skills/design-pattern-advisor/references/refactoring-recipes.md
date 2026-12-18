@@ -1,6 +1,7 @@
 # Step-by-Step Refactoring Recipes
 
-This guide provides deterministic, step-by-step refactoring recipes to safely transform smelly legacy code into clean, pattern-oriented architectures without regressions.
+This guide provides deterministic, step-by-step refactoring recipes to safely transform smelly legacy code into clean,
+pattern-oriented architectures without regressions.
 
 Each recipe follows a strict 5-stage protocol:
 1. **Trigger & Smell Addressed**
@@ -9,7 +10,6 @@ Each recipe follows a strict 5-stage protocol:
 4. **Before vs. After Code Transformation**
 5. **Safety Checks & Rollback Triggers**
 
----
 
 ## Recipe 1: Replace Conditional with Strategy / Polymorphism
 
@@ -98,7 +98,6 @@ export class PaymentProcessor {
 - If adding a new strategy requires modifying the host class logic, you broke the Open-Closed Principle.
 - If existing unit tests fail on edge case inputs, roll back to the last extracted branch and verify null/undefined checks.
 
----
 
 ## Recipe 2: Introduce Parameter Object & Builder
 
@@ -177,7 +176,6 @@ def create_http_server(config: ServerConfig) -> Server:
 - Verify every call site migrated to `ServerConfig` produces identical runtime defaults (especially boolean flags like `use_tls` and `enable_cors`).
 - **Rollback Trigger**: If partial migration leaves ambiguous overloads or `build()` rejects valid legacy configurations, revert call-site edits and tighten characterization tests on default values.
 
----
 
 ## Recipe 3: Decouple via Ports & Adapters (Hexagonal Architecture)
 
@@ -194,7 +192,7 @@ def create_http_server(config: ServerConfig) -> Server:
 2. **Implement Infrastructure Adapter**: In the infrastructure module, implement the Port interface wrapping the concrete third-party SDK or database driver.
 3. **Refactor Domain Service Constructor**: Invert the dependency by accepting the Port interface via constructor injection.
 4. **Wire Composition Root**: In your application entry point or DI container, instantiate the concrete Adapter and inject it into the Domain Service.
-5. **Add Pure Unit Test**: Write a blazing-fast unit test running against an in-memory fake implementation of the Port.
+5. **Add Pure Unit Test**: Write a fast unit test running against an in-memory fake implementation of the Port.
 
 ### 3.4 Code Transformation
 
@@ -255,7 +253,6 @@ func (r *PostgresOrderRepository) Save(ctx context.Context, order *Order) error 
 - Verify domain packages have zero imports of database drivers, ORM packages, or HTTP frameworks (DIP check; see `docs/docs/architectures/hexagonal-ports-adapters.md`).
 - **Rollback Trigger**: If transaction boundaries split across multiple repository calls cause partial writes, restore the transactional unit-of-work boundary inside the adapter before re-extracting.
 
----
 
 ## Recipe 4: Wrap with Decorator (Cross-Cutting Concerns)
 
@@ -347,7 +344,6 @@ class LoggingUserRepository implements UserRepository {
 - Verify exceptions propagate identically without being swallowed by wrappers.
 - **Rollback Trigger**: If stack depth degrades latency or debugging traces become opaque, collapse single-use decorators back into middleware or inline hooks.
 
----
 
 ## Recipe 5: Extract Command for Undo/Redo & Deferred Execution
 
@@ -421,7 +417,6 @@ class CommandHistory {
 - Bound history stack size to prevent unbounded memory growth in long-running sessions.
 - **Rollback Trigger**: If side effects cannot be reliably inverted (e.g., external HTTP webhooks already sent), abort Command undo and switch to Saga/compensating actions or Memento snapshots.
 
----
 
 ## Recipe 6: Extract Facade from God Class / Entangled Subsystems
 
@@ -430,7 +425,7 @@ class CommandHistory {
 - **Trigger**: External callers instantiate and orchestrate 5+ internal subsystem classes in delicate, error-prone sequences.
 
 ### 6.2 Prerequisites & Invariant Lock
-- Document the 2–3 primary workflows that 90% of callers perform.
+- Document the 2-3 primary workflows that 90% of callers perform.
 - Write an integration test executing that sequence against the subsystem.
 
 ### 6.3 Mechanical Transformation Steps
@@ -482,11 +477,10 @@ func (f *VideoEncoderFacade) ConvertToMP4(raw []byte) ([]byte, error) {
 ```
 
 ### 6.5 Safety Checks & Rollback Triggers
-- Ensure the Facade only delegates and coordinates—never add core business logic or state directly into the Facade.
+- Ensure the Facade only delegates and coordinates; keep core business logic and state out of the Facade.
 - Verify advanced callers still have an escape hatch if they legitimately need low-level tuning.
 - **Rollback Trigger**: If the Facade accumulates >15 methods or starts growing conditional flags for every caller, split it into role-specific facades (ISP) or roll back to direct subsystem injection.
 
----
 
 ## Recipe 7: Decouple via Observer / Event Dispatcher
 
@@ -561,7 +555,6 @@ class RegistrationService:
 - Verify unsubscribe/lifecycle cleanup to prevent lapsed-listener memory leaks.
 - **Rollback Trigger**: If listeners require strict execution ordering or synchronous return values from each other, revert to an explicit orchestrator/Chain of Responsibility.
 
----
 
 ## Recipe 8: Replace Subclassing with Composition (Bridge / Strategy)
 
@@ -639,7 +632,6 @@ class Logger {
 - Verify all former subclass callers migrate cleanly to the composed constructor.
 - **Rollback Trigger**: If only one axis actually varies (e.g., only one sink will ever exist), collapse the unused interface to avoid Speculative Generality (YAGNI).
 
----
 
 ## Repository References
 - Pattern documentation: `docs/docs/patterns/` and `docs/docs/architectures/`

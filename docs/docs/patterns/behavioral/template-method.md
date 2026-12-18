@@ -10,17 +10,22 @@ import TabItem from '@theme/TabItem';
 
 # Template Method Pattern
 
-The **Template Method Pattern** is a behavioral design pattern that defines the skeleton of an algorithm in the superclass but lets subclasses override specific steps of the algorithm without changing its overall structure.
+The **Template Method Pattern** is a behavioral design pattern that defines the skeleton of an algorithm in the
+superclass but lets subclasses override specific steps of the algorithm without changing its overall structure.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of a standardized home-building plan. Every house follows the same sequence—pour the foundation, frame the walls, install the roof, and wire the rooms—while individual buyers customize specific steps such as choosing brick or timber walls and tile or metal roofing.
+Think of a standardized home-building plan. Every house follows the same sequence (pour the foundation, frame the walls,
+install the roof, and wire the rooms),
+while individual buyers customize specific steps such as choosing brick or timber walls and tile or metal roofing.
 
-When multiple components execute a similar sequence of steps (e.g. data mining pipelines: `openFile()` -> `extractData()` -> `parseData()` -> `generateReport()` -> `closeFile()`), implementing the entire workflow independently in each subclass causes widespread code duplication. Minor variations between PDF, CSV, and Doc mining would clone the entire orchestration logic.
+When multiple components execute a similar sequence of steps (e.g.
+data mining pipelines: `openFile()` -> `extractData()` -> `parseData()` -> `generateReport()` -> `closeFile()`),
+implementing the entire workflow independently in each subclass causes widespread code duplication.
+Minor variations between PDF, CSV, and Doc mining would clone the entire orchestration logic.
 
 The Template Method solves this by:
 - Breaking the algorithm into a series of steps.
@@ -28,7 +33,6 @@ The Template Method solves this by:
 - Providing a template method that calls these steps in a fixed order.
 - Making invariant steps concrete while declaring variant steps abstract (or providing default hook implementations).
 
----
 
 ## Structural Diagram
 
@@ -59,7 +63,6 @@ classDiagram
     DataMiner <|-- PDFDataMiner
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -72,7 +75,6 @@ classDiagram
 - When every step varies completely across subclasses (little or no common structure).
 - When inheritance hierarchies become rigid and brittle (composition with Strategy may be preferable).
 
----
 
 ## Polyglot Reference Implementations
 
@@ -250,9 +252,10 @@ abstract class DataMiner {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Template Method](https://refactoring.guru/design-patterns/template-method).
+- **Refactoring.Guru**: [Template Method][1].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Template Method, p. 325).
+
+[1]: https://refactoring.guru/design-patterns/template-method

@@ -10,24 +10,27 @@ import TabItem from '@theme/TabItem';
 
 # Memento Pattern
 
-The **Memento Pattern** is a behavioral design pattern that lets you save and restore the previous state of an object without revealing the details of its implementation or violating encapsulation.
+The **Memento Pattern** is a behavioral design pattern that lets you save and restore the previous state of an object
+without revealing the details of its implementation or violating encapsulation.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of a quick-save slot in a video game. Before entering a boss room, the game packs your health, inventory, and position into an opaque save file; if you lose, the game reloads that save file without ever letting the save-slot menu edit your stats directly.
+Think of a quick-save slot in a video game. Before entering a boss room, the game packs your health, inventory,
+and position into an opaque save file; if you lose,
+the game reloads that save file without ever letting the save-slot menu edit your stats directly.
 
-When creating features like undo/redo, revision history, or checkpointing, an external caretaker needs to save an object's internal state. If the object exposes its private fields to the caretaker via public getters and setters, encapsulation is destroyed.
+When creating features like undo/redo, revision history, or checkpointing,
+an external caretaker needs to save an object's internal state.
+If the object exposes its private fields to the caretaker via public getters and setters, encapsulation is destroyed.
 
 The Memento pattern solves this by:
 - Delegating state serialization to a dedicated `Memento` value object created by the `Originator`.
 - Keeping the memento's internal fields inaccessible to the `Caretaker`.
 - Allowing the originator to restore its internal fields directly by passing the memento back to `restore(memento)`.
 
----
 
 ## Structural Diagram
 
@@ -55,7 +58,6 @@ classDiagram
     History o--> Memento : stores
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -68,7 +70,6 @@ classDiagram
 - When snapshots are frequent and objects are memory-heavy (can quickly exhaust RAM).
 - When the internal state of the originator is simple and public without violating domain invariants.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -210,9 +211,10 @@ class Editor {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Memento](https://refactoring.guru/design-patterns/memento).
+- **Refactoring.Guru**: [Memento][1].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Memento, p. 283).
+
+[1]: https://refactoring.guru/design-patterns/memento

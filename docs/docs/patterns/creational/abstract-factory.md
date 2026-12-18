@@ -10,24 +10,30 @@ import TabItem from '@theme/TabItem';
 
 # Abstract Factory Pattern
 
-The **Abstract Factory Pattern** is a creational design pattern that allows clients to produce families of related objects without specifying their concrete classes. It encapsulates a group of individual factories that have a common theme.
+The **Abstract Factory Pattern** is a creational design pattern that allows clients to produce families of related
+objects without specifying their concrete classes.
+It encapsulates a group of individual factories that have a common theme.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Ordering a furniture set from a showroom works like an abstract factory: you pick a style family (such as Mid-Century Modern or Victorian) and receive a matching chair, sofa, and coffee table. You never mix a Victorian table with a futuristic chair by accident because the showroom supplies the entire coordinated suite.
+Ordering a furniture set from a showroom works like an abstract factory: you pick a style family (such as Mid-Century
+Modern or Victorian) and receive a matching chair, sofa, and coffee table.
+You never mix a Victorian table with a futuristic chair by accident because the showroom supplies the entire
+coordinated suite.
 
-When software must support multiple variants of product families (such as UI widgets across operating systems, or cloud drivers across AWS and GCP), client code should not be tightly coupled to concrete product classes. Instantiating concrete variants directly throughout the codebase makes switching suites or introducing new platforms painful and error-prone.
+When software must support multiple variants of product families (such as UI widgets across operating systems,
+or cloud drivers across AWS and GCP), client code should not be tightly coupled to concrete product classes.
+Instantiating concrete variants directly throughout the codebase makes switching suites or introducing new platforms
+painful and error-prone.
 
 The intent of the Abstract Factory is to:
 - Provide an interface for creating families of related or dependent objects.
 - Enforce consistency among products that are meant to be used together.
 - Decouple client business logic from platform-specific or variant-specific instantiation.
 
----
 
 ## Structural Diagram
 
@@ -84,7 +90,6 @@ classDiagram
     MacFactory ..> MacCheckbox : creates
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -98,7 +103,6 @@ classDiagram
 - When you only need to create a single standalone product (use **Factory Method** instead).
 - When introducing the extra layers of factories creates premature abstraction and boilerplate.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -227,10 +231,12 @@ class DarkThemeFactory : GUIFactory {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory)
+- [Refactoring.Guru: Abstract Factory][1]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns: Elements of Reusable Object-Oriented Software*, pp. 87-95.
-- [Java SE API: `DocumentBuilderFactory`](https://docs.oracle.com/en/java/javase/21/docs/api/java.xml/javax/xml/parsers/DocumentBuilderFactory.html) (standard library example)
+- [Java SE API: `DocumentBuilderFactory`][2] (standard library example)
+
+[1]: https://refactoring.guru/design-patterns/abstract-factory
+[2]: https://docs.oracle.com/en/java/javase/21/docs/api/java.xml/javax/xml/parsers/DocumentBuilderFactory.html

@@ -10,7 +10,8 @@ import TabItem from '@theme/TabItem';
 
 # SOLID Principles
 
-The **SOLID** principles are five design guidelines formulated by Robert C. Martin (Uncle Bob) to create maintainable, understandable, and flexible software architectures.
+The **SOLID** principles are five design guidelines formulated by Robert C. Martin (Uncle Bob) to create maintainable,
+understandable, and flexible software architectures.
 
 ```mermaid
 graph TD
@@ -20,7 +21,6 @@ graph TD
     I --> D[D: Dependency Inversion]
 ```
 
----
 
 ## 1. Single Responsibility Principle (SRP)
 
@@ -114,7 +114,6 @@ class UserRepository:
 </TabItem>
 </Tabs>
 
----
 
 ## 2. Open/Closed Principle (OCP)
 
@@ -135,7 +134,9 @@ function calculateDiscount(type: string, amount: number): number {
 
 ### Remedy: Strategy / Polymorphic Abstraction
 
-Define an interface or abstract contract and add new behaviors through new implementations without editing tested code. See the runnable [Strategy Pattern](../patterns/behavioral/strategy.md) implementations in [TypeScript](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/strategy.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/strategy.go), and [Python](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/strategy.py).
+Define an interface or abstract contract and add new behaviors through new implementations without editing tested code.
+See the runnable [Strategy Pattern](../patterns/behavioral/strategy.md) implementations in
+[TypeScript][1], [Go][2], and [Python][3].
 
 ```mermaid
 classDiagram
@@ -220,7 +221,6 @@ class SeasonalDiscount(DiscountStrategy):
 </TabItem>
 </Tabs>
 
----
 
 ## 3. Liskov Substitution Principle (LSP)
 
@@ -260,7 +260,8 @@ class Square(Rectangle):
 
 ### Remedy: Immutable Shapes or Composition
 
-Avoid inheriting mutable behavior if constraints cannot be generalized. Model distinct contracts or shared query interfaces.
+Avoid inheriting mutable behavior if constraints cannot be generalized.
+Model distinct contracts or shared query interfaces.
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
@@ -338,7 +339,6 @@ class Square:
 </TabItem>
 </Tabs>
 
----
 
 ## 4. Interface Segregation Principle (ISP)
 
@@ -452,7 +452,6 @@ class RobotWorker:
 </TabItem>
 </Tabs>
 
----
 
 ## 5. Dependency Inversion Principle (DIP)
 
@@ -469,7 +468,10 @@ flowchart LR
 
 ### Remedy: Invert the Dependency Arrow via Port / Interface
 
-The high-level module defines the port (interface). The concrete driver adapts to the port. See this applied end to end in the [Hexagonal Architecture](../architectures/hexagonal-ports-adapters.md) implementations ([TypeScript](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/application/register-user.usecase.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/application/transfer_service.go), [Java](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/OrderService.java)).
+The high-level module defines the port (interface). The concrete driver adapts to the port.
+See this applied end to end in the [Hexagonal Architecture](../architectures/hexagonal-ports-adapters.md)
+implementations
+([TypeScript][4], [Go][5], [Java][6]).
 
 ```mermaid
 flowchart LR
@@ -535,11 +537,19 @@ public class PostgresOrderRepository implements OrderRepository {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- Robert C. Martin — *Clean Architecture: A Craftsman's Guide to Software Structure and Design* (Prentice Hall, 2017)
-- Robert C. Martin — *Agile Software Development, Principles, Patterns, and Practices* (Pearson, 2002)
-- [Martin Fowler — Inversion of Control Containers and the Dependency Injection Pattern](https://martinfowler.com/articles/injection.html)
-- [Refactoring.Guru — SOLID Design Principles](https://refactoring.guru/design-patterns)
+- Robert C. Martin, *Clean Architecture: A Craftsman's Guide to Software Structure and Design* (Prentice Hall, 2017)
+- Robert C. Martin, *Agile Software Development, Principles, Patterns, and Practices* (Pearson, 2002)
+- [Martin Fowler, Inversion of Control Containers and the Dependency Injection Pattern][7]
+- [Refactoring.Guru, SOLID Design Principles][8]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/strategy.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/strategy.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/strategy.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/application/register-user.usecase.ts
+[5]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/application/transfer_service.go
+[6]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/OrderService.java
+[7]: https://martinfowler.com/articles/injection.html
+[8]: https://refactoring.guru/design-patterns

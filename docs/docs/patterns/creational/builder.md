@@ -10,24 +10,27 @@ import TabItem from '@theme/TabItem';
 
 # Builder Pattern
 
-The **Builder Pattern** is a creational design pattern that allows constructing complex objects step-by-step. It enables producing different types and representations of an object using the same construction code while enforcing domain invariants.
+The **Builder Pattern** is a creational design pattern that allows constructing complex objects step-by-step.
+It enables producing different types and representations of an object using the same construction code while enforcing
+domain invariants.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Ordering a custom sandwich at a deli counter follows the builder pattern: you start with bread, optionally add cheese, vegetables, and sauce in any order, and skip what you do not want. Only when you say "that's it" does the counter staff wrap and hand over the finished sandwich.
+Ordering a custom sandwich at a deli counter follows the builder pattern: you start with bread, optionally add cheese,
+vegetables, and sauce in any order, and skip what you do not want.
+Only when you say "that's it" does the counter staff wrap and hand over the finished sandwich.
 
-Telescoping constructors with numerous optional parameters lead to anti-patterns, confusing parameter order, and hard-to-maintain calls (e.g. `new HttpRequest("url", "GET", null, null, 5000, true)`).
+Telescoping constructors with numerous optional parameters lead to anti-patterns, confusing parameter order,
+and hard-to-maintain calls (e.g. `new HttpRequest("url", "GET", null, null, 5000, true)`).
 
 The Builder pattern solves this by:
 - Encapsulating construction logic in a dedicated builder class.
 - Providing a fluent, readable API with clear setter methods.
 - Validating business constraints and invariants in `build()` before returning an immutable product.
 
----
 
 ## Structural Diagram
 
@@ -58,7 +61,6 @@ classDiagram
     HttpRequestBuilder ..> HttpRequest : builds
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -71,7 +73,6 @@ classDiagram
 - When the object is simple with 1-2 parameters.
 - In languages that support named parameters and default arguments natively (e.g., Python / Kotlin) for simple data transfer objects, unless complex multi-step validation is necessary.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -246,18 +247,26 @@ data class HttpRequest(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`examples/typescript/src/patterns/creational/builder.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/builder.ts)
-- **Go**: [`examples/go/pkg/patterns/creational/builder.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/builder.go)
-- **Python**: [`examples/python/src/design_patterns/patterns/creational/builder.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/builder.py)
-- **Rust**: [`examples/rust/src/patterns/creational/builder.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/creational/builder.rs)
-- **Java**: [`OrderBuilder.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderBuilder.java)
-- **Kotlin**: [`DslBuilder.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt)
+- **TypeScript**: [`examples/typescript/src/patterns/creational/builder.ts`][1]
+- **Go**: [`examples/go/pkg/patterns/creational/builder.go`][2]
+- **Python**: [`examples/python/src/design_patterns/patterns/creational/builder.py`][3]
+- **Rust**: [`examples/rust/src/patterns/creational/builder.rs`][4]
+- **Java**: [`OrderBuilder.java`][5]
+- **Kotlin**: [`DslBuilder.kt`][6]
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Builder](https://refactoring.guru/design-patterns/builder)
+- [Refactoring.Guru: Builder][7]
 - Bloch, Joshua (2018), *Effective Java* (3rd ed.), Item 2: "Consider a builder when faced with many constructor parameters".
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 97-106.
-- [Rust Unofficial Patterns: Builder](https://rust-unofficial.github.io/patterns/patterns/creational/builder.html)
+- [Rust Unofficial Patterns: Builder][8]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/builder.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/builder.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/builder.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/creational/builder.rs
+[5]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderBuilder.java
+[6]: https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt
+[7]: https://refactoring.guru/design-patterns/builder
+[8]: https://rust-unofficial.github.io/patterns/patterns/creational/builder.html

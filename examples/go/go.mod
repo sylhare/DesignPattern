@@ -1,4 +1,4 @@
-module github.com/sylhare/DesignPattern/examples/go
+module pattern
 
 go 1.23.0
 

@@ -10,17 +10,22 @@ import TabItem from '@theme/TabItem';
 
 # Proxy Pattern
 
-The **Proxy Pattern** is a structural design pattern that lets you provide a substitute or placeholder for another object. A proxy controls access to the original object, allowing you to perform something either before or after the request gets through to the original object.
+The **Proxy Pattern** is a structural design pattern that lets you provide a substitute or placeholder for another
+object. A proxy controls access to the original object,
+allowing you to perform something either before or after the request gets through to the original object.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-A credit card acts as a proxy for a bank account: merchants accept it wherever cash is expected, while the card network verifies your PIN, checks spending limits, and logs the transaction before touching the underlying funds.
+A credit card acts as a proxy for a bank account: merchants accept it wherever cash is expected,
+while the card network verifies your PIN, checks spending limits,
+and logs the transaction before touching the underlying funds.
 
-Accessing certain services or heavyweight resources directly (such as remote network APIs, expensive database queries, or large disk files) introduces performance degradation or security vulnerabilities if callers make repeated redundant calls or bypass permission checks.
+Accessing certain services or heavyweight resources directly (such as remote network APIs, expensive database queries,
+or large disk files) introduces performance degradation or security vulnerabilities if callers make repeated redundant
+calls or bypass permission checks.
 
 The Proxy pattern solves this by:
 - Presenting the same interface as the underlying real subject.
@@ -30,7 +35,6 @@ The Proxy pattern solves this by:
   - **Virtual Proxy / Lazy Loading**: Defers creating heavyweight objects until first access.
   - **Smart Reference / Logging Proxy**: Counts references or logs accesses (e.g. via `Deref` in Rust).
 
----
 
 ## Structural Diagram
 
@@ -58,7 +62,6 @@ classDiagram
     CachingDataFetcherProxy o--> RealDataFetcher : delegates on cache miss
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -72,7 +75,6 @@ classDiagram
 - When introducing a proxy adds needless latency to lightweight, direct operations.
 - When the proxy interface drifts out of sync with the underlying service.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -197,16 +199,23 @@ class CachingDataFetcherProxy(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`examples/typescript/src/patterns/structural/proxy.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/proxy.ts)
-- **Go**: [`examples/go/pkg/patterns/structural/proxy.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/proxy.go)
-- **Python**: [`examples/python/src/design_patterns/patterns/structural/proxy.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/proxy.py)
-- **Rust**: [`examples/rust/src/patterns/structural/proxy.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/proxy.rs)
+- **TypeScript**: [`examples/typescript/src/patterns/structural/proxy.ts`][1]
+- **Go**: [`examples/go/pkg/patterns/structural/proxy.go`][2]
+- **Python**: [`examples/python/src/design_patterns/patterns/structural/proxy.py`][3]
+- **Rust**: [`examples/rust/src/patterns/structural/proxy.rs`][4]
 
----
 
 ## Further Reading & References
 
-- [Refactoring.Guru: Proxy](https://refactoring.guru/design-patterns/proxy)
+- [Refactoring.Guru: Proxy][5]
 - Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 207-217.
-- [MDN Web Docs: JavaScript `Proxy`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)
-- [Rust Standard Library: `std::ops::Deref`](https://doc.rust-lang.org/std/ops/trait.Deref.html)
+- [MDN Web Docs: JavaScript `Proxy`][6]
+- [Rust Standard Library: `std::ops::Deref`][7]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/proxy.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/proxy.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/proxy.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/proxy.rs
+[5]: https://refactoring.guru/design-patterns/proxy
+[6]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy
+[7]: https://doc.rust-lang.org/std/ops/trait.Deref.html

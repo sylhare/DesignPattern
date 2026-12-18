@@ -10,15 +10,18 @@ import TabItem from '@theme/TabItem';
 
 # Hexagonal Architecture (Ports & Adapters)
 
-**Hexagonal Architecture**, conceived by Alistair Cockburn, isolates core application domain logic from external infrastructure concerns (databases, UI frameworks, external web APIs). 
+**Hexagonal Architecture**, conceived by Alistair Cockburn,
+isolates core application domain logic from external infrastructure concerns (databases, UI frameworks,
+external web APIs). 
 
-All interaction with the domain flows through **Ports** (interfaces), which are satisfied by **Adapters** (concrete implementations).
+All interaction with the domain flows through **Ports** (interfaces),
+which are satisfied by **Adapters** (concrete implementations).
 
----
 
 ## Problem Solved & Intent
 
-In traditional layered architectures, domain entities often depend directly on persistence frameworks (e.g. ORM models), HTTP controllers, or third-party service SDKs. This tight coupling creates:
+In traditional layered architectures, domain entities often depend directly on persistence frameworks (e.g. ORM models),
+HTTP controllers, or third-party service SDKs. This tight coupling creates:
 - **Fragile Tests**: Testing core business rules requires standing up external databases, Docker containers, or complex mock hierarchies.
 - **Framework Lock-In**: Upgrading or swapping an ORM, messaging transport, or HTTP server breaks core domain models.
 - **Leaky Domain Logic**: Persistence details (table schemas, lazy loading quirks) contaminate business calculations.
@@ -68,7 +71,6 @@ flowchart LR
     NotifyPort -.->|implemented by| Gateway
 ```
 
----
 
 ## Architectural Layers
 
@@ -84,7 +86,6 @@ flowchart LR
 - **Driving Adapters**: Translate user or system input into calls to driving ports (e.g., Express controllers, REST handlers).
 - **Driven Adapters**: Implement driven ports to interact with third-party tools (e.g., `InMemoryUserRepository`, `PostgresAccountRepository`, `StripePaymentAdapter`).
 
----
 
 ## The Inward Dependency Rule
 
@@ -98,7 +99,6 @@ flowchart RL
     Ports --> Domain["Domain Core (Inner Kernel)"]
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -111,7 +111,6 @@ flowchart RL
 - **Simple CRUD Applications**: Flat data-entry applications where services merely pass database rows to HTTP responses (adds unnecessary interface indirection).
 - **Rapid Prototyping / MVPs**: Time-sensitive exploratory proof-of-concept projects where domain boundaries are not yet understood.
 
----
 
 ## Polyglot Reference Implementations
 
@@ -250,17 +249,39 @@ public class OrderService {
 
 ### Source & Test Files on GitHub
 
-| Language | Domain / Use Case | Ports & Adapters | Tests |
-| :--- | :--- | :--- | :--- |
-| **TypeScript** | [`user.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/domain/user.ts), [`register-user.usecase.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/application/register-user.usecase.ts) | [`user-repository.port.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/ports/user-repository.port.ts), [`in-memory-user-repository.adapter.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/adapters/in-memory-user-repository.adapter.ts) | [`hexagonal.test.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/hexagonal.test.ts) |
-| **Go** | [`account.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/domain/account.go), [`transfer_service.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/application/transfer_service.go) | [`account_repository.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/ports/account_repository.go), [`memory_repo.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/adapters/memory_repo.go) | [`hexagonal_test.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/hexagonal_test.go) |
-| **Python** | [`domain.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/hexagonal/domain.py), [`service.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/hexagonal/service.py) | [`ports.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/hexagonal/ports.py), [`adapters.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/hexagonal/adapters.py) | [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_architectures.py) |
-| **Java** | [`Order.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/Order.java), [`OrderService.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/OrderService.java) | [`PaymentPort.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/PaymentPort.java), [`InMemoryOrderRepository.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/InMemoryOrderRepository.java) | [`HexagonalArchitectureTest.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/test/java/com/designpattern/architectures/HexagonalArchitectureTest.java) |
+| Language       | Domain / Use Case                                                                                                                                                                                                                                                                                                          | Ports & Adapters                                                                                                                                                                                                                                                                                                                                              | Tests                                                                                                                                                                               |
+| :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **TypeScript** | [`user.ts`][1], [`register-user.usecase.ts`][2]                  | [`user-repository.port.ts`][3], [`in-memory-user-repository.adapter.ts`][4] | [`hexagonal.test.ts`][5]                                       |
+| **Go**         | [`account.go`][6], [`transfer_service.go`][7]                                      | [`account_repository.go`][8], [`memory_repo.go`][9]                                                                 | [`hexagonal_test.go`][10]                                               |
+| **Python**     | [`domain.py`][11], [`service.py`][12]                                     | [`ports.py`][13], [`adapters.py`][14]                                                                        | [`test_architectures.py`][15]                                                         |
+| **Java**       | [`Order.java`][16], [`OrderService.java`][17] | [`PaymentPort.java`][18], [`InMemoryOrderRepository.java`][19]  | [`HexagonalArchitectureTest.java`][20] |
 
----
 
 ## Further Reading & References
 
-- [Alistair Cockburn — Hexagonal Architecture (Ports and Adapters)](https://alistair.cockburn.us/hexagonal-architecture/)
-- Robert C. Martin — *Clean Architecture: A Craftsman's Guide to Software Structure and Design* (Prentice Hall, 2017)
-- [Martin Fowler — PresentationDomainDataLayering](https://martinfowler.com/bliki/PresentationDomainDataLayering.html)
+- [Alistair Cockburn, Hexagonal Architecture (Ports and Adapters)][21]
+- Robert C. Martin, *Clean Architecture: A Craftsman's Guide to Software Structure and Design* (Prentice Hall, 2017)
+- [Martin Fowler, PresentationDomainDataLayering][22]
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/domain/user.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/application/register-user.usecase.ts
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/ports/user-repository.port.ts
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/adapters/in-memory-user-repository.adapter.ts
+[5]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/hexagonal.test.ts
+[6]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/domain/account.go
+[7]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/application/transfer_service.go
+[8]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/ports/account_repository.go
+[9]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/adapters/memory_repo.go
+[10]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/hexagonal_test.go
+[11]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/hexagonal/domain.py
+[12]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/hexagonal/service.py
+[13]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/hexagonal/ports.py
+[14]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/hexagonal/adapters.py
+[15]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_architectures.py
+[16]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/Order.java
+[17]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/OrderService.java
+[18]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/PaymentPort.java
+[19]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/InMemoryOrderRepository.java
+[20]: https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/test/java/com/designpattern/architectures/HexagonalArchitectureTest.java
+[21]: https://alistair.cockburn.us/hexagonal-architecture/
+[22]: https://martinfowler.com/bliki/PresentationDomainDataLayering.html

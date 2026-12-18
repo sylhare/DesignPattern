@@ -10,24 +10,29 @@ import TabItem from '@theme/TabItem';
 
 # Chain of Responsibility Pattern
 
-The **Chain of Responsibility Pattern** is a behavioral design pattern that lets you pass requests along a chain of handlers. Upon receiving a request, each handler decides either to process the request or to pass it to the next handler in the chain.
+The **Chain of Responsibility Pattern** is a behavioral design pattern that lets you pass requests along a chain of
+handlers. Upon receiving a request,
+each handler decides either to process the request or to pass it to the next handler in the chain.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of calling customer support. An automated menu handles simple balance checks, a tier-1 agent handles routine refunds, and an escalation specialist handles complex billing disputes. Each station either resolves your request on the spot or forwards it to the next level in line.
+Think of calling customer support. An automated menu handles simple balance checks,
+a tier-1 agent handles routine refunds, and an escalation specialist handles complex billing disputes.
+Each station either resolves your request on the spot or forwards it to the next level in line.
 
-Monolithic request-processing pipelines (such as HTTP middleware, authentication checks, authorization verification, data validation, and rate limiting) often devolve into deeply nested `if-else` blocks inside a single controller or handler. Adding, removing, or reordering checks requires modifying fragile monolithic methods.
+Monolithic request-processing pipelines (such as HTTP middleware, authentication checks, authorization verification,
+data validation,
+and rate limiting) often devolve into deeply nested `if-else` blocks inside a single controller or handler. Adding,
+removing, or reordering checks requires modifying fragile monolithic methods.
 
 The Chain of Responsibility solves this by:
 - Decoupling senders of a request from its receivers.
 - Giving multiple objects a chance to handle the request or perform pipeline actions.
 - Allowing handlers to be added, removed, or reordered dynamically at runtime.
 
----
 
 ## Structural Diagram
 
@@ -65,7 +70,6 @@ classDiagram
     BaseRequestHandler o--> RequestHandler : next
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -78,14 +82,13 @@ classDiagram
 - When every request must always be handled by exactly one predictable receiver (use direct dispatch or Strategy).
 - When deep chains cause unobservable dropped requests if no handler accepts the input.
 
----
 
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`examples/typescript/src/patterns/behavioral/chain-of-responsibility.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/chain-of-responsibility.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/chain-of-responsibility.ts`][1]
 
 ```typescript
 export interface HttpRequestContext {
@@ -124,7 +127,7 @@ export class AuthenticationHandler extends BaseRequestHandler {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`examples/go/pkg/patterns/behavioral/chain_of_responsibility.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/chain_of_responsibility.go)
+> Source: [`examples/go/pkg/patterns/behavioral/chain_of_responsibility.go`][2]
 
 ```go
 package patterns
@@ -163,7 +166,7 @@ func (a *AuthenticationHandler) Handle(req *HTTPRequestContext) string {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`examples/python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py`][3]
 
 ```python
 from abc import ABC, abstractmethod
@@ -289,9 +292,13 @@ class AuthHandler : RequestHandler() {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility).
+- **Refactoring.Guru**: [Chain of Responsibility][4].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Chain of Responsibility, p. 223).
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/chain-of-responsibility.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/chain_of_responsibility.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py
+[4]: https://refactoring.guru/design-patterns/chain-of-responsibility

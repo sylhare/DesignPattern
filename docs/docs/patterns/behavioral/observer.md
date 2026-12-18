@@ -10,24 +10,28 @@ import TabItem from '@theme/TabItem';
 
 # Observer Pattern
 
-The **Observer Pattern** is a behavioral design pattern that defines a subscription mechanism to notify multiple objects about any events that happen to the object they’re observing.
+The **Observer Pattern** is a behavioral design pattern that defines a subscription mechanism to notify multiple
+objects about any events that happen to the object they're observing.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of a magazine subscription. Readers do not call the printing press every morning asking if a new issue is out; instead, they subscribe once, and the publisher automatically mails every new issue to everyone on the list until a reader cancels.
+Think of a magazine subscription. Readers subscribe once,
+and the publisher automatically mails every new issue to everyone on the list until a reader cancels.
 
-In decoupled architectures, an object (Subject/Publisher) often undergoes state changes that multiple downstream systems (Observers/Subscribers) need to know about (e.g. updating UI views, invalidating caches, sending audit alerts, reserving inventory). If the subject directly holds references to all these diverse services and invokes them synchronously, it becomes tightly coupled to side-effect concerns.
+In decoupled architectures,
+an object (Subject/Publisher) often undergoes state changes that multiple downstream systems (Observers/Subscribers)
+need to know about (e.g. updating UI views, invalidating caches, sending audit alerts, reserving inventory).
+If the subject directly holds references to all these diverse services and invokes them synchronously,
+it becomes tightly coupled to side-effect concerns.
 
 The Observer pattern solves this by:
 - Creating a clean one-to-many dependency model.
 - Providing a standard subscription interface (`subscribe`, `unsubscribe`, `notify`).
 - Decoupling the publisher from the number, type, and implementation of listeners.
 
----
 
 ## Structural Diagram
 
@@ -58,7 +62,6 @@ classDiagram
     Observable o--> Observer : notifies
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -71,14 +74,13 @@ classDiagram
 - When listeners must execute in a strict deterministic order with transactional rollback (use **Chain of Responsibility** or **Command**).
 - When subscriber leaks occur due to forgetting to unsubscribe (dangling references in garbage-collected languages).
 
----
 
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`examples/typescript/src/patterns/behavioral/observer.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/observer.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/observer.ts`][1]
 
 ```typescript
 export interface Observer<T> {
@@ -107,7 +109,7 @@ export class Observable<T> {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`examples/go/pkg/patterns/behavioral/observer.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/observer.go)
+> Source: [`examples/go/pkg/patterns/behavioral/observer.go`][2]
 
 ```go
 package patterns
@@ -146,7 +148,7 @@ func (o *Observable) Notify(data string) {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`examples/python/src/design_patterns/patterns/behavioral/observer.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/observer.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/observer.py`][3]
 
 ```python
 from abc import ABC, abstractmethod
@@ -176,7 +178,7 @@ class Observable(Generic[T]):
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`examples/rust/src/patterns/behavioral/observer.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/observer.rs)
+> Source: [`examples/rust/src/patterns/behavioral/observer.rs`][4]
 
 ```rust
 use std::sync::{Arc, Mutex};
@@ -250,9 +252,14 @@ class Observable<T> {
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Observer](https://refactoring.guru/design-patterns/observer).
+- **Refactoring.Guru**: [Observer][5].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Observer, p. 293).
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/observer.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/observer.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/observer.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/observer.rs
+[5]: https://refactoring.guru/design-patterns/observer

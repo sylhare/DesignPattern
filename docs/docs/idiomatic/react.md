@@ -7,20 +7,27 @@ description: "Modern UI component patterns in React: Compound Components and Cus
 
 # React Idiomatic Patterns
 
-React applications model user interfaces as pure functions of state. Rather than relying on inheritance hierarchies or manual DOM event wiring, React provides declarative idioms that separate presentation from state management and component composition.
+React applications model user interfaces as pure functions of state.
+Rather than relying on inheritance hierarchies or manual DOM event wiring,
+React provides declarative idioms that separate presentation from state management and component composition.
 
----
 
 ## 1. Compound Components Pattern
 
 ### Intent & Problem
-Complex UI controls such as Tabs, Accordions, Dialogs, and Select menus require multiple coordinating parts that share state (e.g. which tab is active, whether an accordion section is collapsed). Passing props through intermediary containers ("prop drilling") creates fragile coupling and inflexible layouts.
+Complex UI controls such as Tabs, Accordions, Dialogs,
+and Select menus require multiple coordinating parts that share state (e.g. which tab is active,
+whether an accordion section is collapsed).
+Passing props through intermediary containers ("prop drilling") creates fragile coupling and inflexible layouts.
 
-The **Compound Components Pattern** establishes an implicit contract between a parent component and its child subcomponents using React Context. The parent manages shared state and coordinates subcomponents without requiring explicit callback props passed to every child.
+The **Compound Components Pattern** establishes an implicit contract between a parent component and its child
+subcomponents using React Context.
+The parent manages shared state and coordinates subcomponents without requiring explicit callback props passed to every
+child.
 
 ### Implementation
 
-> Source: [`examples/typescript/src/patterns/idiomatic/compound-components.tsx`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/idiomatic/compound-components.tsx)
+> Source: [`examples/typescript/src/patterns/idiomatic/compound-components.tsx`][1]
 
 ```tsx
 interface TabsContextValue {
@@ -84,18 +91,21 @@ export const Tabs = Object.assign(TabsRoot, { Trigger: TabsTrigger, Panel: TabsP
 #### When NOT to Use
 - Simple atomic components with no shared state or coordination (adds unnecessary Context indirection).
 
----
 
 ## 2. Custom Hooks Pattern
 
 ### Intent & Problem
-In traditional object-oriented UI frameworks, reusing stateful logic across components required inheritance (base controller classes), Higher-Order Components (HOCs), or Render Props. These approaches introduced "wrapper hell", confusing `this` binding, and artificial hierarchy depth.
+In traditional object-oriented UI frameworks,
+reusing stateful logic across components required inheritance (base controller classes), Higher-Order Components (HOCs),
+or Render Props. These approaches introduced "wrapper hell", confusing `this` binding, and artificial hierarchy depth.
 
-A **Custom Hook** is a JavaScript function whose name starts with `use` and that can call other React hooks. It encapsulates stateful behavior and side effects into reusable, composable functions without altering the component hierarchy.
+A **Custom Hook** is a JavaScript function whose name starts with `use` and that can call other React hooks.
+It encapsulates stateful behavior and side effects into reusable,
+composable functions without altering the component hierarchy.
 
 ### Implementation
 
-> Source: [`examples/typescript/src/patterns/idiomatic/use-counter.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/idiomatic/use-counter.ts)
+> Source: [`examples/typescript/src/patterns/idiomatic/use-counter.ts`][2]
 
 ```typescript
 import { useState, useCallback } from 'react';
@@ -135,10 +145,15 @@ export function useCounter(initialValue = 0, options: UseCounterOptions = {}) {
 #### When NOT to Use
 - Pure stateless calculations or formatters (prefer standard pure TypeScript functions).
 
----
 
 ## Further Reading & References
 
-- **React Docs**: [Passing Data Deeply with Context](https://react.dev/learn/passing-data-deeply-with-context).
-- **React Docs**: [Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks).
-- **Patterns.dev**: [Compound Pattern](https://www.patterns.dev/react/compound-pattern/).
+- **React Docs**: [Passing Data Deeply with Context][3].
+- **React Docs**: [Reusing Logic with Custom Hooks][4].
+- **Patterns.dev**: [Compound Pattern][5].
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/idiomatic/compound-components.tsx
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/idiomatic/use-counter.ts
+[3]: https://react.dev/learn/passing-data-deeply-with-context
+[4]: https://react.dev/learn/reusing-logic-with-custom-hooks
+[5]: https://www.patterns.dev/react/compound-pattern/

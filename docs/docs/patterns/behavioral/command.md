@@ -10,24 +10,29 @@ import TabItem from '@theme/TabItem';
 
 # Command Pattern
 
-The **Command Pattern** is a behavioral design pattern that turns a request into a stand-alone object that contains all information about the request. This transformation lets you pass requests as method arguments, delay or queue a request's execution, and support undoable operations.
+The **Command Pattern** is a behavioral design pattern that turns a request into a stand-alone object that contains all
+information about the request. This transformation lets you pass requests as method arguments,
+delay or queue a request's execution, and support undoable operations.
 
----
 
 ## Problem Solved & Intent
 
 ### Real-World Analogy
 
-Think of a diner writing down a meal order on a paper slip. The waiter hands that slip to the kitchen without knowing how to cook, the kitchen can queue slips in order, and if a diner cancels a dish, the slip can be pulled off the rail before it is plated.
+Think of a diner writing down a meal order on a paper slip.
+The waiter hands that slip to the kitchen without knowing how to cook, the kitchen can queue slips in order,
+and if a diner cancels a dish, the slip can be pulled off the rail before it is plated.
 
-Directly binding UI buttons, CLI commands, or HTTP endpoints to receiver logic tightly couples the triggering mechanisms to business logic. Furthermore, operations that require audit logs, transactional rollback (`undo`/`redo`), or deferred asynchronous queueing cannot be easily implemented if actions are merely method calls.
+Directly binding UI buttons, CLI commands,
+or HTTP endpoints to receiver logic tightly couples the triggering mechanisms to business logic.
+Operations that require audit logs, transactional rollback (`undo`/`redo`),
+or deferred asynchronous queueing are also difficult to implement when actions are plain method calls.
 
 The Command pattern solves this by:
 - Encapsulating an action and its parameters into a command object implementing `execute()` and `undo()`.
 - Decoupling the invoker (e.g. GUI button, scheduler) from the receiver (business model).
 - Storing executed commands in a history stack to enable arbitrary undo/redo sequences.
 
----
 
 ## Structural Diagram
 
@@ -64,7 +69,6 @@ classDiagram
     CommandHistory o--> Command : invoker
 ```
 
----
 
 ## When to Use & When NOT to Use
 
@@ -77,14 +81,13 @@ classDiagram
 - When simple direct method calls suffice and undo/queue capabilities are never needed.
 - When every single action requires creating a boilerplate command class without adding value.
 
----
 
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`examples/typescript/src/patterns/behavioral/command.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/command.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/command.ts`][1]
 
 ```typescript
 export interface Command {
@@ -120,7 +123,7 @@ export class CommandHistory {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`examples/go/pkg/patterns/behavioral/command.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/command.go)
+> Source: [`examples/go/pkg/patterns/behavioral/command.go`][2]
 
 ```go
 package patterns
@@ -153,7 +156,7 @@ func (c *AppendTextCommand) Undo()    { c.doc.DeleteEnd(len(c.text)) }
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`examples/python/src/design_patterns/patterns/behavioral/command.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/command.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/command.py`][3]
 
 ```python
 from abc import ABC, abstractmethod
@@ -181,7 +184,7 @@ class AppendTextCommand(Command):
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`examples/rust/src/patterns/behavioral/command.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/command.rs)
+> Source: [`examples/rust/src/patterns/behavioral/command.rs`][4]
 
 ```rust
 pub struct TextDocument {
@@ -261,9 +264,14 @@ class AppendCommand(
 </TabItem>
 </Tabs>
 
----
 
 ## Further Reading & References
 
-- **Refactoring.Guru**: [Command](https://refactoring.guru/design-patterns/command).
+- **Refactoring.Guru**: [Command][5].
 - **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Command, p. 233).
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/command.ts
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/command.go
+[3]: https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/command.py
+[4]: https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/command.rs
+[5]: https://refactoring.guru/design-patterns/command

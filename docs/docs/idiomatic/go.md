@@ -7,22 +7,25 @@ description: "Idiomatic design patterns in Go: Functional Options Pattern and Ch
 
 # Go Idiomatic Patterns
 
-The Go programming language favors simplicity, explicit error handling, and composition over deep class hierarchies. Because Go deliberately lacks constructor overloading, default parameter values, and inheritance, the community has established idioms that provide clean APIs, safety, and high-throughput concurrency.
+The Go programming language favors simplicity, explicit error handling, and composition over deep class hierarchies.
+Because Go deliberately lacks constructor overloading, default parameter values, and inheritance,
+the community has established idioms that provide clean APIs, safety, and high-throughput concurrency.
 
----
 
 ## 1. Functional Options Pattern
 
 ### Intent & Problem
-In Go, structs are typically initialized using constructor functions (e.g., `NewServer(...)`). As configuration options grow (timeout, port, TLS, rate limits), developers face anti-patterns:
+In Go, structs are typically initialized using constructor functions (e.g., `NewServer(...)`).
+As configuration options grow (timeout, port, TLS, rate limits), developers face anti-patterns:
 - **Telescoping constructors**: `NewServer`, `NewServerWithTimeout`, `NewServerWithTLS`, etc.
 - **Sprawling configuration structs**: Passing `Config{}` exposes unvalidated mutable fields and zero-value ambiguities (e.g. is `0` an intentional timeout or an unset default?).
 
-The **Functional Options Pattern** defines configuration as functions that mutate or validate an unexported struct pointer.
+The **Functional Options Pattern** defines configuration as functions that mutate or validate an unexported struct
+pointer.
 
 ### Implementation
 
-> Source: [`examples/go/pkg/patterns/idiomatic/options.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/idiomatic/options.go)
+> Source: [`examples/go/pkg/patterns/idiomatic/options.go`][1]
 
 ```go
 package idiomatic
@@ -74,7 +77,9 @@ server, err := idiomatic.NewServer(
 ```
 
 ### Why Go Provides This Idiom
-Go does not have method overloading, default arguments, or optional named parameters. Functional options allow library authors to extend configuration APIs over time without breaking backward compatibility or requiring callers to specify irrelevant fields.
+Go does not have method overloading, default arguments, or optional named parameters.
+Functional options allow library authors to extend configuration APIs over time without breaking backward compatibility
+or requiring callers to specify irrelevant fields.
 
 ### Comparison to GoF Patterns
 - **GoF Builder Pattern**: In classic OOP, the Builder pattern requires creating a separate `ServerBuilder` class with setter methods and state storage. Functional Options achieves the same builder benefits in a single constructor function using first-class functions (closures), eliminating builder class proliferation and boilerplate.
@@ -88,18 +93,21 @@ Go does not have method overloading, default arguments, or optional named parame
 #### When NOT to Use
 - Simple internal structs with 1-2 mandatory fields where standard constructor parameters or struct literals are clearer and simpler.
 
----
 
 ## 2. Goroutine & Channel Pipelines
 
 ### Intent & Problem
-Batch processing large data streams sequentially underutilizes multi-core CPUs and causes memory bottlenecks when holding entire datasets in memory.
+Batch processing large data streams sequentially underutilizes multi-core CPUs and causes memory bottlenecks when
+holding entire datasets in memory.
 
-In Go, **Pipelines** connect stages of processing via directional channels (`<-chan T`). Each stage runs in its own goroutine, streaming items asynchronously with backpressure. For the full Fan-Out / Fan-In stage implementation, see the [Pipeline Pattern](../patterns/concurrency/pipeline.md) reference.
+In Go, **Pipelines** connect stages of processing via directional channels (`<-chan T`).
+Each stage runs in its own goroutine, streaming items asynchronously with backpressure.
+For the full Fan-Out / Fan-In stage implementation,
+see the [Pipeline Pattern](../patterns/concurrency/pipeline.md) reference.
 
 ### Context-Aware Stage Shape
 
-> Source: [`examples/go/pkg/patterns/concurrency/pipeline.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/pipeline.go)
+> Source: [`examples/go/pkg/patterns/concurrency/pipeline.go`][2]
 
 ```go
 func Stage(ctx context.Context, in <-chan int, fn func(int) int) <-chan int {
@@ -131,10 +139,16 @@ func Stage(ctx context.Context, in <-chan int, fn func(int) int) <-chan int {
 #### When NOT to Use
 - Simple synchronous transformations over small in-memory collections where plain slices and `for` loops have lower overhead and fewer moving parts.
 
----
 
 ## Further Reading & References
 
-- **Effective Go**: [Concurrency & Channels — Effective Go](https://go.dev/doc/effective_go#concurrency).
-- **Functional Options**: Rob Pike, [*Self-referential functions and the design of options*](https://commandcenter.blogspot.com/2014/01/self-referential-functions-and-design.html), and Dave Cheney, [*Functional options for friendly APIs*](https://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis).
-- **Go Blog**: [Go Concurrency Patterns: Pipelines and cancellation](https://go.dev/blog/pipelines).
+- **Effective Go**: [Concurrency & Channels, Effective Go][3].
+- **Functional Options**: Rob Pike, [*Self-referential functions and the design of options*][4], and Dave Cheney, [*Functional options for friendly APIs*][5].
+- **Go Blog**: [Go Concurrency Patterns: Pipelines and cancellation][6].
+
+[1]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/idiomatic/options.go
+[2]: https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/pipeline.go
+[3]: https://go.dev/doc/effective_go#concurrency
+[4]: https://commandcenter.blogspot.com/2014/01/self-referential-functions-and-design.html
+[5]: https://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis
+[6]: https://go.dev/blog/pipelines
