@@ -13,11 +13,11 @@ const config: Config = {
   projectName: 'DesignPattern',
   trailingSlash: false,
 
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
   markdown: {
     mermaid: true,
     hooks: {
-      onBrokenMarkdownLinks: 'warn',
+      onBrokenMarkdownLinks: 'throw',
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
@@ -28,7 +28,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/sylhare/DesignPattern/tree/main/docs/',
+          editUrl: 'https://github.com/sylhare/DesignPattern/tree/master/docs/',
         },
         blog: false,
         theme: {
