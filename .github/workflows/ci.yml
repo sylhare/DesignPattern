@@ -6,6 +6,13 @@ on:
   pull_request:
     branches: [main, master, v2]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   typescript:
     name: TypeScript
@@ -19,9 +26,11 @@ jobs:
           cache: npm
           cache-dependency-path: typescript/package-lock.json
       - name: Install dependencies
-        run: npm --prefix typescript install
+        run: npm --prefix typescript ci
       - name: Typecheck
         run: npm --prefix typescript run typecheck
+      - name: Build
+        run: npm --prefix typescript run build
       - name: Test
         run: npm --prefix typescript test
 
@@ -37,8 +46,10 @@ jobs:
           enable-cache: true
       - name: Setup Python
         run: uv python install 3.12
+      - name: Lint with Ruff
+        run: uvx ruff check python
       - name: Run Pytest
-        run: uv run --directory python pytest
+        run: uv run --directory python --frozen pytest
 
   go:
     name: Go
@@ -50,8 +61,20 @@ jobs:
         with:
           go-version: "1.23.x"
           cache-dependency-path: go/go.sum
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l go/)
+          if [ -n "$unformatted" ]; then
+            echo "Unformatted Go files:"
+            echo "$unformatted"
+            exit 1
+          fi
+      - name: Vet
+        run: go -C go vet ./...
+      - name: Build
+        run: go -C go build ./...
       - name: Run Go Tests
-        run: go -C go test -v ./...
+        run: go -C go test -race -v ./...
 
   rust:
     name: Rust
@@ -60,6 +83,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - name: Check formatting
+        run: cargo fmt --manifest-path rust/Cargo.toml --check
+      - name: Lint with Clippy
+        run: cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
       - name: Run Cargo Tests
         run: cargo test --manifest-path rust/Cargo.toml --verbose
 
@@ -75,10 +108,10 @@ jobs:
           java-version: 21
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Test Java
-        run: gradle -p java test
-      - name: Test Kotlin
-        run: gradle -p kotlin test
+      - name: Build & Test Java
+        run: ./java/gradlew -p java check
+      - name: Build & Test Kotlin
+        run: ./kotlin/gradlew -p kotlin check
 
   docs:
     name: Documentation Build
@@ -92,6 +125,8 @@ jobs:
           cache: npm
           cache-dependency-path: docs/package-lock.json
       - name: Install dependencies
-        run: npm --prefix docs install
+        run: npm --prefix docs ci
+      - name: Typecheck
+        run: npm --prefix docs run typecheck
       - name: Build Docusaurus
         run: npm --prefix docs run build

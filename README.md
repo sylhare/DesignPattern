@@ -36,7 +36,7 @@ A modern polyglot repository showcasing classic and contemporary Design Patterns
 
 ## Overview
 
-This repository has been modernized into an enterprise-grade multi-language monorepo demonstrating idiomatic design pattern implementations across:
+This repository is a multi-language monorepo demonstrating idiomatic design pattern implementations across:
 
 - **TypeScript & React** (`typescript/`): TypeScript 5.x, React 19, Vite, and Vitest.
 - **Python** (`python/`): Python 3.12+, Hatchling, uv, and Pytest.
@@ -132,21 +132,21 @@ go -C go test -v ./pkg/synergies/order_fulfillment/...
 ### Java 21 LTS
 
 ```bash
-# Run JUnit 5 tests via Gradle
-gradle -p java test
+# Run JUnit 5 tests via Gradle wrapper
+./java/gradlew -p java test
 
 # Build project jar
-gradle -p java build
+./java/gradlew -p java build
 ```
 
 ### Kotlin 2.x
 
 ```bash
-# Run JUnit 5 & Kotest tests via Gradle
-gradle -p kotlin test
+# Run JUnit 5 & Kotest tests via Gradle wrapper
+./kotlin/gradlew -p kotlin test
 
 # Build project jar
-gradle -p kotlin build
+./kotlin/gradlew -p kotlin build
 ```
 
 ### Rust 2021
@@ -253,7 +253,7 @@ Published documentation is automatically deployed to GitHub Pages at [https://sy
 
 All codebases and documentation are continuously validated via GitHub Actions:
 - **CI Pipeline** (`.github/workflows/ci.yml`): Executes TypeScript Vitest, Go test, Python Pytest, Rust cargo test, Java Gradle test, Kotlin Gradle test, and Docusaurus production build on every push and pull request.
-- **Docs Deployment** (`.github/workflows/deploy-docs.yml`): Automatically builds and deploys static documentation assets to GitHub Pages on every push to `main` or `v2`.
+- **Docs Deployment** (`.github/workflows/deploy-docs.yml`): Automatically builds and deploys static documentation assets to GitHub Pages on every push to `master` (and `v2` when configured).
 
 ---
 
