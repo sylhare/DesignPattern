@@ -2,12 +2,12 @@
 id: code-reduction-yagni
 title: Code Reduction & YAGNI
 sidebar_label: Code Reduction & YAGNI
-description: Lean software design techniques, eliminating defensive bloat, early returns, parameter objects, and replacing conditionals with polymorphism.
+description: Software design techniques for eliminating defensive bloat, early returns, parameter objects, and replacing conditionals with polymorphism.
 ---
 
 # Code Reduction & YAGNI
 
-**YAGNI** (*You Aren't Gonna Need It*) and **Code Reduction** principles focus on building only what is immediately required while maximizing code clarity, maintainability, and signal-to-noise ratio.
+**YAGNI** (*You Aren't Gonna Need It*) and **Code Reduction** focus on building only what is required today while keeping code readable and easy to change.
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ flowchart LR
 
 ## 1. Early Returns & Guard Clauses
 
-Nested `if-else` ladders produce cognitive strain ("arrow anti-pattern"). Flatten execution flow by verifying prerequisites immediately and returning early.
+Nested `if-else` ladders increase nesting depth ("arrow anti-pattern"). Flatten execution flow by validating preconditions first and returning early.
 
 ### Before: Arrow Anti-Pattern
 ```typescript
@@ -66,47 +66,46 @@ function processPayment(user: User | null, amount: number): boolean {
 
 ## 2. Replacing Conditionals with Polymorphism
 
-When branching logic repeatedly inspects object types, introduce polymorphic dispatch or the Strategy pattern.
+When branching logic repeatedly switches on a type or rail across multiple functions, move each branch into a small policy object or function table. For a full multi-language catalog example using shipping cost calculation, see the [Strategy Pattern](../patterns/behavioral/strategy.md) guide ([TypeScript](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/strategy.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/strategy.go), [Python](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/strategy.py)).
 
 ### Before: Branching Smell
 ```python
-def calculate_shipping(parcel: Parcel) -> float:
-    if parcel.delivery_tier == "STANDARD":
-        return 5.0 + parcel.weight * 1.2
-    elif parcel.delivery_tier == "EXPRESS":
-        return 12.0 + parcel.weight * 2.5
-    elif parcel.delivery_tier == "OVERNIGHT":
-        return 25.0 + parcel.weight * 4.0
-    raise ValueError(f"Unknown tier: {parcel.delivery_tier}")
+def calculate_processing_fee(rail: str, amount: float) -> float:
+    if rail == "CARD":
+        return amount * 0.029 + 0.30
+    elif rail == "ACH":
+        return min(amount * 0.008, 5.0)
+    elif rail == "WIRE":
+        return 25.0
+    raise ValueError(f"Unknown payment rail: {rail}")
 ```
 
-### After: Polymorphic Strategy
+### After: Polymorphic Dispatch (or Callable Table)
 ```python
-from abc import ABC, abstractmethod
+from typing import Callable
 
-class ShippingStrategy(ABC):
-    @abstractmethod
-    def calculate(self, weight: float) -> float:
-        raise NotImplementedError
+FeePolicy = Callable[[float], float]
 
-class StandardShipping(ShippingStrategy):
-    def calculate(self, weight: float) -> float:
-        return 5.0 + weight * 1.2
+FEE_POLICIES: dict[str, FeePolicy] = {
+    "CARD": lambda amount: amount * 0.029 + 0.30,
+    "ACH": lambda amount: min(amount * 0.008, 5.0),
+    "WIRE": lambda _amount: 25.0,
+}
 
-class ExpressShipping(ShippingStrategy):
-    def calculate(self, weight: float) -> float:
-        return 12.0 + weight * 2.5
-
-class OvernightShipping(ShippingStrategy):
-    def calculate(self, weight: float) -> float:
-        return 25.0 + weight * 4.0
+def calculate_processing_fee(rail: str, amount: float) -> float:
+    policy = FEE_POLICIES.get(rail)
+    if policy is None:
+        raise ValueError(f"Unknown payment rail: {rail}")
+    return policy(amount)
 ```
+
+> **YAGNI Check:** Start with a lookup map of functions when variants are stateless; promote to full Strategy classes only when variants carry state or multiple collaborating methods.
 
 ---
 
 ## 3. Parameter Objects
 
-Functions taking 4+ primitive parameters often hide a missing domain concept. Group cohesive parameters into immutable structures.
+Functions taking 4+ primitive parameters often hide a missing domain concept. Group cohesive parameters into immutable structures (see also [OrderBuilder](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/builder.go) and [FulfillmentOptions](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/facade.go)).
 
 ### Before: Primitive Obsession
 ```go
@@ -133,9 +132,9 @@ func SearchFlights(query FlightSearchQuery) ([]Flight, error) {
 
 ---
 
-## 4. Result Monads vs. Exception Abuse
+## 4. Result Types vs. Exception Abuse
 
-Exceptions should represent exceptional situations, not expected business alternatives (such as "user not found" or "validation error"). Use `Result<T, E>` or idiomatic tuple returns.
+Exceptions should represent unexpected failures, not routine business outcomes (such as "user not found" or "validation error"). Use `Result<T, E>` or idiomatic `(value, error)` returns. See how Rust models fallible transitions in [`models.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/synergies/order_fulfillment/models.rs).
 
 ### TypeScript Result Type
 ```typescript
@@ -165,4 +164,13 @@ function parseAge(input: string): Result<number, string> {
 | **YAGNI** | Implement features only when required by current specs. | Premature extension hooks, speculative generic layers. |
 | **KISS** | Prefer the simplest solution that fulfills all test cases. | Wrapper sprawl, single-impl interfaces without multiple drivers. |
 | **Pure UI** | Keep presentation components free of business state mutation. | God views making direct API / DB queries. |
-| **Boundary Mocks**| Mock only system boundaries (I/O, network, clocks). | Mocking domain models or internal algorithms. |
+| **Boundary Mocks** | Mock only system boundaries (I/O, network, clocks). | Mocking domain models or internal algorithms. |
+
+---
+
+## Further Reading & References
+
+- [Martin Fowler — Yagni](https://martinfowler.com/bliki/Yagni.html)
+- Martin Fowler — *Refactoring: Improving the Design of Existing Code* (2nd ed., Addison-Wesley, 2018)
+- [Refactoring.Guru — Replace Nested Conditional with Guard Clauses](https://refactoring.guru/replace-nested-conditional-with-guard-clauses)
+- [Refactoring.Guru — Introduce Parameter Object](https://refactoring.guru/introduce-parameter-object)

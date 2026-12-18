@@ -2,8 +2,11 @@
 id: solid
 title: SOLID Principles
 sidebar_label: SOLID
-description: Comprehensive breakdown of Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion principles.
+description: Breakdown of Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion principles.
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # SOLID Principles
 
@@ -57,6 +60,9 @@ classDiagram
     }
 ```
 
+<Tabs groupId="language">
+<TabItem value="typescript" label="TypeScript" default>
+
 ```typescript
 // Remedy: Focused classes with single responsibilities
 export class PayrollCalculator {
@@ -71,6 +77,42 @@ export class UserRepository {
   }
 }
 ```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+type PayrollCalculator struct{}
+
+func (PayrollCalculator) Calculate(e Employee) Money {
+	return e.BaseSalary.Add(e.Bonus)
+}
+
+type UserRepository struct{ db *sql.DB }
+
+func (r *UserRepository) Save(ctx context.Context, u User) error {
+	// Database persistence logic only
+	return nil
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+class PayrollCalculator:
+    def calculate(self, employee: Employee) -> Money:
+        return employee.base_salary + employee.bonus
+
+
+class UserRepository:
+    def save(self, user: User) -> None:
+        # Database persistence logic only
+        ...
+```
+
+</TabItem>
+</Tabs>
 
 ---
 
@@ -93,7 +135,7 @@ function calculateDiscount(type: string, amount: number): number {
 
 ### Remedy: Strategy / Polymorphic Abstraction
 
-Define an interface or abstract contract and add new behaviors through new implementations without editing tested code.
+Define an interface or abstract contract and add new behaviors through new implementations without editing tested code. See the runnable [Strategy Pattern](../patterns/behavioral/strategy.md) implementations in [TypeScript](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/strategy.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/strategy.go), and [Python](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/strategy.py).
 
 ```mermaid
 classDiagram
@@ -116,6 +158,47 @@ classDiagram
     DiscountStrategy <|.. ClearanceDiscount
 ```
 
+<Tabs groupId="language">
+<TabItem value="typescript" label="TypeScript" default>
+
+```typescript
+export interface DiscountStrategy {
+  apply(amount: number): number;
+}
+
+export class VipDiscount implements DiscountStrategy {
+  apply(amount: number): number {
+    return amount * 0.80;
+  }
+}
+
+export class SeasonalDiscount implements DiscountStrategy {
+  apply(amount: number): number {
+    return amount * 0.85;
+  }
+}
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+type DiscountStrategy interface {
+	Apply(amount float64) float64
+}
+
+type VipDiscount struct{}
+
+func (VipDiscount) Apply(amount float64) float64 { return amount * 0.80 }
+
+type SeasonalDiscount struct{}
+
+func (SeasonalDiscount) Apply(amount float64) float64 { return amount * 0.85 }
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
 ```python
 from abc import ABC, abstractmethod
 from decimal import Decimal
@@ -133,6 +216,9 @@ class SeasonalDiscount(DiscountStrategy):
     def apply(self, amount: Decimal) -> Decimal:
         return amount * Decimal("0.85")
 ```
+
+</TabItem>
+</Tabs>
 
 ---
 
@@ -176,23 +262,81 @@ class Square(Rectangle):
 
 Avoid inheriting mutable behavior if constraints cannot be generalized. Model distinct contracts or shared query interfaces.
 
+<Tabs groupId="language">
+<TabItem value="typescript" label="TypeScript" default>
+
+```typescript
+export interface Shape {
+  area(): number;
+}
+
+export class Rectangle implements Shape {
+  constructor(readonly width: number, readonly height: number) {}
+  area(): number {
+    return this.width * this.height;
+  }
+}
+
+export class Square implements Shape {
+  constructor(readonly side: number) {}
+  area(): number {
+    return this.side * this.side;
+  }
+}
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
 ```go
 type Shape interface {
-    Area() float64
+	Area() float64
 }
 
 type Rectangle struct {
-    Width, Height float64
+	Width, Height float64
 }
 
 func (r Rectangle) Area() float64 { return r.Width * r.Height }
 
 type Square struct {
-    Side float64
+	Side float64
 }
 
 func (s Square) Area() float64 { return s.Side * s.Side }
 ```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from dataclasses import dataclass
+from typing import Protocol
+
+
+class Shape(Protocol):
+    def area(self) -> float: ...
+
+
+@dataclass(frozen=True)
+class Rectangle:
+    width: float
+    height: float
+
+    def area(self) -> float:
+        return self.width * self.height
+
+
+@dataclass(frozen=True)
+class Square:
+    side: float
+
+    def area(self) -> float:
+        return self.side * self.side
+```
+
+</TabItem>
+</Tabs>
 
 ---
 
@@ -249,6 +393,9 @@ classDiagram
     Rechargeable <|.. RobotWorker
 ```
 
+<Tabs groupId="language">
+<TabItem value="typescript" label="TypeScript" default>
+
 ```typescript
 export interface Workable {
   work(): void;
@@ -263,6 +410,47 @@ export class RobotWorker implements Workable, Rechargeable {
   recharge(): void { /* ... */ }
 }
 ```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+type Workable interface {
+	Work()
+}
+
+type Rechargeable interface {
+	Recharge()
+}
+
+type RobotWorker struct{}
+
+func (RobotWorker) Work()     { /* ... */ }
+func (RobotWorker) Recharge() { /* ... */ }
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from typing import Protocol
+
+
+class Workable(Protocol):
+    def work(self) -> None: ...
+
+
+class Rechargeable(Protocol):
+    def recharge(self) -> None: ...
+
+
+class RobotWorker:
+    def work(self) -> None: ...
+    def recharge(self) -> None: ...
+```
+
+</TabItem>
+</Tabs>
 
 ---
 
@@ -281,13 +469,52 @@ flowchart LR
 
 ### Remedy: Invert the Dependency Arrow via Port / Interface
 
-The high-level module defines the port (interface). The concrete driver adapts to the port.
+The high-level module defines the port (interface). The concrete driver adapts to the port. See this applied end to end in the [Hexagonal Architecture](../architectures/hexagonal-ports-adapters.md) implementations ([TypeScript](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/architectures/hexagonal/application/register-user.usecase.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/architectures/hexagonal/application/transfer_service.go), [Java](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/architectures/hexagonal/OrderService.java)).
 
 ```mermaid
 flowchart LR
     Service[OrderService High-Level] --> Port["<<interface>>\nOrderRepository"]
     MySQL[MySQLAdapter Low-Level] -.->|implements| Port
 ```
+
+<Tabs groupId="language">
+<TabItem value="typescript" label="TypeScript" default>
+
+```typescript
+export interface OrderRepository {
+  save(order: Order): Promise<void>;
+}
+
+export class OrderService {
+  constructor(private readonly repository: OrderRepository) {}
+}
+
+export class PostgresOrderRepository implements OrderRepository {
+  async save(order: Order): Promise<void> {
+    // Concrete SQL persistence
+  }
+}
+```
+
+</TabItem>
+<TabItem value="go" label="Go">
+
+```go
+type OrderRepository interface {
+	Save(ctx context.Context, order Order) error
+}
+
+type OrderService struct {
+	repo OrderRepository
+}
+
+func NewOrderService(repo OrderRepository) *OrderService {
+	return &OrderService{repo: repo}
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
 
 ```java
 // High-level domain service depends on abstract port
@@ -304,3 +531,15 @@ public class PostgresOrderRepository implements OrderRepository {
     // Concrete SQL persistence
 }
 ```
+
+</TabItem>
+</Tabs>
+
+---
+
+## Further Reading & References
+
+- Robert C. Martin — *Clean Architecture: A Craftsman's Guide to Software Structure and Design* (Prentice Hall, 2017)
+- Robert C. Martin — *Agile Software Development, Principles, Patterns, and Practices* (Pearson, 2002)
+- [Martin Fowler — Inversion of Control Containers and the Dependency Injection Pattern](https://martinfowler.com/articles/injection.html)
+- [Refactoring.Guru — SOLID Design Principles](https://refactoring.guru/design-patterns)

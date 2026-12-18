@@ -7,9 +7,9 @@ slug: /advisor-skill
 
 # AI Design Pattern Advisor
 
-The **AI Design Pattern Advisor** is an autonomous engineering skill designed for OpenCode, Claude Code, and modern AI coding assistants. It diagnoses structural code smells, evaluates architectural boundaries, routes design dilemmas through deterministic decision trees, and produces step-by-step refactoring recipes.
+The **AI Design Pattern Advisor** is an engineering skill for OpenCode, Claude Code, and modern AI coding assistants. It diagnoses structural code smells, evaluates architectural boundaries, routes design dilemmas through deterministic decision trees, and produces step-by-step refactoring recipes.
 
-Rather than blindly recommending design patterns, the advisor acts as a **pragmatic architectural gatekeeper** — strictly balancing maintainability against cognitive load, indirection costs, and **YAGNI (You Aren't Gonna Need It)** principles.
+Rather than blindly recommending design patterns, the advisor balances maintainability against cognitive load, indirection cost, and **YAGNI (You Aren't Gonna Need It)** principles. The skill definition and reference catalogs live in [`skills/design-pattern-advisor/`](https://github.com/sylhare/DesignPattern/tree/master/skills/design-pattern-advisor) on GitHub ([`SKILL.md`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/SKILL.md)).
 
 ---
 
@@ -191,8 +191,23 @@ Every evaluation generates a structured report with actionable sections:
 
 ---
 
-## Related Guides
+## Related Guides & Skill Sources
 
 - **[Code Smell to Pattern Matrix](/docs/advisor-skill/smell-matrix)**: Quick reference lookup table mapping symptoms and smells directly to design pattern remedies.
-- **[GoF Design Patterns Catalog](/docs/category/gof-design-patterns)**: Complete reference implementations across 7 languages.
+- **[GoF Design Patterns Catalog](/docs/category/gof-design-patterns)**: Reference implementations across languages.
 - **[Architectural Layouts](/docs/category/architectural-layouts)**: Deep dives into Hexagonal, MVC, and Domain-Driven Design.
+- **GitHub Skill Directory**: [`skills/design-pattern-advisor/`](https://github.com/sylhare/DesignPattern/tree/master/skills/design-pattern-advisor)
+  - [`SKILL.md`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/SKILL.md)
+  - [`decision-trees/pattern-decision-tree.mermaid`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/decision-trees/pattern-decision-tree.mermaid)
+  - [`decision-trees/architectural-decision-tree.mermaid`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/decision-trees/architectural-decision-tree.mermaid)
+  - [`references/smell-catalog.md`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/references/smell-catalog.md)
+  - [`references/refactoring-recipes.md`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/references/refactoring-recipes.md)
+
+---
+
+## Further Reading & References
+
+- Martin Fowler — *Refactoring: Improving the Design of Existing Code* (2nd ed., Addison-Wesley, 2018)
+- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides — *Design Patterns: Elements of Reusable Object-Oriented Software* (GoF, Addison-Wesley, 1994)
+- [Refactoring.Guru — Design Patterns & Refactoring](https://refactoring.guru/)
+- Robert C. Martin — *Clean Architecture: A Craftsman's Guide to Software Structure and Design* (Prentice Hall, 2017)

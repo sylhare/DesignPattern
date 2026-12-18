@@ -33,7 +33,7 @@ graph TD
 
 ---
 
-## Problems Solved & Intent
+## Problem Solved & Intent
 
 In large enterprise systems, domain logic often degenerates into an **Anemic Domain Model**—classes with public getters and setters with zero invariant validation. Business logic becomes scattered across controllers, services, and database triggers.
 This causes:
@@ -70,27 +70,7 @@ Tactical DDD resolves these issues by enforcing:
 - **Key Invariant**: You cannot add `USD` to `EUR`; money amounts cannot be negative.
 
 <Tabs groupId="language">
-<TabItem value="python" label="Python" default>
-
-```python
-@dataclass(frozen=True)
-class Money:
-    amount: Decimal
-    currency: str = "USD"
-
-    def __post_init__(self) -> None:
-        if self.amount < Decimal("0"):
-            raise ValueError("Money amount cannot be negative.")
-        object.__setattr__(self, "currency", self.currency.upper())
-
-    def add(self, other: Money) -> Money:
-        if self.currency != other.currency:
-            raise ValueError(f"Currency mismatch: {self.currency} vs {other.currency}")
-        return Money(amount=self.amount + other.amount, currency=self.currency)
-```
-
-</TabItem>
-<TabItem value="typescript" label="TypeScript">
+<TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
 export class Money {
@@ -115,6 +95,26 @@ export class Money {
 ```
 
 </TabItem>
+<TabItem value="python" label="Python">
+
+```python
+@dataclass(frozen=True)
+class Money:
+    amount: Decimal
+    currency: str = "USD"
+
+    def __post_init__(self) -> None:
+        if self.amount < Decimal("0"):
+            raise ValueError("Money amount cannot be negative.")
+        object.__setattr__(self, "currency", self.currency.upper())
+
+    def add(self, other: Money) -> Money:
+        if self.currency != other.currency:
+            raise ValueError(f"Currency mismatch: {self.currency} vs {other.currency}")
+        return Money(amount=self.amount + other.amount, currency=self.currency)
+```
+
+</TabItem>
 </Tabs>
 
 ---
@@ -135,33 +135,7 @@ export class Money {
   - Order total is strictly derived from the sum of its internal line item totals.
 
 <Tabs groupId="language">
-<TabItem value="python" label="Python" default>
-
-```python
-class Order:
-    def __init__(self, order_id: OrderId, customer_id: str) -> None:
-        self._id = order_id
-        self._customer_id = customer_id
-        self._status = OrderStatus.DRAFT
-        self._lines: list[OrderLine] = []
-        self._events: list[DomainEvent] = []
-
-    def add_line(self, line_id: str, product_id: ProductId, unit_price: Money, quantity: int) -> None:
-        if self._status != OrderStatus.DRAFT:
-            raise ValueError("Cannot add lines to non-draft order.")
-        line = OrderLine(line_id=line_id, product_id=product_id, unit_price=unit_price, quantity=quantity)
-        self._lines.append(line)
-        self._record_event(OrderLineAddedEvent(self._id.value, product_id.value, quantity, unit_price.amount))
-
-    def confirm(self) -> None:
-        if not self._lines:
-            raise ValueError("Cannot confirm an empty order.")
-        self._status = OrderStatus.CONFIRMED
-        self._record_event(OrderConfirmedEvent(self._id.value, self.total().amount, self.total().currency))
-```
-
-</TabItem>
-<TabItem value="typescript" label="TypeScript">
+<TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
 export class Order {
@@ -191,6 +165,32 @@ export class Order {
     this.events.push(new OrderConfirmedEvent(this.id.value, this.total().amount, this.total().currency));
   }
 }
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+class Order:
+    def __init__(self, order_id: OrderId, customer_id: str) -> None:
+        self._id = order_id
+        self._customer_id = customer_id
+        self._status = OrderStatus.DRAFT
+        self._lines: list[OrderLine] = []
+        self._events: list[DomainEvent] = []
+
+    def add_line(self, line_id: str, product_id: ProductId, unit_price: Money, quantity: int) -> None:
+        if self._status != OrderStatus.DRAFT:
+            raise ValueError("Cannot add lines to non-draft order.")
+        line = OrderLine(line_id=line_id, product_id=product_id, unit_price=unit_price, quantity=quantity)
+        self._lines.append(line)
+        self._record_event(OrderLineAddedEvent(self._id.value, product_id.value, quantity, unit_price.amount))
+
+    def confirm(self) -> None:
+        if not self._lines:
+            raise ValueError("Cannot confirm an empty order.")
+        self._status = OrderStatus.CONFIRMED
+        self._record_event(OrderConfirmedEvent(self._id.value, self.total().amount, self.total().currency))
 ```
 
 </TabItem>
@@ -230,7 +230,17 @@ sequenceDiagram
 - **Rule**: Only Aggregate Roots have repositories. There is no `OrderLineRepository`; an `OrderLine` is loaded and saved exclusively through `OrderRepository`.
 
 <Tabs groupId="language">
-<TabItem value="python" label="Python" default>
+<TabItem value="typescript" label="TypeScript" default>
+
+```typescript
+export interface OrderRepository {
+  save(order: Order): Promise<void>;
+  getById(orderId: OrderId): Promise<Order | null>;
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
 
 ```python
 class OrderRepository(ABC):
@@ -244,14 +254,21 @@ class OrderRepository(ABC):
 ```
 
 </TabItem>
-<TabItem value="typescript" label="TypeScript">
-
-```typescript
-export interface OrderRepository {
-  save(order: Order): Promise<void>;
-  getById(orderId: OrderId): Promise<Order | null>;
-}
-```
-
-</TabItem>
 </Tabs>
+
+### Source & Test Files on GitHub
+
+- Value Objects: [`value_objects.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/value_objects.py)
+- Aggregate Root: [`aggregate.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/aggregate.py)
+- Domain Events: [`events.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/events.py)
+- Repository: [`repository.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/repository.py)
+- Tests: [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/python/tests/test_architectures.py)
+
+---
+
+## Further Reading & References
+
+- Eric Evans — *Domain-Driven Design: Tackling Complexity in the Heart of Software* (Addison-Wesley, 2003)
+- [Martin Fowler — DDD_Aggregate](https://martinfowler.com/bliki/DDD_Aggregate.html)
+- [Martin Fowler — ValueObject](https://martinfowler.com/bliki/ValueObject.html)
+- [Martin Fowler — AnemicDomainModel](https://martinfowler.com/bliki/AnemicDomainModel.html)

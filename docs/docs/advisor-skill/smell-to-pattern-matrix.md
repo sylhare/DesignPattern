@@ -123,3 +123,23 @@ For each smell, both the **Primary Pattern Remedy** and a **Lightweight Non-Patt
   - **Inline Interface**: Delete the unused interface and reference the concrete class directly.
   - **YAGNI Pruning**: Delete dead hooks and speculative abstraction layers.
 - **Pragmatic Alternative**: Write the simplest code that passes tests today. Introduce abstractions only when a second concrete variation is required.
+
+---
+
+## Source Skill & References on GitHub
+
+This matrix mirrors the reference catalog shipped with the [`skills/design-pattern-advisor/`](https://github.com/sylhare/DesignPattern/tree/master/skills/design-pattern-advisor) skill:
+
+- [`SKILL.md`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/SKILL.md) — Skill workflow and invocation protocol
+- [`references/smell-catalog.md`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/references/smell-catalog.md) — Quantitative smell thresholds
+- [`references/pattern-recommendations.md`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/references/pattern-recommendations.md) — Pattern selection criteria and trade-offs
+- [`references/refactoring-recipes.md`](https://github.com/sylhare/DesignPattern/blob/master/skills/design-pattern-advisor/references/refactoring-recipes.md) — Step-by-step refactoring sequences
+
+---
+
+## Further Reading & References
+
+- Martin Fowler — *Refactoring: Improving the Design of Existing Code* (2nd ed., Addison-Wesley, 2018)
+- [Refactoring.Guru — Code Smells Catalog](https://refactoring.guru/refactoring/smells)
+- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides — *Design Patterns: Elements of Reusable Object-Oriented Software* (GoF, Addison-Wesley, 1994)
+- Robert C. Martin — *Clean Architecture: A Craftsman's Guide to Software Structure and Design* (Prentice Hall, 2017)

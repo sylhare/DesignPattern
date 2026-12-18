@@ -5,6 +5,9 @@ sidebar_label: Law of Demeter
 description: Principle of Least Knowledge, train-wreck chain call smells, and encapsulation refactoring techniques.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Law of Demeter (Principle of Least Knowledge)
 
 The **Law of Demeter (LoD)**, also known as the **Principle of Least Knowledge**, states that a given unit of software should only have knowledge of closely related units and should avoid reaching deeply into collaborator internals.
@@ -48,7 +51,8 @@ function getCustomerPostalCode(order: Order): string {
 
 Instead of querying deep internal state to perform an operation, instruct the immediate collaborator to do the work.
 
-### Before (Asking Deep Internals):
+### Before (Asking Deep Internals)
+
 ```java
 // Anti-pattern: Caller navigates objects to deduct balance
 Customer customer = order.getCustomer();
@@ -58,7 +62,28 @@ if (wallet.getBalance() >= order.getTotal()) {
 }
 ```
 
-### After (Telling Immediate Friend):
+### After (Telling Immediate Friend)
+
+<Tabs groupId="language">
+<TabItem value="typescript" label="TypeScript" default>
+
+```typescript
+// Caller instructs its immediate collaborator (Order)
+order.chargeCustomer();
+
+// Inside Customer:
+class Customer {
+  constructor(private readonly wallet: Wallet) {}
+
+  pay(amount: Money): void {
+    this.wallet.deduct(amount);
+  }
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
 ```java
 // Remedy: Order tells Customer to pay; Customer tells Wallet
 order.chargeCustomer();
@@ -68,6 +93,25 @@ public void pay(Money amount) {
     this.wallet.deduct(amount);
 }
 ```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+# Caller tells Order; Order tells Customer; Customer tells Wallet
+order.charge_customer()
+
+
+class Customer:
+    def __init__(self, wallet: Wallet) -> None:
+        self._wallet = wallet
+
+    def pay(self, amount: Money) -> None:
+        self._wallet.deduct(amount)
+```
+
+</TabItem>
+</Tabs>
 
 ---
 
@@ -95,7 +139,9 @@ sequenceDiagram
 
 ### Polyglot Refactoring Example
 
-#### TypeScript
+<Tabs groupId="language">
+<TabItem value="typescript" label="TypeScript" default>
+
 ```typescript
 export class Address {
   constructor(readonly street: string, readonly zipCode: string) {}
@@ -121,30 +167,66 @@ export class Order {
 const destination = order.destinationZipCode;
 ```
 
-#### Go
+</TabItem>
+<TabItem value="go" label="Go">
+
 ```go
 package demeter
 
 type Address struct {
-    ZipCode string
+	ZipCode string
 }
 
 type Customer struct {
-    address Address
+	address Address
 }
 
 func (c Customer) ZipCode() string {
-    return c.address.ZipCode
+	return c.address.ZipCode
 }
 
 type Order struct {
-    customer Customer
+	customer Customer
 }
 
 func (o Order) DestinationZipCode() string {
-    return o.customer.ZipCode()
+	return o.customer.ZipCode()
 }
 ```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Address:
+    street: str
+    zip_code: str
+
+
+class Customer:
+    def __init__(self, address: Address) -> None:
+        self._address = address
+
+    @property
+    def zip_code(self) -> str:
+        return self._address.zip_code
+
+
+class Order:
+    def __init__(self, customer: Customer) -> None:
+        self._customer = customer
+
+    @property
+    def destination_zip_code(self) -> str:
+        return self._customer.zip_code
+```
+
+</TabItem>
+</Tabs>
 
 ---
 
@@ -152,6 +234,18 @@ func (o Order) DestinationZipCode() string {
 
 Does a builder pattern (`builder.withName("A").withAge(30).build()`) or stream pipeline (`list.stream().filter().map().collect()`) violate the Law of Demeter?
 
-**No.** The Law of Demeter governs *structural coupling between different domain concepts*. 
-- Returning `this` in a fluent builder does not expose foreign collaborator boundaries.
+**No.** The Law of Demeter governs *structural coupling between different domain concepts*.
+- Returning `this` in a fluent builder does not expose foreign collaborator boundaries. See the runnable [Builder](../patterns/creational/builder.md) and [Facade](../patterns/structural/facade.md) examples in the repository:
+  - TypeScript: [`facade.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/facade.ts), [`builder.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/builder.ts)
+  - Go: [`facade.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/facade.go), [`builder.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/builder.go)
+  - Python: [`aggregate.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/aggregate.py) (Aggregate Root encapsulating `OrderLine` access)
 - Stream transformations return new data structures of the same abstraction pipeline rather than navigating deep object hierarchies.
+
+---
+
+## Further Reading & References
+
+- Karl J. Lieberherr & Ian M. Holland — *Assuring Good Style for Object-Oriented Programs* (IEEE Software, 1989)
+- [Martin Fowler — TellDontAsk](https://martinfowler.com/bliki/TellDontAsk.html)
+- [Refactoring.Guru — Message Chains Code Smell](https://refactoring.guru/smells/message-chains)
+- [Refactoring.Guru — Hide Delegate](https://refactoring.guru/hide-delegate)

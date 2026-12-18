@@ -2,7 +2,7 @@
 id: order-fulfillment-engine
 title: Consolidated Pattern Synergy - Order Fulfillment Engine
 sidebar_label: Order Fulfillment Engine
-description: Production-grade 7-pattern compound synergy (Builder, Strategy, Decorator, State, Command, Observer, Facade) across 6 languages.
+description: 7-pattern compound synergy (Builder, Strategy, Decorator, State, Command, Observer, Facade) implemented across 6 languages.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
 
 In real-world enterprise applications, design patterns rarely operate in isolation. Textbook implementations often demonstrate patterns against toy examples: a Strategy pattern that calculates a discount, a State pattern that switches flags, or an Observer pattern that prints to `stdout`.
 
-When building mission-critical business systems such as an **E-Commerce Order Fulfillment Engine**, individual patterns collapse under operational complexity unless systematically consolidated into a **compound architectural synergy**.
+When building stateful business systems such as an **E-Commerce Order Fulfillment Engine**, individual patterns break down under operational complexity unless systematically consolidated into a **compound architectural synergy**.
 
 ---
 
@@ -296,6 +296,46 @@ console.log(facade.getInventoryObserver().isOrderReserved('ord-101')); // false
 ```
 
 </TabItem>
+<TabItem value="go" label="Go">
+
+```go
+package main
+
+import (
+	"fmt"
+	orderfulfillment "github.com/sylhare/DesignPattern/go/pkg/synergies/order_fulfillment"
+)
+
+func main() {
+	// 1. Builder constructs aggregate (MustAddItem enables fluent chaining; AddItem returns (*OrderBuilder, error))
+	order, _ := orderfulfillment.NewOrderBuilder().
+		WithID("ord-101").
+		WithCustomerEmail("buyer@example.com").
+		MustAddItem("sku-monitor", "4K Monitor", 300.0, 1).
+		MustAddItem("sku-cable", "Thunderbolt Cable", 20.0, 2).
+		Build()
+
+	// 2. Facade orchestrates the full pipeline
+	facade := orderfulfillment.NewOrderFulfillmentFacade()
+
+	// Method 1: PlaceOrder
+	fulfilled, _ := facade.PlaceOrder(order, &orderfulfillment.FulfillmentOptions{
+		IsPremium:    true,
+		DiscountRate: 0.10,
+		TaxRate:      0.10,
+	})
+
+	fmt.Printf("Status: %s, Price: %.2f\n", fulfilled.Status(), fulfilled.TotalPrice)
+	// Output: Status: PAID, Price: 302.94
+
+	// Method 2: CancelOrder
+	_ = facade.CancelOrder("ord-101")
+	fmt.Printf("Status after cancel: %s\n", fulfilled.Status())
+	// Output: Status after cancel: CANCELLED
+}
+```
+
+</TabItem>
 <TabItem value="python" label="Python">
 
 ```python
@@ -337,46 +377,6 @@ assert facade.inventory_observer.is_order_reserved("ord-101") is False
 ```
 
 </TabItem>
-<TabItem value="go" label="Go">
-
-```go
-package main
-
-import (
-	"fmt"
-	orderfulfillment "github.com/sylhare/DesignPattern/go/pkg/synergies/order_fulfillment"
-)
-
-func main() {
-	// 1. Builder constructs aggregate
-	order, _ := orderfulfillment.NewOrderBuilder().
-		WithID("ord-101").
-		WithCustomerEmail("buyer@example.com").
-		AddItem("sku-monitor", "4K Monitor", 300.0, 1).
-		AddItem("sku-cable", "Thunderbolt Cable", 20.0, 2).
-		Build()
-
-	// 2. Facade orchestrates the full pipeline
-	facade := orderfulfillment.NewOrderFulfillmentFacade()
-
-	// Method 1: PlaceOrder
-	fulfilled, _ := facade.PlaceOrder(order, &orderfulfillment.FulfillmentOptions{
-		IsPremium:    true,
-		DiscountRate: 0.10,
-		TaxRate:      0.10,
-	})
-
-	fmt.Printf("Status: %s, Price: %.2f\n", fulfilled.Status(), fulfilled.TotalPrice)
-	// Output: Status: PAID, Price: 302.94
-
-	// Method 2: CancelOrder
-	_ = facade.CancelOrder("ord-101")
-	fmt.Printf("Status after cancel: %s\n", fulfilled.Status())
-	// Output: Status after cancel: CANCELLED
-}
-```
-
-</TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
@@ -414,6 +414,8 @@ fn main() -> Result<(), String> {
     Ok(())
 }
 ```
+
+> **Idiomatic Rust Trade-off (Enum-Based State):** Unlike the OOP implementations that model `OrderState` as polymorphic classes (`DraftState`, `PaidState`, `ShippedState`, `CancelledState`), the Rust implementation in [`models.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/synergies/order_fulfillment/models.rs) stores `state: OrderStatus` as a closed `enum` and handles transitions via exhaustive `match` expressions inside `Order::pay`, `Order::ship`, and `Order::cancel`. This avoids `Box<dyn OrderState>` heap allocations and borrow-checker friction when mutating `Order` during a transition, and gives compile-time exhaustiveness guarantees. The trade-off is that adding a new lifecycle state requires updating the `match` arms in `Order` rather than introducing an independent state type.
 
 </TabItem>
 <TabItem value="java" label="Java">
@@ -481,6 +483,17 @@ fun main() {
 </TabItem>
 </Tabs>
 
+### Source & Test Files on GitHub
+
+| Language | Entry Point / Facade | Builder / State | Tests |
+| :--- | :--- | :--- | :--- |
+| **TypeScript** | [`order-fulfillment-facade.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/synergies/order_fulfillment/order-fulfillment-facade.ts) | [`order-builder.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/synergies/order_fulfillment/order-builder.ts), [`order-state.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/synergies/order_fulfillment/order-state.ts) | [`order-fulfillment.test.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/synergies/order_fulfillment/order-fulfillment.test.ts) |
+| **Go** | [`facade.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/facade.go) | [`builder.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/builder.go), [`state.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/state.go) | [`order_fulfillment_test.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/order_fulfillment_test.go) |
+| **Python** | [`facade.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/synergies/order_fulfillment/facade.py) | [`builder.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/synergies/order_fulfillment/builder.py), [`states.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/synergies/order_fulfillment/states.py) | [`test_synergy_order_fulfillment.py`](https://github.com/sylhare/DesignPattern/blob/master/python/tests/test_synergy_order_fulfillment.py) |
+| **Rust** | [`facade.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/synergies/order_fulfillment/facade.rs) | [`models.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/synergies/order_fulfillment/models.rs) | [`mod.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/synergies/order_fulfillment/mod.rs) |
+| **Java** | [`OrderFulfillmentFacade.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.java) | [`OrderBuilder.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderBuilder.java), [`OrderState.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java) | [`OrderFulfillmentTest.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/test/java/com/designpattern/synergies/OrderFulfillmentTest.java) |
+| **Kotlin** | [`OrderFulfillmentFacade.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.kt) | [`OrderModels.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderModels.kt), [`OrderState.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt) | [`OrderFulfillmentTest.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/test/kotlin/com/designpattern/synergies/OrderFulfillmentTest.kt) |
+
 ---
 
 ## Architectural Verification Matrix
@@ -494,3 +507,11 @@ fun main() {
 | **Command** | Encapsulates state mutations with bidirectional `execute()` and `undo()`. | `SubmitOrderCommand`, `CancelOrderCommand` |
 | **Observer** | Decouples external reactions (inventory reservation, email notifications). | `OrderEventPublisher` -> `InventoryReservationObserver`, `EmailNotifierObserver` |
 | **Facade** | Unified client API concealing internal subsystem mechanics behind 2 methods. | `placeOrder()`, `cancelOrder()` |
+
+---
+
+## Further Reading & References
+
+- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides — *Design Patterns: Elements of Reusable Object-Oriented Software* (GoF, Addison-Wesley, 1994)
+- [Refactoring.Guru — Design Patterns Catalog](https://refactoring.guru/design-patterns)
+- [Martin Fowler — Patterns of Enterprise Application Architecture](https://martinfowler.com/eaaCatalog/)

@@ -23,7 +23,7 @@ flowchart TD
 
 ---
 
-## Problems Solved & Intent
+## Problem Solved & Intent
 
 In monolithic codebases, UI presentation code often gets tightly intertwined with database queries, business validations, and user input decoding. This produces:
 - **Spaghetti Code**: Changing a UI button or template inadvertently breaks underlying calculation logic.
@@ -78,7 +78,59 @@ MVC solves these challenges by establishing strict separation of concerns:
 ## Polyglot Reference Implementations
 
 <Tabs groupId="language">
-<TabItem value="python" label="Python" default>
+<TabItem value="typescript" label="TypeScript" default>
+
+```typescript
+export interface Task {
+  id: number;
+  title: string;
+  completed: boolean;
+}
+
+export class TaskModel {
+  private tasks: Map<number, Task> = new Map();
+  private nextId = 1;
+
+  addTask(title: string): Task {
+    const cleaned = title.trim();
+    if (!cleaned) throw new Error('Task title cannot be empty.');
+    const task: Task = { id: this.nextId++, title: cleaned, completed: false };
+    this.tasks.set(task.id, task);
+    return task;
+  }
+
+  getAllTasks(): Task[] { return Array.from(this.tasks.values()); }
+  // ... toggleTask(taskId) mutates task.completed and enforces existence
+}
+
+export class TaskView {
+  renderTaskList(tasks: Task[]): string {
+    if (tasks.length === 0) return 'No tasks found.';
+    return tasks.map(t => `${t.id}. [${t.completed ? 'x' : ' '}] ${t.title}`).join('\n');
+  }
+  renderMessage(message: string): string { return `SUCCESS: ${message}`; }
+  renderError(error: string): string { return `ERROR: ${error}`; }
+}
+
+export class TaskController {
+  constructor(private model: TaskModel, private view: TaskView) {}
+
+  addTask(title: string): string {
+    try {
+      const task = this.model.addTask(title);
+      return this.view.renderMessage(`Added task '${task.title}' with ID ${task.id}`);
+    } catch (err: any) {
+      return this.view.renderError(err.message);
+    }
+  }
+
+  listTasks(): string { return this.view.renderTaskList(this.model.getAllTasks()); }
+  // ... toggleTask(taskId) delegates to model and formats response via view
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
 
 ```python
 from dataclasses import dataclass
@@ -106,26 +158,16 @@ class TaskModel:
 
     def get_all_tasks(self) -> list[Task]:
         return list(self._tasks.values())
-
-    def toggle_task(self, task_id: int) -> Task:
-        if task_id not in self._tasks:
-            raise KeyError(f"Task with id {task_id} not found.")
-        task = self._tasks[task_id]
-        task.completed = not task.completed
-        return task
+    # ... toggle_task(task_id) toggles completed flag or raises KeyError
 
 class TaskView:
     def render_task_list(self, tasks: Sequence[Task]) -> str:
         if not tasks:
             return "No tasks found."
-        lines = [f"{t.id}. [{'x' if t.completed else ' '}] {t.title}" for t in tasks]
-        return "\n".join(lines)
+        return "\n".join(f"{t.id}. [{'x' if t.completed else ' '}] {t.title}" for t in tasks)
 
-    def render_message(self, message: str) -> str:
-        return f"SUCCESS: {message}"
-
-    def render_error(self, error_message: str) -> str:
-        return f"ERROR: {error_message}"
+    def render_message(self, message: str) -> str: return f"SUCCESS: {message}"
+    def render_error(self, error_message: str) -> str: return f"ERROR: {error_message}"
 
 class TaskController:
     def __init__(self, model: TaskModel, view: TaskView) -> None:
@@ -140,97 +182,19 @@ class TaskController:
             return self._view.render_error(str(err))
 
     def list_tasks(self) -> str:
-        tasks = self._model.get_all_tasks()
-        return self._view.render_task_list(tasks)
-
-    def toggle_task(self, task_id: int) -> str:
-        try:
-            task = self._model.toggle_task(task_id)
-            state = "completed" if task.completed else "reopened"
-            return self._view.render_message(f"Task {task.id} marked as {state}")
-        except KeyError as err:
-            return self._view.render_error(str(err))
-```
-
-</TabItem>
-<TabItem value="typescript" label="TypeScript">
-
-```typescript
-export interface Task {
-  id: number;
-  title: string;
-  completed: boolean;
-}
-
-export class TaskModel {
-  private tasks: Map<number, Task> = new Map();
-  private nextId = 1;
-
-  addTask(title: string): Task {
-    const cleaned = title.trim();
-    if (!cleaned) throw new Error('Task title cannot be empty.');
-    const task: Task = { id: this.nextId++, title: cleaned, completed: false };
-    this.tasks.set(task.id, task);
-    return task;
-  }
-
-  getAllTasks(): Task[] {
-    return Array.from(this.tasks.values());
-  }
-
-  toggleTask(taskId: number): Task {
-    const task = this.tasks.get(taskId);
-    if (!task) throw new Error(`Task with id ${taskId} not found.`);
-    task.completed = !task.completed;
-    return task;
-  }
-}
-
-export class TaskView {
-  renderTaskList(tasks: Task[]): string {
-    if (tasks.length === 0) return 'No tasks found.';
-    return tasks.map(t => `${t.id}. [${t.completed ? 'x' : ' '}] ${t.title}`).join('\n');
-  }
-
-  renderMessage(message: string): string {
-    return `SUCCESS: ${message}`;
-  }
-
-  renderError(error: string): string {
-    return `ERROR: ${error}`;
-  }
-}
-
-export class TaskController {
-  constructor(private model: TaskModel, private view: TaskView) {}
-
-  addTask(title: string): string {
-    try {
-      const task = this.model.addTask(title);
-      return this.view.renderMessage(`Added task '${task.title}' with ID ${task.id}`);
-    } catch (err: any) {
-      return this.view.renderError(err.message);
-    }
-  }
-
-  listTasks(): string {
-    return this.view.renderTaskList(this.model.getAllTasks());
-  }
-
-  toggleTask(taskId: number): string {
-    try {
-      const task = this.model.toggleTask(taskId);
-      const state = task.completed ? 'completed' : 'reopened';
-      return this.view.renderMessage(`Task ${task.id} marked as ${state}`);
-    } catch (err: any) {
-      return this.view.renderError(err.message);
-    }
-  }
-}
+        return self._view.render_task_list(self._model.get_all_tasks())
+    # ... toggle_task(task_id) delegates to model and formats via view
 ```
 
 </TabItem>
 </Tabs>
+
+### Source & Test Files on GitHub
+
+- Python Model: [`model.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/mvc/model.py)
+- Python View: [`view.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/mvc/view.py)
+- Python Controller: [`controller.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/mvc/controller.py)
+- Python Tests: [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/python/tests/test_architectures.py)
 
 ---
 
@@ -241,3 +205,11 @@ export class TaskController {
 | **Primary Scope** | Presentation & user interface layering | Decoupling domain core from all external infrastructure | Complex domain modeling, invariants, and events |
 | **Orchestrator** | Controller | Application Service / Use Case | Aggregate Root & Domain Service |
 | **Storage Role** | Often tightly bound inside Model | Driven Secondary Adapter via Outbound Port | Repository interface managing Aggregate lifecycle |
+
+---
+
+## Further Reading & References
+
+- [Martin Fowler — GUI Architectures (MVC, MVP, MVVM)](https://martinfowler.com/eaaDev/uiArchs.html)
+- Martin Fowler — *Patterns of Enterprise Application Architecture* (Addison-Wesley, 2002)
+- Trygve Reenskaug — *Thing-Model-View-Editor: An Example from a planningsystem* (Xerox PARC, 1979)
