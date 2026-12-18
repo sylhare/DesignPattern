@@ -1,7 +1,6 @@
 """Unit tests for the 7-pattern Order Fulfillment Engine synergy."""
 
 import pytest
-
 from design_patterns.synergies.order_fulfillment import (
     CancelledState,
     CancelOrderCommand,

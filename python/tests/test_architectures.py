@@ -3,7 +3,6 @@
 from decimal import Decimal
 
 import pytest
-
 from design_patterns.architectures.ddd_slice.aggregate import (
     Order,
     OrderStatus,

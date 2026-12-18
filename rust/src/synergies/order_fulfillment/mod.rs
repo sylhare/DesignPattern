@@ -226,16 +226,38 @@ mod tests {
 
         assert_eq!(fulfilled.status(), OrderStatus::Paid);
         assert_eq!(fulfilled.total_price, 302.94);
-        assert!(facade.inventory_observer().is_order_reserved("ord-facade-rs"));
-        assert_eq!(facade.inventory_observer().get_reserved_quantity("sku-1"), 1);
-        assert_eq!(facade.inventory_observer().get_reserved_quantity("sku-2"), 2);
-        assert_eq!(facade.email_observer().get_emails_for("rs@example.com").len(), 1);
+        assert!(facade
+            .inventory_observer()
+            .is_order_reserved("ord-facade-rs"));
+        assert_eq!(
+            facade.inventory_observer().get_reserved_quantity("sku-1"),
+            1
+        );
+        assert_eq!(
+            facade.inventory_observer().get_reserved_quantity("sku-2"),
+            2
+        );
+        assert_eq!(
+            facade
+                .email_observer()
+                .get_emails_for("rs@example.com")
+                .len(),
+            1
+        );
 
         // Method 2: cancel_order
         assert!(facade.cancel_order("ord-facade-rs").is_ok());
         let cancelled_order = facade.get_order("ord-facade-rs").unwrap();
         assert_eq!(cancelled_order.status(), OrderStatus::Cancelled);
-        assert!(!facade.inventory_observer().is_order_reserved("ord-facade-rs"));
-        assert_eq!(facade.email_observer().get_emails_for("rs@example.com").len(), 2);
+        assert!(!facade
+            .inventory_observer()
+            .is_order_reserved("ord-facade-rs"));
+        assert_eq!(
+            facade
+                .email_observer()
+                .get_emails_for("rs@example.com")
+                .len(),
+            2
+        );
     }
 }

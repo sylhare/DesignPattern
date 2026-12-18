@@ -1,5 +1,5 @@
 import copy
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 class DocumentPrototype:
@@ -7,8 +7,8 @@ class DocumentPrototype:
         self,
         title: str,
         content: str,
-        tags: Optional[List[str]] = None,
-        metadata: Optional[Dict[str, Any]] = None,
+        tags: list[str] | None = None,
+        metadata: dict[str, Any] | None = None,
     ) -> None:
         self.title = title
         self.content = content

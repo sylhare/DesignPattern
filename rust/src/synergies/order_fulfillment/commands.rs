@@ -49,7 +49,8 @@ impl<'a> OrderCommand for SubmitOrderCommand<'a> {
         if !self.executed {
             return Err("Command has not been executed".to_string());
         }
-        self.order.set_state(self.previous_state.unwrap_or(OrderStatus::Draft));
+        self.order
+            .set_state(self.previous_state.unwrap_or(OrderStatus::Draft));
         self.publisher.notify(&OrderEvent {
             event_type: OrderEventType::OrderCancelled,
             order: self.order.clone(),

@@ -21,10 +21,7 @@ mod tests {
         // Transition: UnderReview -> Published
         let published = review.approve();
         assert_eq!(published.content(), "Refined draft content");
-        assert_eq!(
-            published.render(),
-            "Rust Patterns: Refined draft content"
-        );
+        assert_eq!(published.render(), "Rust Patterns: Refined draft content");
 
         // Transition: Published -> Archived
         let archived = published.archive();

@@ -25,7 +25,11 @@ pub struct Order {
 
 impl Order {
     pub fn subtotal(&self) -> f64 {
-        let raw: f64 = self.items.iter().map(|i| i.price * (i.quantity as f64)).sum();
+        let raw: f64 = self
+            .items
+            .iter()
+            .map(|i| i.price * (i.quantity as f64))
+            .sum();
         (raw * 100.0).round() / 100.0
     }
 

@@ -1,5 +1,6 @@
 import asyncio
-from typing import Any, Callable, Coroutine, List, TypeVar
+from collections.abc import Callable, Coroutine
+from typing import Any, TypeVar
 
 T = TypeVar("T")
 R = TypeVar("R")
@@ -26,7 +27,7 @@ class WorkerPool:
                 self._active_workers -= 1
 
     async def run_all(
-        self, items: List[T], fn: Callable[[T], Coroutine[Any, Any, R]]
-    ) -> List[R]:
+        self, items: list[T], fn: Callable[[T], Coroutine[Any, Any, R]]
+    ) -> list[R]:
         tasks = [self.run(lambda item=x: fn(item)) for x in items]
         return await asyncio.gather(*tasks)

@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from typing import List
 
 
 class FileSystemNode(ABC):
@@ -27,7 +26,7 @@ class FileNode(FileSystemNode):
 class DirectoryNode(FileSystemNode):
     def __init__(self, name: str) -> None:
         self._name = name
-        self._children: List[FileSystemNode] = []
+        self._children: list[FileSystemNode] = []
 
     def get_name(self) -> str:
         return self._name
@@ -41,7 +40,7 @@ class DirectoryNode(FileSystemNode):
             self._children.remove(child)
         return self
 
-    def get_children(self) -> List[FileSystemNode]:
+    def get_children(self) -> list[FileSystemNode]:
         return list(self._children)
 
     def get_size(self) -> int:

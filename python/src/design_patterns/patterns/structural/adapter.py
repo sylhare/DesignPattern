@@ -17,5 +17,5 @@ class StripePaymentAdapter(PaymentProcessor):
         self._stripe_service = stripe_service
 
     def pay(self, amount_in_dollars: float) -> str:
-        cents = int(round(amount_in_dollars * 100))
+        cents = round(amount_in_dollars * 100)
         return self._stripe_service.charge(cents)

@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Generic, Set, TypeVar
+from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
@@ -12,7 +12,7 @@ class Observer(ABC, Generic[T]):
 
 class Observable(Generic[T]):
     def __init__(self) -> None:
-        self._observers: Set[Observer[T]] = set()
+        self._observers: set[Observer[T]] = set()
 
     def subscribe(self, observer: Observer[T]) -> None:
         self._observers.add(observer)

@@ -1,13 +1,12 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
 class HttpRequestContext:
     request_count: int = 0
-    token: Optional[str] = None
-    body: Optional[str] = None
+    token: str | None = None
+    body: str | None = None
 
 
 class RequestHandler(ABC):
@@ -22,7 +21,7 @@ class RequestHandler(ABC):
 
 class BaseRequestHandler(RequestHandler):
     def __init__(self) -> None:
-        self._next_handler: Optional[RequestHandler] = None
+        self._next_handler: RequestHandler | None = None
 
     def set_next(self, handler: RequestHandler) -> RequestHandler:
         self._next_handler = handler

@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -7,16 +6,16 @@ class HttpRequest:
     url: str
     method: str
     headers: dict[str, str] = field(default_factory=dict)
-    body: Optional[str] = None
+    body: str | None = None
     timeout: float = 5.0
 
 
 class HttpRequestBuilder:
     def __init__(self) -> None:
-        self._url: Optional[str] = None
+        self._url: str | None = None
         self._method: str = "GET"
         self._headers: dict[str, str] = {}
-        self._body: Optional[str] = None
+        self._body: str | None = None
         self._timeout: float = 5.0
 
     def set_url(self, url: str) -> "HttpRequestBuilder":

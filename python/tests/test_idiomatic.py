@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import os
-import pytest
 
+import pytest
 from design_patterns.patterns.idiomatic import (
     Article,
     MemoryRepository,

@@ -18,7 +18,10 @@ pub struct MediaEncoder;
 
 impl MediaEncoder {
     pub fn encode(&self, video_stream: &str, audio_stream: &str, format: &str) -> String {
-        format!("encoded_media[{}]({},{})", format, video_stream, audio_stream)
+        format!(
+            "encoded_media[{}]({},{})",
+            format, video_stream, audio_stream
+        )
     }
 }
 

@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from typing import List
 
 
 class Command(ABC):
@@ -44,7 +43,7 @@ class AppendTextCommand(Command):
 
 class CommandHistory:
     def __init__(self) -> None:
-        self._history: List[Command] = []
+        self._history: list[Command] = []
 
     def execute_command(self, command: Command) -> None:
         command.execute()

@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from typing import Dict
 
 
 class DataFetcher(ABC):
@@ -20,7 +19,7 @@ class RealDataFetcher(DataFetcher):
 class CachingDataFetcherProxy(DataFetcher):
     def __init__(self, real_fetcher: RealDataFetcher) -> None:
         self._real_fetcher = real_fetcher
-        self._cache: Dict[str, str] = {}
+        self._cache: dict[str, str] = {}
 
     def fetch_data(self, query: str) -> str:
         if query in self._cache:

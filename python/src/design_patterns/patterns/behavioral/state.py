@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from typing import Optional
 
 
 class TrafficLightState(ABC):
@@ -44,7 +43,7 @@ class YellowState(TrafficLightState):
 
 
 class TrafficLight:
-    def __init__(self, initial_state: Optional[TrafficLightState] = None) -> None:
+    def __init__(self, initial_state: TrafficLightState | None = None) -> None:
         self._state: TrafficLightState = initial_state or RedState()
 
     def set_state(self, state: TrafficLightState) -> None:

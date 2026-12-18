@@ -131,7 +131,10 @@ impl OrderObserver for EmailNotifierObserver {
                 emails.push(SentEmail {
                     to: event.order.customer_email.clone(),
                     subject: format!("Order {} Confirmation", event.order.id),
-                    body: format!("Your order for ${:.2} has been confirmed.", event.order.total_price),
+                    body: format!(
+                        "Your order for ${:.2} has been confirmed.",
+                        event.order.total_price
+                    ),
                 });
             }
             OrderEventType::OrderCancelled => {

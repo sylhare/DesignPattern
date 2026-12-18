@@ -23,7 +23,8 @@ impl<'a> TransactionGuard<'a> {
     pub fn record(&mut self, op: impl Into<String>) {
         let operation = op.into();
         self.operations.push(operation.clone());
-        self.journal.push(format!("EXEC {}: {}", self.tx_id, operation));
+        self.journal
+            .push(format!("EXEC {}: {}", self.tx_id, operation));
     }
 
     pub fn commit(mut self) {
@@ -69,10 +70,12 @@ impl<F: FnOnce()> Drop for DeferGuard<F> {
     }
 }
 
+type ReleaseCallback<'a, T> = Box<dyn FnOnce(&mut T) + 'a>;
+
 /// RAII Resource Guard that wraps data and releases ownership or logs upon drop.
 pub struct ResourceGuard<'a, T> {
     resource: T,
-    release_log: Option<Box<dyn FnOnce(&mut T) + 'a>>,
+    release_log: Option<ReleaseCallback<'a, T>>,
 }
 
 impl<'a, T> ResourceGuard<'a, T> {

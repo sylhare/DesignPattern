@@ -13,16 +13,16 @@ from design_patterns.patterns.creational.prototype import DocumentPrototype
 from design_patterns.patterns.creational.singleton import AppConfig
 
 __all__ = [
-    "Notification",
-    "EmailNotification",
-    "SMSNotification",
-    "PushNotification",
-    "NotificationCreator",
-    "EmailNotificationCreator",
-    "SMSNotificationCreator",
-    "PushNotificationCreator",
-    "HttpRequest",
-    "HttpRequestBuilder",
     "AppConfig",
     "DocumentPrototype",
+    "EmailNotification",
+    "EmailNotificationCreator",
+    "HttpRequest",
+    "HttpRequestBuilder",
+    "Notification",
+    "NotificationCreator",
+    "PushNotification",
+    "PushNotificationCreator",
+    "SMSNotification",
+    "SMSNotificationCreator",
 ]

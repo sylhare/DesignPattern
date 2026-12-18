@@ -1,4 +1,3 @@
-from typing import Optional
 
 
 class AudioExtractor:
@@ -19,9 +18,9 @@ class MediaEncoder:
 class MediaConverterFacade:
     def __init__(
         self,
-        audio_extractor: Optional[AudioExtractor] = None,
-        video_decoder: Optional[VideoDecoder] = None,
-        encoder: Optional[MediaEncoder] = None,
+        audio_extractor: AudioExtractor | None = None,
+        video_decoder: VideoDecoder | None = None,
+        encoder: MediaEncoder | None = None,
     ) -> None:
         self._audio_extractor = audio_extractor or AudioExtractor()
         self._video_decoder = video_decoder or VideoDecoder()

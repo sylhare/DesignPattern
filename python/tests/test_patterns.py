@@ -1,6 +1,25 @@
 import asyncio
 import base64
+
 import pytest
+from design_patterns.patterns.behavioral import (
+    AppendTextCommand,
+    AuthenticationHandler,
+    CommandHistory,
+    ExpressShippingStrategy,
+    HttpRequestContext,
+    ItemCollection,
+    Observable,
+    Observer,
+    OvernightShippingStrategy,
+    PayloadValidationHandler,
+    RateLimitHandler,
+    ShippingCostCalculator,
+    StandardShippingStrategy,
+    TextDocument,
+    TrafficLight,
+)
+from design_patterns.patterns.concurrency import AsyncPipeline, WorkerPool
 from design_patterns.patterns.creational import (
     AppConfig,
     DocumentPrototype,
@@ -21,24 +40,6 @@ from design_patterns.patterns.structural import (
     StripePaymentAdapter,
     TimestampDecorator,
 )
-from design_patterns.patterns.behavioral import (
-    AppendTextCommand,
-    AuthenticationHandler,
-    CommandHistory,
-    ExpressShippingStrategy,
-    HttpRequestContext,
-    ItemCollection,
-    Observable,
-    Observer,
-    OvernightShippingStrategy,
-    PayloadValidationHandler,
-    RateLimitHandler,
-    ShippingCostCalculator,
-    StandardShippingStrategy,
-    TextDocument,
-    TrafficLight,
-)
-from design_patterns.patterns.concurrency import AsyncPipeline, WorkerPool
 
 
 class TestCreationalPatterns:

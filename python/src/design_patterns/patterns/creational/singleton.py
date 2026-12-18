@@ -1,5 +1,5 @@
 import threading
-from typing import Any, Optional
+from typing import Any, Optional, Self
 
 
 class AppConfig:
@@ -7,14 +7,14 @@ class AppConfig:
     _lock: threading.Lock = threading.Lock()
     _settings: dict[str, Any]
 
-    def __new__(cls) -> "AppConfig":
+    def __new__(cls) -> Self:
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
                     instance = super().__new__(cls)
                     instance._settings = {}
                     cls._instance = instance
-        return cls._instance
+        return cls._instance  # type: ignore[return-value]
 
     @classmethod
     def get_instance(cls) -> "AppConfig":
@@ -25,7 +25,7 @@ class AppConfig:
         with cls._lock:
             cls._instance = None
 
-    def get(self, key: str, default: Optional[Any] = None) -> Optional[Any]:
+    def get(self, key: str, default: Any | None = None) -> Any | None:
         return self._settings.get(key, default)
 
     def set(self, key: str, value: Any) -> None:
