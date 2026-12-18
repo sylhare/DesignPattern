@@ -16,6 +16,10 @@ The **Proxy Pattern** is a structural design pattern that lets you provide a sub
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+A credit card acts as a proxy for a bank account: merchants accept it wherever cash is expected, while the card network verifies your PIN, checks spending limits, and logs the transaction before touching the underlying funds.
+
 Accessing certain services or heavyweight resources directly (such as remote network APIs, expensive database queries, or large disk files) introduces performance degradation or security vulnerabilities if callers make repeated redundant calls or bypass permission checks.
 
 The Proxy pattern solves this by:
@@ -76,61 +80,27 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export interface DataFetcher {
-  fetchData(query: string): string;
-}
-
-export class RealDataFetcher implements DataFetcher {
-  public callCount: number = 0;
-
-  fetchData(query: string): string {
-    this.callCount++;
-    return `result_for_${query}`;
-  }
-}
+export interface DataFetcher { fetchData(query: string): string; }
 
 export class CachingDataFetcherProxy implements DataFetcher {
-  private cache: Map<string, string> = new Map();
-
+  private cache = new Map<string, string>();
   constructor(private readonly realFetcher: RealDataFetcher) {}
 
   fetchData(query: string): string {
-    if (this.cache.has(query)) {
-      return this.cache.get(query)!;
-    }
+    if (this.cache.has(query)) return this.cache.get(query)!;
     const result = this.realFetcher.fetchData(query);
     this.cache.set(query, result);
     return result;
   }
 }
+// ... RealDataFetcher implementation
 ```
 
 </TabItem>
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
-
-import (
-	"fmt"
-	"sync"
-)
-
-type DataFetcher interface {
-	FetchData(query string) string
-}
-
-type RealDataFetcher struct {
-	mu        sync.Mutex
-	CallCount int
-}
-
-func (r *RealDataFetcher) FetchData(query string) string {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	r.CallCount++
-	return fmt.Sprintf("result_for_%s", query)
-}
+type DataFetcher interface { FetchData(query string) string }
 
 type CachingDataFetcherProxy struct {
 	realFetcher *RealDataFetcher
@@ -138,26 +108,9 @@ type CachingDataFetcherProxy struct {
 	cache       map[string]string
 }
 
-func NewCachingDataFetcherProxy(realFetcher *RealDataFetcher) *CachingDataFetcherProxy {
-	return &CachingDataFetcherProxy{
-		realFetcher: realFetcher,
-		cache:       make(map[string]string),
-	}
-}
-
 func (c *CachingDataFetcherProxy) FetchData(query string) string {
-	c.mu.RLock()
-	val, ok := c.cache[query]
-	c.mu.RUnlock()
-	if ok {
-		return val
-	}
-
-	res := c.realFetcher.FetchData(query)
-	c.mu.Lock()
-	c.cache[query] = res
-	c.mu.Unlock()
-	return res
+	// ... RLock check cache; on miss fetch from realFetcher and store under Lock
+	return c.realFetcher.FetchData(query)
 }
 ```
 
@@ -166,31 +119,21 @@ func (c *CachingDataFetcherProxy) FetchData(query string) string {
 
 ```python
 from abc import ABC, abstractmethod
-from typing import Dict
 
 class DataFetcher(ABC):
     @abstractmethod
-    def fetch_data(self, query: str) -> str: pass
-
-class RealDataFetcher(DataFetcher):
-    def __init__(self) -> None:
-        self.call_count: int = 0
-
-    def fetch_data(self, query: str) -> str:
-        self.call_count += 1
-        return f"result_for_{query}"
+    def fetch_data(self, query: str) -> str: ...
 
 class CachingDataFetcherProxy(DataFetcher):
     def __init__(self, real_fetcher: RealDataFetcher) -> None:
         self._real_fetcher = real_fetcher
-        self._cache: Dict[str, str] = {}
+        self._cache: dict[str, str] = {}
 
     def fetch_data(self, query: str) -> str:
-        if query in self._cache:
-            return self._cache[query]
-        res = self._real_fetcher.fetch_data(query)
-        self._cache[query] = res
-        return res
+        if query not in self._cache:
+            self._cache[query] = self._real_fetcher.fetch_data(query)
+        return self._cache[query]
+# ... RealDataFetcher implementation
 ```
 
 </TabItem>
@@ -200,28 +143,9 @@ class CachingDataFetcherProxy(DataFetcher):
 use std::ops::Deref;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-pub struct ExpensiveService {
-    pub name: String,
-}
-
-impl ExpensiveService {
-    pub fn new(name: impl Into<String>) -> Self { Self { name: name.into() } }
-    pub fn execute(&self) -> String { format!("Executed by {}", self.name) }
-}
-
-// In Rust, implementing Deref provides transparent smart-pointer proxying
 pub struct LoggingProxy<T> {
     inner: T,
     access_count: AtomicUsize,
-}
-
-impl<T> LoggingProxy<T> {
-    pub fn new(inner: T) -> Self {
-        Self { inner, access_count: AtomicUsize::new(0) }
-    }
-    pub fn access_count(&self) -> usize {
-        self.access_count.load(Ordering::SeqCst)
-    }
 }
 
 impl<T> Deref for LoggingProxy<T> {
@@ -231,66 +155,59 @@ impl<T> Deref for LoggingProxy<T> {
         &self.inner
     }
 }
+// ... LoggingProxy::new() and ExpensiveService
 ```
 
 </TabItem>
 <TabItem value="java" label="Java">
 
 ```java
-import java.util.HashMap;
-import java.util.Map;
-
-public interface DataFetcher {
-    String fetchData(String query);
-}
-
-public class RealDataFetcher implements DataFetcher {
-    private int callCount = 0;
-    public String fetchData(String query) {
-        callCount++;
-        return "result_for_" + query;
-    }
-}
+public interface DataFetcher { String fetchData(String query); }
 
 public class CachingDataFetcherProxy implements DataFetcher {
     private final RealDataFetcher realFetcher;
     private final Map<String, String> cache = new HashMap<>();
 
-    public CachingDataFetcherProxy(RealDataFetcher realFetcher) {
-        this.realFetcher = realFetcher;
-    }
-
+    public CachingDataFetcherProxy(RealDataFetcher realFetcher) { this.realFetcher = realFetcher; }
     public String fetchData(String query) {
         return cache.computeIfAbsent(query, realFetcher::fetchData);
     }
 }
+// ... RealDataFetcher implementation
 ```
 
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin
-interface DataFetcher {
-    fun fetchData(query: String): String
-}
-
-class RealDataFetcher : DataFetcher {
-    var callCount = 0
-    override fun fetchData(query: String): String {
-        callCount++
-        return "result_for_$query"
-    }
-}
+interface DataFetcher { fun fetchData(query: String): String }
 
 class CachingDataFetcherProxy(
-    private val realFetcher: RealDataFetcher
+    private val realFetcher: RealDataFetcher,
 ) : DataFetcher {
     private val cache = mutableMapOf<String, String>()
-
     override fun fetchData(query: String): String =
         cache.getOrPut(query) { realFetcher.fetchData(query) }
 }
+// ... RealDataFetcher implementation
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **TypeScript**: [`typescript/src/patterns/structural/proxy.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/proxy.ts)
+- **Go**: [`go/pkg/patterns/structural/proxy.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/proxy.go)
+- **Python**: [`python/src/design_patterns/patterns/structural/proxy.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/proxy.py)
+- **Rust**: [`rust/src/patterns/structural/proxy.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/structural/proxy.rs)
+- **Java**: [`ProxyDisplay.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/proxy/ProxyDisplay.java), [`ProxyDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/proxy/ProxyDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Proxy](https://refactoring.guru/design-patterns/proxy)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 207-217.
+- [MDN Web Docs: JavaScript `Proxy`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)
+- [Rust Standard Library: `std::ops::Deref`](https://doc.rust-lang.org/std/ops/trait.Deref.html)

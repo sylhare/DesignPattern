@@ -16,6 +16,10 @@ The **Facade Pattern** is a structural design pattern that provides a simplified
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Calling a hotel concierge to book a restaurant and airport taxi is a facade: you make one request to a single point of contact instead of coordinating separately with the restaurant, shuttle company, and billing desk. The underlying services remain independent, but you only deal with one simple interface.
+
 Complex subsystems with dozens of interdependent classes (such as video encoders, payment orchestrators, or rendering engines) overwhelm client code. If clients must directly instantiate, configure, and sequence calls across multiple subsystem components, any internal refactoring breaks clients across the application.
 
 The Facade pattern solves this by:
@@ -74,25 +78,11 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export class AudioExtractor {
-  extractAudio(file: string): string { return `audio_stream_from_${file}`; }
-}
-
-export class VideoDecoder {
-  decodeVideo(file: string): string { return `decoded_frames_from_${file}`; }
-}
-
-export class MediaEncoder {
-  encode(video: string, audio: string, format: string): string {
-    return `encoded_media[${format}](${video},${audio})`;
-  }
-}
-
 export class MediaConverterFacade {
   constructor(
     private readonly audio = new AudioExtractor(),
     private readonly video = new VideoDecoder(),
-    private readonly encoder = new MediaEncoder()
+    private readonly encoder = new MediaEncoder(),
   ) {}
 
   convert(filename: string, targetFormat: string): string {
@@ -101,39 +91,17 @@ export class MediaConverterFacade {
     return this.encoder.encode(v, a, targetFormat);
   }
 }
+// ... AudioExtractor, VideoDecoder, and MediaEncoder subsystem classes
 ```
 
 </TabItem>
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
-
-import "fmt"
-
-type AudioExtractor struct{}
-func (a *AudioExtractor) ExtractAudio(f string) string { return fmt.Sprintf("audio_%s", f) }
-
-type VideoDecoder struct{}
-func (v *VideoDecoder) DecodeVideo(f string) string { return fmt.Sprintf("video_%s", f) }
-
-type MediaEncoder struct{}
-func (e *MediaEncoder) Encode(v, a, fmtStr string) string {
-	return fmt.Sprintf("encoded[%s](%s,%s)", fmtStr, v, a)
-}
-
 type MediaConverterFacade struct {
 	audio   *AudioExtractor
 	video   *VideoDecoder
 	encoder *MediaEncoder
-}
-
-func NewMediaConverterFacade() *MediaConverterFacade {
-	return &MediaConverterFacade{
-		audio:   &AudioExtractor{},
-		video:   &VideoDecoder{},
-		encoder: &MediaEncoder{},
-	}
 }
 
 func (m *MediaConverterFacade) Convert(filename, format string) string {
@@ -141,21 +109,13 @@ func (m *MediaConverterFacade) Convert(filename, format string) string {
 	v := m.video.DecodeVideo(filename)
 	return m.encoder.Encode(v, a, format)
 }
+// ... NewMediaConverterFacade and subsystem types
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python
-class AudioExtractor:
-    def extract_audio(self, f: str) -> str: return f"audio_{f}"
-
-class VideoDecoder:
-    def decode_video(self, f: str) -> str: return f"video_{f}"
-
-class MediaEncoder:
-    def encode(self, v: str, a: str, fmt: str) -> str: return f"encoded[{fmt}]({v},{a})"
-
 class MediaConverterFacade:
     def __init__(self) -> None:
         self._audio = AudioExtractor()
@@ -166,29 +126,13 @@ class MediaConverterFacade:
         a = self._audio.extract_audio(filename)
         v = self._video.decode_video(filename)
         return self._encoder.encode(v, a, target_format)
+# ... AudioExtractor, VideoDecoder, and MediaEncoder subsystem classes
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-pub struct AudioExtractor;
-impl AudioExtractor {
-    pub fn extract(&self, f: &str) -> String { format!("audio_{}", f) }
-}
-
-pub struct VideoDecoder;
-impl VideoDecoder {
-    pub fn decode(&self, f: &str) -> String { format!("video_{}", f) }
-}
-
-pub struct MediaEncoder;
-impl MediaEncoder {
-    pub fn encode(&self, v: &str, a: &str, fmt: &str) -> String {
-        format!("encoded[{}]({},{})", fmt, v, a)
-    }
-}
-
 pub struct MediaConverterFacade {
     audio: AudioExtractor,
     video: VideoDecoder,
@@ -196,16 +140,13 @@ pub struct MediaConverterFacade {
 }
 
 impl MediaConverterFacade {
-    pub fn new() -> Self {
-        Self { audio: AudioExtractor, video: VideoDecoder, encoder: MediaEncoder }
-    }
-
     pub fn convert(&self, filename: &str, format: &str) -> String {
         let a = self.audio.extract(filename);
         let v = self.video.decode(filename);
         self.encoder.encode(&v, &a, format)
     }
 }
+// ... MediaConverterFacade::new() and subsystem structs
 ```
 
 </TabItem>
@@ -223,6 +164,7 @@ public class MediaConverterFacade {
         return encoder.encode(v, a, format);
     }
 }
+// ... AudioExtractor, VideoDecoder, and MediaEncoder subsystem classes
 ```
 
 </TabItem>
@@ -232,7 +174,7 @@ public class MediaConverterFacade {
 class MediaConverterFacade(
     private val audio: AudioExtractor = AudioExtractor(),
     private val video: VideoDecoder = VideoDecoder(),
-    private val encoder: MediaEncoder = MediaEncoder()
+    private val encoder: MediaEncoder = MediaEncoder(),
 ) {
     fun convert(filename: String, format: String): String {
         val a = audio.extractAudio(filename)
@@ -240,7 +182,25 @@ class MediaConverterFacade(
         return encoder.encode(v, a, format)
     }
 }
+// ... AudioExtractor, VideoDecoder, and MediaEncoder subsystem classes
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **TypeScript**: [`typescript/src/patterns/structural/facade.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/facade.ts)
+- **Go**: [`go/pkg/patterns/structural/facade.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/facade.go)
+- **Python**: [`python/src/design_patterns/patterns/structural/facade.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/facade.py)
+- **Rust**: [`rust/src/patterns/structural/facade.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/structural/facade.rs)
+- **Java**: [`DrawMaker.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/facade/DrawMaker.java), [`OrderFulfillmentFacade.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.java)
+- **Kotlin**: [`OrderFulfillmentFacade.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.kt)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Facade](https://refactoring.guru/design-patterns/facade)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 185-193.
+- [SLF4J Manual](https://www.slf4j.org/manual.html) (a logging facade over multiple backend frameworks)

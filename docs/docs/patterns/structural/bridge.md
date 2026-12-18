@@ -10,11 +10,15 @@ import TabItem from '@theme/TabItem';
 
 # Bridge Pattern
 
-The **Bridge Pattern** is a structural design pattern that divides a large class or a set of closely related classes into two separate hierarchies—**Abstraction** and **Implementation**—which can be developed independently.
+The **Bridge Pattern** is a structural design pattern that divides a large class or a set of closely related classes into two separate hierarchies (**Abstraction** and **Implementation**) that can be developed independently.
 
 ---
 
 ## Problem Solved & Intent
+
+### Real-World Analogy
+
+A universal remote control and a television vary independently: you can buy a basic or voice-enabled remote, and pair either one with a Sony TV or a Samsung soundbar. Because the remote delegates low-level actions through a shared device protocol, manufacturers do not have to build a separate remote for every brand and feature combination.
 
 Inheritance cartesian explosion occurs when a class hierarchy branches in two orthogonal dimensions (e.g. `Shape` having variants `Circle` and `Square`, while also needing platform renderers `VectorRenderer` and `RasterRenderer`). Creating subclasses like `VectorCircle`, `RasterCircle`, `VectorSquare`, and `RasterSquare` scales multiplicatively (`N * M`).
 
@@ -89,17 +93,7 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export interface Renderer {
-  renderCircle(radius: number): string;
-}
-
-export class VectorRenderer implements Renderer {
-  renderCircle(radius: number): string { return `Vector drawing of circle r=${radius}`; }
-}
-
-export class RasterRenderer implements Renderer {
-  renderCircle(radius: number): string { return `Raster pixels of circle r=${radius}`; }
-}
+export interface Renderer { renderCircle(radius: number): string; }
 
 export abstract class Shape {
   constructor(protected renderer: Renderer) {}
@@ -110,37 +104,22 @@ export class Circle extends Shape {
   constructor(renderer: Renderer, private radius: number) { super(renderer); }
   draw(): string { return this.renderer.renderCircle(this.radius); }
 }
+// ... VectorRenderer, RasterRenderer, and Square implementations
 ```
 
 </TabItem>
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
-
-import "fmt"
-
-type Renderer interface {
-	RenderCircle(radius float64) string
-}
-
-type VectorRenderer struct{}
-func (v VectorRenderer) RenderCircle(radius float64) string {
-	return fmt.Sprintf("Vector circle r=%.1f", radius)
-}
+type Renderer interface { RenderCircle(radius float64) string }
 
 type Circle struct {
 	renderer Renderer
 	radius   float64
 }
 
-func NewCircle(renderer Renderer, radius float64) *Circle {
-	return &Circle{renderer: renderer, radius: radius}
-}
-
-func (c *Circle) Draw() string {
-	return c.renderer.RenderCircle(c.radius)
-}
+func (c *Circle) Draw() string { return c.renderer.RenderCircle(c.radius) }
+// ... VectorRenderer, RasterRenderer, and Square types
 ```
 
 </TabItem>
@@ -151,42 +130,27 @@ from abc import ABC, abstractmethod
 
 class Renderer(ABC):
     @abstractmethod
-    def render_circle(self, radius: float) -> str: pass
-
-class VectorRenderer(Renderer):
-    def render_circle(self, radius: float) -> str:
-        return f"Vector circle r={radius}"
+    def render_circle(self, radius: float) -> str: ...
 
 class Shape(ABC):
     def __init__(self, renderer: Renderer) -> None:
         self._renderer = renderer
-
     @abstractmethod
-    def draw(self) -> str: pass
+    def draw(self) -> str: ...
 
 class Circle(Shape):
     def __init__(self, renderer: Renderer, radius: float) -> None:
         super().__init__(renderer)
         self.radius = radius
-
-    def draw(self) -> str:
-        return self._renderer.render_circle(self.radius)
+    def draw(self) -> str: return self._renderer.render_circle(self.radius)
+# ... VectorRenderer, RasterRenderer, and Square classes
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-pub trait Renderer {
-    fn render_circle(&self, radius: f64) -> String;
-}
-
-pub struct VectorRenderer;
-impl Renderer for VectorRenderer {
-    fn render_circle(&self, radius: f64) -> String {
-        format!("Vector circle r={}", radius)
-    }
-}
+pub trait Renderer { fn render_circle(&self, radius: f64) -> String; }
 
 pub struct Circle<R: Renderer> {
     renderer: R,
@@ -194,29 +158,16 @@ pub struct Circle<R: Renderer> {
 }
 
 impl<R: Renderer> Circle<R> {
-    pub fn new(renderer: R, radius: f64) -> Self {
-        Self { renderer, radius }
-    }
-
-    pub fn draw(&self) -> String {
-        self.renderer.render_circle(self.radius)
-    }
+    pub fn draw(&self) -> String { self.renderer.render_circle(self.radius) }
 }
+// ... VectorRenderer, RasterRenderer, and Square structs
 ```
 
 </TabItem>
 <TabItem value="java" label="Java">
 
 ```java
-public interface Renderer {
-    String renderCircle(double radius);
-}
-
-public class VectorRenderer implements Renderer {
-    public String renderCircle(double radius) {
-        return "Vector circle r=" + radius;
-    }
-}
+public interface Renderer { String renderCircle(double radius); }
 
 public abstract class Shape {
     protected final Renderer renderer;
@@ -226,25 +177,17 @@ public abstract class Shape {
 
 public class Circle extends Shape {
     private final double radius;
-    public Circle(Renderer renderer, double radius) {
-        super(renderer);
-        this.radius = radius;
-    }
+    public Circle(Renderer renderer, double radius) { super(renderer); this.radius = radius; }
     public String draw() { return renderer.renderCircle(radius); }
 }
+// ... VectorRenderer, RasterRenderer, and Square classes
 ```
 
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin
-interface Renderer {
-    fun renderCircle(radius: Double): String
-}
-
-class VectorRenderer : Renderer {
-    override fun renderCircle(radius: Double) = "Vector circle r=$radius"
-}
+interface Renderer { fun renderCircle(radius: Double): String }
 
 abstract class Shape(protected val renderer: Renderer) {
     abstract fun draw(): String
@@ -253,7 +196,20 @@ abstract class Shape(protected val renderer: Renderer) {
 class Circle(renderer: Renderer, private val radius: Double) : Shape(renderer) {
     override fun draw() = renderer.renderCircle(radius)
 }
+// ... VectorRenderer, RasterRenderer, and Square implementations
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **Java**: [`CircleAPI.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/bridge/CircleAPI.java), [`Ball.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/bridge/Ball.java), [`Bubble.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/bridge/Bubble.java), [`BridgeDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/bridge/BridgeDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Bridge](https://refactoring.guru/design-patterns/bridge)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 151-161.
+- [Java SE API: `java.sql.Driver`](https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Driver.html) (JDBC decouples the SQL abstraction from vendor drivers)

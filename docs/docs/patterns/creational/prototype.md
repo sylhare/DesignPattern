@@ -16,6 +16,10 @@ The **Prototype Pattern** is a creational design pattern that allows copying exi
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+When you need twenty copies of a pre-formatted contract template, you do not retype the document from scratch each time. You duplicate the master copy and fill in the client-specific fields on each independent copy.
+
 Direct object duplication via `new` operators requires knowing private state, nested references, and exact concrete types. If an object contains deep collections or configuration graphs, copying from the outside leads to leaky abstractions or shallow reference bugs.
 
 The Prototype pattern solves this by:
@@ -66,24 +70,20 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export interface Cloneable<T> {
-  clone(): T;
-}
+export interface Cloneable<T> { clone(): T; }
 
 export class DocumentPrototype implements Cloneable<DocumentPrototype> {
   constructor(
     public title: string,
-    public content: string,
     public tags: string[] = [],
-    public metadata: Record<string, unknown> = {}
+    public metadata: Record<string, unknown> = {},
   ) {}
 
   clone(): DocumentPrototype {
     return new DocumentPrototype(
       this.title,
-      this.content,
       [...this.tags],
-      JSON.parse(JSON.stringify(this.metadata))
+      structuredClone(this.metadata),
     );
   }
 }
@@ -93,34 +93,19 @@ export class DocumentPrototype implements Cloneable<DocumentPrototype> {
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
-
-type Prototype interface {
-	Clone() Prototype
-}
+type Prototype interface { Clone() Prototype }
 
 type Document struct {
 	Title    string
-	Content  string
 	Tags     []string
 	Metadata map[string]string
 }
 
 func (d *Document) Clone() *Document {
-	tagsCopy := make([]string, len(d.Tags))
-	copy(tagsCopy, d.Tags)
-
-	metaCopy := make(map[string]string, len(d.Metadata))
-	for k, v := range d.Metadata {
-		metaCopy[k] = v
-	}
-
-	return &Document{
-		Title:    d.Title,
-		Content:  d.Content,
-		Tags:     tagsCopy,
-		Metadata: metaCopy,
-	}
+	tagsCopy := append([]string(nil), d.Tags...)
+	metaCopy := maps.Clone(d.Metadata)
+	// ... deep-copy any nested mutable fields
+	return &Document{Title: d.Title, Tags: tagsCopy, Metadata: metaCopy}
 }
 ```
 
@@ -129,55 +114,29 @@ func (d *Document) Clone() *Document {
 
 ```python
 import copy
-from typing import Any, Dict, List, Optional
 
 class DocumentPrototype:
-    def __init__(
-        self,
-        title: str,
-        content: str,
-        tags: Optional[List[str]] = None,
-        metadata: Optional[Dict[str, Any]] = None,
-    ) -> None:
+    def __init__(self, title: str, tags: list[str] | None = None, metadata: dict | None = None) -> None:
         self.title = title
-        self.content = content
-        self.tags = list(tags) if tags else []
-        self.metadata = dict(metadata) if metadata else {}
+        self.tags = list(tags or [])
+        self.metadata = dict(metadata or {})
 
     def clone(self) -> "DocumentPrototype":
-        return DocumentPrototype(
-            title=self.title,
-            content=self.content,
-            tags=copy.deepcopy(self.tags),
-            metadata=copy.deepcopy(self.metadata),
-        )
+        # ... deep-copy mutable collections to isolate clones
+        return copy.deepcopy(self)
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-use std::collections::HashMap;
-
 #[derive(Clone, Debug, PartialEq)]
 pub struct DocumentPrototype {
     pub title: String,
-    pub content: String,
     pub tags: Vec<String>,
     pub metadata: HashMap<String, String>,
 }
-
-impl DocumentPrototype {
-    pub fn new(title: &str, content: &str) -> Self {
-        Self {
-            title: title.to_string(),
-            content: content.to_string(),
-            tags: Vec::new(),
-            metadata: HashMap::new(),
-        }
-    }
-}
-// Rust provides deep cloning natively via the standard `Clone` trait:
+// Rust derives deep cloning via the standard `Clone` trait:
 // let copy = original.clone();
 ```
 
@@ -185,21 +144,11 @@ impl DocumentPrototype {
 <TabItem value="java" label="Java">
 
 ```java
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 public class DocumentPrototype implements Cloneable {
     private String title;
     private List<String> tags;
     private Map<String, String> metadata;
-
-    public DocumentPrototype(String title, List<String> tags, Map<String, String> metadata) {
-        this.title = title;
-        this.tags = new ArrayList<>(tags);
-        this.metadata = new HashMap<>(metadata);
-    }
+    // ... constructor defensively copies tags and metadata
 
     @Override
     public DocumentPrototype clone() {
@@ -214,17 +163,30 @@ public class DocumentPrototype implements Cloneable {
 ```kotlin
 data class DocumentPrototype(
     val title: String,
-    val content: String,
     val tags: List<String> = emptyList(),
-    val metadata: Map<String, String> = emptyMap()
+    val metadata: Map<String, String> = emptyMap(),
 ) {
-    // Kotlin data classes provide deep/shallow copy via copy()
     fun deepClone(): DocumentPrototype = copy(
         tags = tags.toList(),
-        metadata = metadata.toMap()
+        metadata = metadata.toMap(),
     )
 }
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **TypeScript**: [`typescript/src/patterns/creational/prototype.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/prototype.ts)
+- **Python**: [`python/src/design_patterns/patterns/creational/prototype.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/creational/prototype.py)
+- **Java**: [`ShapeCache.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/Prototype/ShapeCache.java), [`PrototypeDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/Prototype/PrototypeDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Prototype](https://refactoring.guru/design-patterns/prototype)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 117-126.
+- [Python Documentation: `copy` module](https://docs.python.org/3/library/copy.html)
+- [Rust Standard Library: `std::clone::Clone`](https://doc.rust-lang.org/std/clone/trait.Clone.html)

@@ -16,6 +16,10 @@ The **Composite Pattern** is a structural design pattern that lets you compose o
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Shipping boxes containing smaller boxes and individual products follow the composite pattern: to find the total weight of a shipment, you ask the outer parcel for its weight. A single item returns its own weight, while a box sums the weights of everything packed inside it.
+
 In hierarchical models like file systems, GUI component trees, or corporate organizational charts, client code often needs to distinguish between leaf nodes (e.g. `File`) and branch containers (e.g. `Directory`). Checking node types and casting before performing operations (such as calculating size or rendering) scatters brittle branching throughout clients.
 
 The Composite pattern solves this by:
@@ -76,10 +80,7 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export interface FileSystemNode {
-  getName(): string;
-  getSize(): number;
-}
+export interface FileSystemNode { getName(): string; getSize(): number; }
 
 export class FileNode implements FileSystemNode {
   constructor(private readonly name: string, private readonly size: number) {}
@@ -90,12 +91,8 @@ export class FileNode implements FileSystemNode {
 export class DirectoryNode implements FileSystemNode {
   private readonly children: FileSystemNode[] = [];
   constructor(private readonly name: string) {}
-
-  getName(): string { return this.name; }
-  add(child: FileSystemNode): this { this.children.push(child); return this; }
-  getSize(): number {
-    return this.children.reduce((acc, c) => acc + c.getSize(), 0);
-  }
+  // ... getName(), add(child), remove(child)
+  getSize(): number { return this.children.reduce((acc, c) => acc + c.getSize(), 0); }
 }
 ```
 
@@ -103,35 +100,22 @@ export class DirectoryNode implements FileSystemNode {
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
-
 type FileSystemNode interface {
 	GetName() string
 	GetSize() int
 }
-
-type FileNode struct {
-	name string
-	size int
-}
-
-func (f *FileNode) GetName() string { return f.name }
-func (f *FileNode) GetSize() int    { return f.size }
 
 type DirectoryNode struct {
 	name     string
 	children []FileSystemNode
 }
 
-func (d *DirectoryNode) GetName() string { return d.name }
-func (d *DirectoryNode) Add(child FileSystemNode) { d.children = append(d.children, child) }
 func (d *DirectoryNode) GetSize() int {
 	total := 0
-	for _, c := range d.children {
-		total += c.GetSize()
-	}
+	for _, c := range d.children { total += c.GetSize() }
 	return total
 }
+// ... FileNode leaf and DirectoryNode.Add / GetName methods
 ```
 
 </TabItem>
@@ -139,31 +123,21 @@ func (d *DirectoryNode) GetSize() int {
 
 ```python
 from abc import ABC, abstractmethod
-from typing import List
 
 class FileSystemNode(ABC):
     @abstractmethod
-    def get_name(self) -> str: pass
+    def get_name(self) -> str: ...
     @abstractmethod
-    def get_size(self) -> int: pass
-
-class FileNode(FileSystemNode):
-    def __init__(self, name: str, size: int) -> None:
-        self._name = name
-        self._size = size
-    def get_name(self) -> str: return self._name
-    def get_size(self) -> int: return self._size
+    def get_size(self) -> int: ...
 
 class DirectoryNode(FileSystemNode):
     def __init__(self, name: str) -> None:
         self._name = name
-        self._children: List[FileSystemNode] = []
-    def get_name(self) -> str: return self._name
-    def add(self, child: FileSystemNode) -> "DirectoryNode":
-        self._children.append(child)
-        return self
+        self._children: list[FileSystemNode] = []
+    # ... get_name(), add(child)
     def get_size(self) -> int:
         return sum(child.get_size() for child in self._children)
+# ... FileNode leaf class
 ```
 
 </TabItem>
@@ -175,16 +149,6 @@ pub trait FileSystemNode {
     fn size(&self) -> usize;
 }
 
-pub struct FileNode {
-    pub name: String,
-    pub size: usize,
-}
-
-impl FileSystemNode for FileNode {
-    fn name(&self) -> &str { &self.name }
-    fn size(&self) -> usize { self.size }
-}
-
 pub struct DirectoryNode {
     pub name: String,
     pub children: Vec<Box<dyn FileSystemNode>>,
@@ -194,41 +158,31 @@ impl FileSystemNode for DirectoryNode {
     fn name(&self) -> &str { &self.name }
     fn size(&self) -> usize { self.children.iter().map(|c| c.size()).sum() }
 }
+// ... FileNode leaf struct
 ```
 
 </TabItem>
 <TabItem value="java" label="Java">
 
 ```java
-import java.util.ArrayList;
-import java.util.List;
-
-public interface FileSystemNode {
-    String getName();
-    int getSize();
-}
+public interface FileSystemNode { String getName(); int getSize(); }
 
 public class DirectoryNode implements FileSystemNode {
     private final String name;
     private final List<FileSystemNode> children = new ArrayList<>();
-
-    public DirectoryNode(String name) { this.name = name; }
-    public String getName() { return name; }
-    public void add(FileSystemNode child) { children.add(child); }
+    // ... constructor, getName(), add(child)
     public int getSize() {
         return children.stream().mapToInt(FileSystemNode::getSize).sum();
     }
 }
+// ... FileNode leaf class
 ```
 
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin
-interface FileSystemNode {
-    val name: String
-    val size: Int
-}
+interface FileSystemNode { val name: String; val size: Int }
 
 class FileNode(override val name: String, override val size: Int) : FileSystemNode
 
@@ -241,3 +195,17 @@ class DirectoryNode(override val name: String) : FileSystemNode {
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **TypeScript**: [`typescript/src/patterns/structural/composite.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/composite.ts)
+- **Python**: [`python/src/design_patterns/patterns/structural/composite.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/composite.py)
+- **Java**: [`Employee.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/composite/Employee.java), [`CompositeDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/composite/CompositeDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Composite](https://refactoring.guru/design-patterns/composite)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 163-173.
+- [MDN Web Docs: Document Object Model (DOM)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) (real-world tree of uniform `Node` objects)

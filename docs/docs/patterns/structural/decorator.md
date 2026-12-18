@@ -16,6 +16,10 @@ The **Decorator Pattern** (also known as *Wrapper*) is a structural design patte
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Dressing for winter weather works like the decorator pattern: you put on a base shirt, layer a sweater over it for warmth, and add a raincoat on top for waterproofing. Each layer wraps the previous one and adds a capability without changing the person underneath.
+
 Extending functionality via subclassing produces static inheritance trees that cannot be changed at runtime. When features can be combined in arbitrary ways (e.g., logging, encryption, compression, authentication, caching), creating subclasses for every combination causes class explosion.
 
 The Decorator pattern solves this by:
@@ -80,13 +84,7 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export interface MessageSender {
-  send(message: string): string;
-}
-
-export class BaseMessageSender implements MessageSender {
-  send(message: string): string { return message; }
-}
+export interface MessageSender { send(message: string): string; }
 
 export abstract class MessageSenderDecorator implements MessageSender {
   constructor(protected readonly wrappee: MessageSender) {}
@@ -98,153 +96,107 @@ export class TimestampDecorator extends MessageSenderDecorator {
     return `[2026-01-01T00:00:00Z] ${this.wrappee.send(message)}`;
   }
 }
-
-export class EncryptionDecorator extends MessageSenderDecorator {
-  send(message: string): string {
-    const raw = this.wrappee.send(message);
-    return `ENCRYPTED:${Buffer.from(raw).toString('base64')}`;
-  }
-}
+// ... BaseMessageSender and EncryptionDecorator
 ```
 
 </TabItem>
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
+type MessageSender interface { Send(message string) string }
 
-import (
-	"encoding/base64"
-	"fmt"
-)
+type TimestampDecorator struct { wrappee MessageSender }
 
-type MessageSender interface {
-	Send(message string) string
-}
-
-type BaseMessageSender struct{}
-func (b *BaseMessageSender) Send(message string) string { return message }
-
-type TimestampDecorator struct {
-	wrappee MessageSender
-}
 func (t *TimestampDecorator) Send(message string) string {
 	return fmt.Sprintf("[2026-01-01T00:00:00Z] %s", t.wrappee.Send(message))
 }
-
-type EncryptionDecorator struct {
-	wrappee MessageSender
-}
-func (e *EncryptionDecorator) Send(message string) string {
-	encoded := base64.StdEncoding.EncodeToString([]byte(e.wrappee.Send(message)))
-	return fmt.Sprintf("ENCRYPTED:%s", encoded)
-}
+// ... BaseMessageSender and EncryptionDecorator
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 ```python
-import base64
 from abc import ABC, abstractmethod
 
 class MessageSender(ABC):
     @abstractmethod
-    def send(self, message: str) -> str: pass
+    def send(self, message: str) -> str: ...
 
-class BaseMessageSender(MessageSender):
-    def send(self, message: str) -> str: return message
-
-class MessageSenderDecorator(MessageSender, ABC):
+class TimestampDecorator(MessageSender):
     def __init__(self, wrappee: MessageSender) -> None:
         self._wrappee = wrappee
 
-class TimestampDecorator(MessageSenderDecorator):
     def send(self, message: str) -> str:
         return f"[2026-01-01T00:00:00Z] {self._wrappee.send(message)}"
-
-class EncryptionDecorator(MessageSenderDecorator):
-    def send(self, message: str) -> str:
-        raw = self._wrappee.send(message)
-        encoded = base64.b64encode(raw.encode()).decode()
-        return f"ENCRYPTED:{encoded}"
+# ... BaseMessageSender and EncryptionDecorator
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-pub trait MessageSender {
-    fn send(&self, message: &str) -> String;
-}
+pub trait MessageSender { fn send(&self, message: &str) -> String; }
 
-pub struct BaseMessageSender;
-impl MessageSender for BaseMessageSender {
-    fn send(&self, message: &str) -> String { message.to_string() }
-}
+pub struct TimestampDecorator<T: MessageSender> { inner: T }
 
-pub struct TimestampDecorator<T: MessageSender> {
-    inner: T,
-}
 impl<T: MessageSender> MessageSender for TimestampDecorator<T> {
     fn send(&self, message: &str) -> String {
         format!("[2026-01-01T00:00:00Z] {}", self.inner.send(message))
     }
 }
-
-pub struct EncryptionDecorator<T: MessageSender> {
-    inner: T,
-}
-impl<T: MessageSender> MessageSender for EncryptionDecorator<T> {
-    fn send(&self, message: &str) -> String {
-        format!("ENCRYPTED:[{}]", self.inner.send(message))
-    }
-}
+// ... BaseMessageSender and EncryptionDecorator
 ```
 
 </TabItem>
 <TabItem value="java" label="Java">
 
 ```java
-import java.util.Base64;
-
-public interface MessageSender {
-    String send(String message);
-}
-
-public class BaseMessageSender implements MessageSender {
-    public String send(String message) { return message; }
-}
+public interface MessageSender { String send(String message); }
 
 public class TimestampDecorator implements MessageSender {
     private final MessageSender wrappee;
     public TimestampDecorator(MessageSender wrappee) { this.wrappee = wrappee; }
+
     public String send(String msg) {
         return "[2026-01-01T00:00:00Z] " + wrappee.send(msg);
     }
 }
+// ... BaseMessageSender and EncryptionDecorator
 ```
 
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin
-interface MessageSender {
-    fun send(message: String): String
-}
+interface MessageSender { fun send(message: String): String }
 
-class BaseMessageSender : MessageSender {
-    override fun send(message: String) = message
-}
-
-// Kotlin interface delegation allows clean decorator syntax
 class TimestampDecorator(
-    private val wrappee: MessageSender
+    private val wrappee: MessageSender,
 ) : MessageSender by wrappee {
     override fun send(message: String) =
         "[2026-01-01T00:00:00Z] ${wrappee.send(message)}"
 }
+// ... BaseMessageSender and EncryptionDecorator
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **TypeScript**: [`typescript/src/patterns/structural/decorator.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/decorator.ts)
+- **Go**: [`go/pkg/patterns/structural/decorator.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/decorator.go)
+- **Python**: [`python/src/design_patterns/patterns/structural/decorator.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/decorator.py)
+- **Rust**: [`rust/src/patterns/structural/decorator.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/structural/decorator.rs)
+- **Java**: [`DrawDecorator.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/decorator/DrawDecorator.java), [`PricingDecorator.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/PricingDecorator.java)
+- **Kotlin**: [`Delegation.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Decorator](https://refactoring.guru/design-patterns/decorator)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 175-184.
+- [Java SE API: `BufferedInputStream`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedInputStream.html) (classic `java.io` decorator)
+- [Kotlin Documentation: Delegation (`by`)](https://kotlinlang.org/docs/delegation.html)

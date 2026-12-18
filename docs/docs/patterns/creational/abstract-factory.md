@@ -16,6 +16,10 @@ The **Abstract Factory Pattern** is a creational design pattern that allows clie
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Ordering a furniture set from a showroom works like an abstract factory: you pick a style family (such as Mid-Century Modern or Victorian) and receive a matching chair, sofa, and coffee table. You never mix a Victorian table with a futuristic chair by accident because the showroom supplies the entire coordinated suite.
+
 When software must support multiple variants of product families (such as UI widgets across operating systems, or cloud drivers across AWS and GCP), client code should not be tightly coupled to concrete product classes. Instantiating concrete variants directly throughout the codebase makes switching suites or introducing new platforms painful and error-prone.
 
 The intent of the Abstract Factory is to:
@@ -102,61 +106,38 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export interface Button {
-  render(): string;
-}
-
-export interface Checkbox {
-  render(): string;
-}
+export interface Button { render(): string; }
+export interface Checkbox { render(): string; }
 
 export interface GUIFactory {
   createButton(): Button;
   createCheckbox(): Checkbox;
 }
 
-export class DarkButton implements Button {
-  render(): string { return '<button class="dark">Submit</button>'; }
-}
-
-export class DarkCheckbox implements Checkbox {
-  render(): string { return '<input type="checkbox" class="dark"/>'; }
-}
-
 export class DarkThemeFactory implements GUIFactory {
   createButton(): Button { return new DarkButton(); }
   createCheckbox(): Checkbox { return new DarkCheckbox(); }
 }
+// ... DarkButton, DarkCheckbox, and LightThemeFactory implementations
 ```
 
 </TabItem>
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
-
-type Button interface {
-	Render() string
-}
-
-type Checkbox interface {
-	Render() string
-}
+type Button interface { Render() string }
+type Checkbox interface { Render() string }
 
 type GUIFactory interface {
 	CreateButton() Button
 	CreateCheckbox() Checkbox
 }
 
-type DarkButton struct{}
-func (d DarkButton) Render() string { return "[Dark Button]" }
-
-type DarkCheckbox struct{}
-func (d DarkCheckbox) Render() string { return "[Dark Checkbox]" }
-
 type DarkThemeFactory struct{}
-func (f DarkThemeFactory) CreateButton() Button { return DarkButton{} }
-func (f DarkThemeFactory) CreateCheckbox() Checkbox { return DarkCheckbox{} }
+
+func (DarkThemeFactory) CreateButton() Button     { return DarkButton{} }
+func (DarkThemeFactory) CreateCheckbox() Checkbox { return DarkCheckbox{} }
+// ... DarkButton, DarkCheckbox, and LightThemeFactory types
 ```
 
 </TabItem>
@@ -167,54 +148,34 @@ from abc import ABC, abstractmethod
 
 class Button(ABC):
     @abstractmethod
-    def render(self) -> str: pass
+    def render(self) -> str: ...
 
 class Checkbox(ABC):
     @abstractmethod
-    def render(self) -> str: pass
+    def render(self) -> str: ...
 
 class GUIFactory(ABC):
     @abstractmethod
-    def create_button(self) -> Button: pass
+    def create_button(self) -> Button: ...
     @abstractmethod
-    def create_checkbox(self) -> Checkbox: pass
-
-class DarkButton(Button):
-    def render(self) -> str: return "[Dark Button]"
-
-class DarkCheckbox(Checkbox):
-    def render(self) -> str: return "[Dark Checkbox]"
+    def create_checkbox(self) -> Checkbox: ...
 
 class DarkThemeFactory(GUIFactory):
     def create_button(self) -> Button: return DarkButton()
     def create_checkbox(self) -> Checkbox: return DarkCheckbox()
+# ... DarkButton, DarkCheckbox, and LightThemeFactory classes
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-pub trait Button {
-    fn render(&self) -> String;
-}
-
-pub trait Checkbox {
-    fn render(&self) -> String;
-}
+pub trait Button { fn render(&self) -> String; }
+pub trait Checkbox { fn render(&self) -> String; }
 
 pub trait GUIFactory {
     fn create_button(&self) -> Box<dyn Button>;
     fn create_checkbox(&self) -> Box<dyn Checkbox>;
-}
-
-pub struct DarkButton;
-impl Button for DarkButton {
-    fn render(&self) -> String { "[Dark Button]".to_string() }
-}
-
-pub struct DarkCheckbox;
-impl Checkbox for DarkCheckbox {
-    fn render(&self) -> String { "[Dark Checkbox]".to_string() }
 }
 
 pub struct DarkThemeFactory;
@@ -222,19 +183,15 @@ impl GUIFactory for DarkThemeFactory {
     fn create_button(&self) -> Box<dyn Button> { Box::new(DarkButton) }
     fn create_checkbox(&self) -> Box<dyn Checkbox> { Box::new(DarkCheckbox) }
 }
+// ... DarkButton, DarkCheckbox, and LightThemeFactory structs
 ```
 
 </TabItem>
 <TabItem value="java" label="Java">
 
 ```java
-public interface Button {
-    String render();
-}
-
-public interface Checkbox {
-    String render();
-}
+public interface Button { String render(); }
+public interface Checkbox { String render(); }
 
 public interface GUIFactory {
     Button createButton();
@@ -245,6 +202,7 @@ public class DarkThemeFactory implements GUIFactory {
     public Button createButton() { return () -> "<button class='dark'>OK</button>"; }
     public Checkbox createCheckbox() { return () -> "<input type='checkbox' class='dark'/>"; }
 }
+// ... LightThemeFactory and concrete widget classes
 ```
 
 </TabItem>
@@ -260,14 +218,23 @@ interface GUIFactory {
 }
 
 class DarkThemeFactory : GUIFactory {
-    override fun createButton() = object : Button {
-        override fun render() = "[Dark Button]"
-    }
-    override fun createCheckbox() = object : Checkbox {
-        override fun render() = "[Dark Checkbox]"
-    }
+    override fun createButton() = object : Button { override fun render() = "[Dark Button]" }
+    override fun createCheckbox() = object : Checkbox { override fun render() = "[Dark Checkbox]" }
 }
+// ... LightThemeFactory and concrete widget implementations
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **Java**: [`AbstractFactory.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/AbstractFactory.java), [`FactoryProducer.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/FactoryProducer.java), [`AbstractFactoryDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/AbstractFactoryDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns: Elements of Reusable Object-Oriented Software*, pp. 87-95.
+- [Java SE API: `DocumentBuilderFactory`](https://docs.oracle.com/en/java/javase/21/docs/api/java.xml/javax/xml/parsers/DocumentBuilderFactory.html) (standard library example)

@@ -16,6 +16,10 @@ The **Adapter Pattern** (also known as *Wrapper*) is a structural design pattern
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+A travel power adapter lets a US two-prong plug draw power from a European wall socket without rewiring the laptop or replacing the wall outlet. It sits between two incompatible shapes and translates one physical interface into the other.
+
 When integrating third-party SDKs, legacy systems, or refactored domain libraries, their APIs often do not match your application's domain interfaces. For instance, your billing domain expects `PaymentProcessor.pay(amountInDollars: number)`, but a third-party gateway requires `StripeService.charge(amountInCents: number)`.
 
 The Adapter solves this by:
@@ -68,59 +72,30 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export interface PaymentProcessor {
-  pay(amountInDollars: number): string;
-}
-
-export class LegacyStripeService {
-  charge(amountInCents: number): string {
-    return `Charged ${amountInCents} cents via LegacyStripeService`;
-  }
-}
+export interface PaymentProcessor { pay(amountInDollars: number): string; }
 
 export class StripePaymentAdapter implements PaymentProcessor {
   constructor(private readonly stripeService: LegacyStripeService) {}
 
   pay(amountInDollars: number): string {
-    const cents = Math.round(amountInDollars * 100);
-    return this.stripeService.charge(cents);
+    return this.stripeService.charge(Math.round(amountInDollars * 100));
   }
 }
+// ... LegacyStripeService with charge(amountInCents: number)
 ```
 
 </TabItem>
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
+type PaymentProcessor interface { Pay(amountInDollars float64) string }
 
-import (
-	"fmt"
-	"math"
-)
-
-type PaymentProcessor interface {
-	Pay(amountInDollars float64) string
-}
-
-type LegacyStripeService struct{}
-
-func (s *LegacyStripeService) Charge(cents int) string {
-	return fmt.Sprintf("Charged %d cents via LegacyStripeService", cents)
-}
-
-type StripePaymentAdapter struct {
-	stripeService *LegacyStripeService
-}
-
-func NewStripePaymentAdapter(service *LegacyStripeService) *StripePaymentAdapter {
-	return &StripePaymentAdapter{stripeService: service}
-}
+type StripePaymentAdapter struct { stripeService *LegacyStripeService }
 
 func (a *StripePaymentAdapter) Pay(amountInDollars float64) string {
-	cents := int(math.Round(amountInDollars * 100))
-	return a.stripeService.Charge(cents)
+	return a.stripeService.Charge(int(math.Round(amountInDollars * 100)))
 }
+// ... LegacyStripeService with Charge(cents int)
 ```
 
 </TabItem>
@@ -131,103 +106,81 @@ from abc import ABC, abstractmethod
 
 class PaymentProcessor(ABC):
     @abstractmethod
-    def pay(self, amount_in_dollars: float) -> str: pass
-
-class LegacyStripeService:
-    def charge(self, amount_in_cents: int) -> str:
-        return f"Charged {amount_in_cents} cents via LegacyStripeService"
+    def pay(self, amount_in_dollars: float) -> str: ...
 
 class StripePaymentAdapter(PaymentProcessor):
     def __init__(self, stripe_service: LegacyStripeService) -> None:
         self._stripe_service = stripe_service
 
     def pay(self, amount_in_dollars: float) -> str:
-        cents = int(round(amount_in_dollars * 100))
-        return self._stripe_service.charge(cents)
+        return self._stripe_service.charge(int(round(amount_in_dollars * 100)))
+# ... LegacyStripeService with charge(amount_in_cents: int)
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-pub trait PaymentProcessor {
-    fn pay(&self, amount_dollars: f64) -> String;
-}
+pub trait PaymentProcessor { fn pay(&self, amount_dollars: f64) -> String; }
 
-pub struct LegacyStripeService;
-impl LegacyStripeService {
-    pub fn charge_cents(&self, cents: u64) -> String {
-        format!("Charged {} cents via LegacyStripeService", cents)
-    }
-}
-
-pub struct StripePaymentAdapter {
-    service: LegacyStripeService,
-}
-
-impl StripePaymentAdapter {
-    pub fn new(service: LegacyStripeService) -> Self { Self { service } }
-}
+pub struct StripePaymentAdapter { service: LegacyStripeService }
 
 impl PaymentProcessor for StripePaymentAdapter {
     fn pay(&self, amount_dollars: f64) -> String {
-        let cents = (amount_dollars * 100.0).round() as u64;
-        self.service.charge_cents(cents)
+        self.service.charge_cents((amount_dollars * 100.0).round() as u64)
     }
 }
+// ... LegacyStripeService with charge_cents(&self, cents: u64)
 ```
 
 </TabItem>
 <TabItem value="java" label="Java">
 
 ```java
-public interface PaymentProcessor {
-    String pay(double amountInDollars);
-}
-
-public class LegacyStripeService {
-    public String charge(int amountInCents) {
-        return "Charged " + amountInCents + " cents via LegacyStripeService";
-    }
-}
+public interface PaymentProcessor { String pay(double amountInDollars); }
 
 public class StripePaymentAdapter implements PaymentProcessor {
     private final LegacyStripeService stripeService;
-
-    public StripePaymentAdapter(LegacyStripeService service) {
-        this.stripeService = service;
-    }
+    public StripePaymentAdapter(LegacyStripeService service) { this.stripeService = service; }
 
     @Override
     public String pay(double amountInDollars) {
-        int cents = (int) Math.round(amountInDollars * 100);
-        return stripeService.charge(cents);
+        return stripeService.charge((int) Math.round(amountInDollars * 100));
     }
 }
+// ... LegacyStripeService with charge(int amountInCents)
 ```
 
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin
-interface PaymentProcessor {
-    fun pay(amountInDollars: Double): String
-}
-
-class LegacyStripeService {
-    fun charge(amountInCents: Int): String =
-        "Charged $amountInCents cents via LegacyStripeService"
-}
+interface PaymentProcessor { fun pay(amountInDollars: Double): String }
 
 class StripePaymentAdapter(
-    private val stripeService: LegacyStripeService
+    private val stripeService: LegacyStripeService,
 ) : PaymentProcessor {
-    override fun pay(amountInDollars: Double): String {
-        val cents = (amountInDollars * 100).toInt()
-        return stripeService.charge(cents)
-    }
+    override fun pay(amountInDollars: Double): String =
+        stripeService.charge((amountInDollars * 100).toInt())
 }
+// ... LegacyStripeService with charge(amountInCents: Int)
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **TypeScript**: [`typescript/src/patterns/structural/adapter.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/adapter.ts)
+- **Go**: [`go/pkg/patterns/structural/adapter.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/adapter.go)
+- **Python**: [`python/src/design_patterns/patterns/structural/adapter.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/adapter.py)
+- **Rust**: [`rust/src/patterns/structural/adapter.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/structural/adapter.rs)
+- **Java**: [`CartridgeAdapter.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/Adapter/CartridgeAdapter.java), [`AdapterDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/Adapter/AdapterDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Adapter](https://refactoring.guru/design-patterns/adapter)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 139-150.
+- [Java SE API: `InputStreamReader`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html) (adapts a byte stream to a character stream)

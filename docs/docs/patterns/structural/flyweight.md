@@ -16,6 +16,10 @@ The **Flyweight Pattern** is a structural design pattern that lets you fit more 
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+A printed book uses the letter "e" tens of thousands of times, yet a font file only stores the glyph outline for "e" once. Each character on the page only records its position and size while pointing back to that single shared glyph definition.
+
 Rendering millions of particle effects, trees in a game world, or characters in a text document requires immense RAM if each instance stores full textures, fonts, and geometry. However, most of this state is identical across instances.
 
 The Flyweight pattern divides object state into two parts:
@@ -73,26 +77,17 @@ classDiagram
 
 ```typescript
 export class TreeType {
-  constructor(
-    public readonly name: string,
-    public readonly color: string,
-    public readonly texture: string
-  ) {}
-
-  draw(x: number, y: number): string {
-    return `Drawing ${this.color} ${this.name} at (${x}, ${y})`;
-  }
+  constructor(readonly name: string, readonly color: string, readonly texture: string) {}
+  draw(x: number, y: number): string { /* ... render using extrinsic (x, y) */ return `${this.name}@(${x},${y})`; }
 }
 
 export class TreeFactory {
-  private static treeTypes: Map<string, TreeType> = new Map();
+  private static pool = new Map<string, TreeType>();
 
   static getTreeType(name: string, color: string, texture: string): TreeType {
     const key = `${name}_${color}_${texture}`;
-    if (!this.treeTypes.has(key)) {
-      this.treeTypes.set(key, new TreeType(name, color, texture));
-    }
-    return this.treeTypes.get(key)!;
+    if (!this.pool.has(key)) this.pool.set(key, new TreeType(name, color, texture));
+    return this.pool.get(key)!;
   }
 }
 ```
@@ -101,31 +96,14 @@ export class TreeFactory {
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
+type TreeType struct { Name, Color, Texture string }
+// ... func (t *TreeType) Draw(x, y int) string
 
-import "fmt"
-
-type TreeType struct {
-	Name    string
-	Color   string
-	Texture string
-}
-
-func (t *TreeType) Draw(x, y int) string {
-	return fmt.Sprintf("Drawing %s %s at (%d, %d)", t.Color, t.Name, x, y)
-}
-
-type TreeFactory struct {
-	types map[string]*TreeType
-}
-
-func NewTreeFactory() *TreeFactory {
-	return &TreeFactory{types: make(map[string]*TreeType)}
-}
+type TreeFactory struct { types map[string]*TreeType }
 
 func (f *TreeFactory) GetTreeType(name, color, texture string) *TreeType {
 	key := fmt.Sprintf("%s_%s_%s", name, color, texture)
-	if _, exists := f.types[key]; !exists {
+	if _, ok := f.types[key]; !ok {
 		f.types[key] = &TreeType{Name: name, Color: color, Texture: texture}
 	}
 	return f.types[key]
@@ -136,60 +114,34 @@ func (f *TreeFactory) GetTreeType(name, color, texture string) *TreeType {
 <TabItem value="python" label="Python">
 
 ```python
-from typing import Dict
-
 class TreeType:
     def __init__(self, name: str, color: str, texture: str) -> None:
-        self.name = name
-        self.color = color
-        self.texture = texture
-
-    def draw(self, x: int, y: int) -> str:
-        return f"Drawing {self.color} {self.name} at ({x}, {y})"
+        self.name, self.color, self.texture = name, color, texture
+    # ... draw(self, x: int, y: int) -> str
 
 class TreeFactory:
-    _types: Dict[str, TreeType] = {}
+    _types: dict[str, TreeType] = {}
 
     @classmethod
     def get_tree_type(cls, name: str, color: str, texture: str) -> TreeType:
         key = f"{name}_{color}_{texture}"
-        if key not in cls._types:
-            cls._types[key] = TreeType(name, color, texture)
-        return cls._types[key]
+        return cls._types.setdefault(key, TreeType(name, color, texture))
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-use std::collections::HashMap;
-use std::sync::Arc;
+pub struct TreeType { pub name: String, pub color: String, pub texture: String }
+// ... impl TreeType { pub fn draw(&self, x: i32, y: i32) -> String }
 
-pub struct TreeType {
-    pub name: String,
-    pub color: String,
-    pub texture: String,
-}
-
-impl TreeType {
-    pub fn draw(&self, x: i32, y: i32) -> String {
-        format!("Drawing {} {} at ({}, {})", self.color, self.name, x, y)
-    }
-}
-
-pub struct TreeFactory {
-    types: HashMap<String, Arc<TreeType>>,
-}
+pub struct TreeFactory { types: HashMap<String, Arc<TreeType>> }
 
 impl TreeFactory {
-    pub fn new() -> Self { Self { types: HashMap::new() } }
-
     pub fn get_tree_type(&mut self, name: &str, color: &str, texture: &str) -> Arc<TreeType> {
-        let key = format!("{}_{}_{}", name, color, texture);
+        let key = format!("{name}_{color}_{texture}");
         self.types.entry(key).or_insert_with(|| Arc::new(TreeType {
-            name: name.to_string(),
-            color: color.to_string(),
-            texture: texture.to_string(),
+            name: name.into(), color: color.into(), texture: texture.into(),
         })).clone()
     }
 }
@@ -199,29 +151,15 @@ impl TreeFactory {
 <TabItem value="java" label="Java">
 
 ```java
-import java.util.HashMap;
-import java.util.Map;
-
-public class TreeType {
-    private final String name;
-    private final String color;
-
-    public TreeType(String name, String color) {
-        this.name = name;
-        this.color = color;
-    }
-
-    public String draw(int x, int y) {
-        return "Drawing " + color + " " + name + " at (" + x + ", " + y + ")";
-    }
+public record TreeType(String name, String color) {
+    // ... draw(int x, int y)
 }
 
 class TreeFactory {
     private static final Map<String, TreeType> types = new HashMap<>();
 
     public static TreeType getTreeType(String name, String color) {
-        String key = name + "_" + color;
-        return types.computeIfAbsent(key, k -> new TreeType(name, color));
+        return types.computeIfAbsent(name + "_" + color, k -> new TreeType(name, color));
     }
 }
 ```
@@ -231,7 +169,7 @@ class TreeFactory {
 
 ```kotlin
 data class TreeType(val name: String, val color: String) {
-    fun draw(x: Int, y: Int): String = "Drawing $color $name at ($x, $y)"
+    // ... fun draw(x: Int, y: Int): String
 }
 
 object TreeFactory {
@@ -244,3 +182,15 @@ object TreeFactory {
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **Java**: [`FlyweightDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/flyweight/FlyweightDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Flyweight](https://refactoring.guru/design-patterns/flyweight)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 195-206.
+- [Java SE API: `Integer.valueOf(int)`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html#valueOf(int)) (caches `-128` to `127` as flyweights)

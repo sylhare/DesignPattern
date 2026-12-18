@@ -16,6 +16,10 @@ The **Singleton Pattern** is a creational design pattern that guarantees that a 
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+An air traffic control tower for a given airport is a singleton: every pilot landing or taking off coordinates with the exact same tower. Spinning up a second independent tower for the same runway would create conflicting instructions and collisions.
+
 Certain shared resources across an application (such as connection pools, hardware drivers, or global configuration stores) must maintain a single authoritative state. Creating multiple instances can lead to data races, resource exhaustion, or inconsistent behavior.
 
 The Singleton pattern solves this by:
@@ -62,24 +66,15 @@ classDiagram
 ```typescript
 export class AppConfig {
   private static instance: AppConfig | null = null;
-  private settings: Map<string, string> = new Map();
+  private settings = new Map<string, string>();
 
   private constructor() {}
 
   public static getInstance(): AppConfig {
-    if (!AppConfig.instance) {
-      AppConfig.instance = new AppConfig();
-    }
+    if (!AppConfig.instance) AppConfig.instance = new AppConfig();
     return AppConfig.instance;
   }
-
-  public get(key: string): string | undefined {
-    return this.settings.get(key);
-  }
-
-  public set(key: string, value: string): void {
-    this.settings.set(key, value);
-  }
+  // ... get(key), set(key, value)
 }
 ```
 
@@ -87,10 +82,6 @@ export class AppConfig {
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
-
-import "sync"
-
 type AppConfig struct {
 	mu       sync.RWMutex
 	settings map[string]string
@@ -107,19 +98,7 @@ func GetConfigInstance() *AppConfig {
 	})
 	return configInstance
 }
-
-func (c *AppConfig) Get(key string) (string, bool) {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	val, ok := c.settings[key]
-	return val, ok
-}
-
-func (c *AppConfig) Set(key, value string) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.settings[key] = value
-}
+// ... synchronized Get(key) and Set(key, value) methods
 ```
 
 </TabItem>
@@ -127,33 +106,25 @@ func (c *AppConfig) Set(key, value string) {
 
 ```python
 import threading
-from typing import Any, Optional
 
 class AppConfig:
-    _instance: Optional["AppConfig"] = None
-    _lock: threading.Lock = threading.Lock()
+    _instance: "AppConfig | None" = None
+    _lock = threading.Lock()
 
     def __new__(cls) -> "AppConfig":
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
-                    instance = super().__new__(cls)
-                    instance._settings = {}
-                    cls._instance = instance
+                    cls._instance = super().__new__(cls)
+                    cls._instance._settings = {}
         return cls._instance
-
-    def get(self, key: str, default: Optional[Any] = None) -> Optional[Any]:
-        return self._settings.get(key, default)
-
-    def set(self, key: str, value: Any) -> None:
-        self._settings[key] = value
+    # ... get(key), set(key, value)
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-use std::collections::HashMap;
 use std::sync::{OnceLock, RwLock};
 
 pub struct AppConfig {
@@ -164,18 +135,9 @@ static INSTANCE: OnceLock<AppConfig> = OnceLock::new();
 
 impl AppConfig {
     pub fn instance() -> &'static AppConfig {
-        INSTANCE.get_or_init(|| AppConfig {
-            settings: RwLock::new(HashMap::new()),
-        })
+        INSTANCE.get_or_init(|| AppConfig { settings: RwLock::new(HashMap::new()) })
     }
-
-    pub fn get(&self, key: &str) -> Option<String> {
-        self.settings.read().unwrap().get(key).cloned()
-    }
-
-    pub fn set(&self, key: impl Into<String>, value: impl Into<String>) {
-        self.settings.write().unwrap().insert(key.into(), value.into());
-    }
+    // ... get(&self, key), set(&self, key, value)
 }
 ```
 
@@ -183,9 +145,6 @@ impl AppConfig {
 <TabItem value="java" label="Java">
 
 ```java
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.Map;
-
 public final class AppConfig {
     private static volatile AppConfig instance;
     private final Map<String, String> settings = new ConcurrentHashMap<>();
@@ -195,16 +154,12 @@ public final class AppConfig {
     public static AppConfig getInstance() {
         if (instance == null) {
             synchronized (AppConfig.class) {
-                if (instance == null) {
-                    instance = new AppConfig();
-                }
+                if (instance == null) instance = new AppConfig();
             }
         }
         return instance;
     }
-
-    public String get(String key) { return settings.get(key); }
-    public void set(String key, String value) { settings.put(key, value); }
+    // ... get(key), set(key, value)
 }
 ```
 
@@ -212,17 +167,32 @@ public final class AppConfig {
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin
-// In Kotlin, the `object` declaration provides a thread-safe Singleton natively
 object AppConfig {
     private val settings = mutableMapOf<String, String>()
 
     @Synchronized
     fun get(key: String): String? = settings[key]
-
-    @Synchronized
-    fun set(key: String, value: String) { settings[key] = value }
+    // ... @Synchronized set(key, value)
 }
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **TypeScript**: [`typescript/src/patterns/creational/singleton.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/singleton.ts)
+- **Go**: [`go/pkg/patterns/creational/singleton.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/singleton.go)
+- **Python**: [`python/src/design_patterns/patterns/creational/singleton.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/creational/singleton.py)
+- **Rust**: [`rust/src/patterns/creational/singleton.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/creational/singleton.rs)
+- **Java**: [`Singleton.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/singleton/Singleton.java), [`SingletonDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/singleton/SingletonDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Singleton](https://refactoring.guru/design-patterns/singleton)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 127-134.
+- Bloch, Joshua (2018), *Effective Java* (3rd ed.), Item 3: "Enforce the singleton property with a private constructor or an enum type".
+- [Go Standard Library: `sync.Once`](https://pkg.go.dev/sync#Once)
+- [Rust Standard Library: `std::sync::OnceLock`](https://doc.rust-lang.org/std/sync/struct.OnceLock.html)

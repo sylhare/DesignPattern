@@ -16,6 +16,10 @@ The **Factory Method Pattern** is a creational design pattern that provides an i
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+A logistics company's dispatch desk knows how to schedule a delivery, but delegates picking the actual vehicle to regional branches. The road branch creates a truck, while the maritime branch creates a cargo ship, without changing how dispatch tracks the shipment.
+
 Directly coupling business logic to concrete product instantiations violates the Open/Closed Principle. When a new product variant is needed, developers are forced to edit and retest core domain services.
 
 The Factory Method solves this by:
@@ -83,13 +87,7 @@ classDiagram
 <TabItem value="typescript" label="TypeScript" default>
 
 ```typescript
-export interface Notification {
-  send(message: string): string;
-}
-
-export class EmailNotification implements Notification {
-  send(message: string): string { return `[Email] Sent: ${message}`; }
-}
+export interface Notification { send(message: string): string; }
 
 export abstract class NotificationCreator {
   abstract createNotification(): Notification;
@@ -101,29 +99,20 @@ export abstract class NotificationCreator {
 export class EmailNotificationCreator extends NotificationCreator {
   createNotification(): Notification { return new EmailNotification(); }
 }
+// ... EmailNotification, SMSNotification, and SMSNotificationCreator
 ```
 
 </TabItem>
 <TabItem value="go" label="Go">
 
 ```go
-package patterns
-
-import "fmt"
-
-type Notification interface {
-	Send(message string) string
-}
-
-type EmailNotification struct{}
-func (e EmailNotification) Send(msg string) string {
-	return fmt.Sprintf("[Email] Sent: %s", msg)
-}
+type Notification interface { Send(message string) string }
 
 func CreateNotification(kind string) (Notification, error) {
 	switch kind {
 	case "email":
 		return EmailNotification{}, nil
+	// ... additional notification kinds
 	default:
 		return nil, fmt.Errorf("unknown type: %s", kind)
 	}
@@ -138,44 +127,34 @@ from abc import ABC, abstractmethod
 
 class Notification(ABC):
     @abstractmethod
-    def send(self, message: str) -> str: pass
-
-class EmailNotification(Notification):
-    def send(self, message: str) -> str:
-        return f"[Email] Sent: {message}"
+    def send(self, message: str) -> str: ...
 
 class NotificationCreator(ABC):
     @abstractmethod
-    def create_notification(self) -> Notification: pass
+    def create_notification(self) -> Notification: ...
 
     def notify(self, message: str) -> str:
         return self.create_notification().send(message)
 
 class EmailNotificationCreator(NotificationCreator):
-    def create_notification(self) -> Notification:
-        return EmailNotification()
+    def create_notification(self) -> Notification: return EmailNotification()
+# ... EmailNotification and SMSNotificationCreator classes
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
 
 ```rust
-pub trait Notification {
-    fn send(&self, message: &str) -> String;
-}
+pub trait Notification { fn send(&self, message: &str) -> String; }
 
-pub struct EmailNotification;
-impl Notification for EmailNotification {
-    fn send(&self, message: &str) -> String { format!("[Email] Sent: {}", message) }
-}
-
-pub enum NotificationType { Email }
+pub enum NotificationType { Email, Sms }
 
 pub struct NotificationFactory;
 impl NotificationFactory {
     pub fn create(kind: NotificationType) -> Box<dyn Notification> {
         match kind {
             NotificationType::Email => Box::new(EmailNotification),
+            // ... other variants
         }
     }
 }
@@ -185,13 +164,7 @@ impl NotificationFactory {
 <TabItem value="java" label="Java">
 
 ```java
-public interface Notification {
-    String send(String message);
-}
-
-public class EmailNotification implements Notification {
-    public String send(String message) { return "[Email] Sent: " + message; }
-}
+public interface Notification { String send(String message); }
 
 public abstract class NotificationCreator {
     public abstract Notification createNotification();
@@ -201,19 +174,14 @@ public abstract class NotificationCreator {
 public class EmailNotificationCreator extends NotificationCreator {
     public Notification createNotification() { return new EmailNotification(); }
 }
+// ... EmailNotification and SMSNotificationCreator
 ```
 
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
 
 ```kotlin
-interface Notification {
-    fun send(message: String): String
-}
-
-class EmailNotification : Notification {
-    override fun send(message: String) = "[Email] Sent: $message"
-}
+interface Notification { fun send(message: String): String }
 
 abstract class NotificationCreator {
     abstract fun createNotification(): Notification
@@ -223,7 +191,24 @@ abstract class NotificationCreator {
 class EmailNotificationCreator : NotificationCreator() {
     override fun createNotification() = EmailNotification()
 }
+// ... EmailNotification and SMSNotificationCreator
 ```
 
 </TabItem>
 </Tabs>
+
+### Full Runnable Code
+
+- **TypeScript**: [`typescript/src/patterns/creational/factory-method.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/factory-method.ts)
+- **Go**: [`go/pkg/patterns/creational/factory.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/factory.go)
+- **Python**: [`python/src/design_patterns/patterns/creational/factory_method.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/creational/factory_method.py)
+- **Rust**: [`rust/src/patterns/creational/factory.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/creational/factory.rs)
+- **Java**: [`ShapeFactory.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/ShapeFactory.java), [`FactoryDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/FactoryDemo.java)
+
+---
+
+## Further Reading & References
+
+- [Refactoring.Guru: Factory Method](https://refactoring.guru/design-patterns/factory-method)
+- Gamma, Helm, Johnson, Vlissides (1994), *Design Patterns*, pp. 107-116.
+- Bloch, Joshua (2018), *Effective Java* (3rd ed.), Item 1: "Consider static factory methods instead of constructors".
