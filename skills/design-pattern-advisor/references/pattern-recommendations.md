@@ -1,6 +1,16 @@
 # Design Pattern & Architecture Recommendation Rules
 
-This guide maps architectural and design problems to appropriate patterns across five categories: Creational, Structural, Behavioral, Concurrency, and Architectural Layouts. Each pattern includes its trigger conditions, mechanics, trade-offs, and critical **"When NOT to use"** guardrails.
+This guide maps architectural and design problems to appropriate patterns across six categories: Creational, Structural, Behavioral, Concurrency, Architectural Layouts, and React UI Idioms. Each pattern includes its trigger conditions, mechanics, trade-offs, and critical **"When NOT to use"** guardrails.
+
+### Repository Cross-References
+- **Documentation**: `docs/docs/patterns/` (`creational/`, `structural/`, `behavioral/`, `concurrency/`), `docs/docs/architectures/`, `docs/docs/idiomatic/`, `docs/docs/principles/solid.md`, `docs/docs/synergies/order-fulfillment-engine.md`
+- **Language Implementations**:
+  - **Go**: `go/pkg/patterns/`, `go/pkg/architectures/`, `go/pkg/synergies/`
+  - **TypeScript / React**: `typescript/src/patterns/`, `typescript/src/architectures/`, `typescript/src/synergies/`
+  - **Python**: `python/src/design_patterns/patterns/`, `python/src/design_patterns/architectures/`, `python/src/design_patterns/synergies/`
+  - **Java**: `java/src/main/java/com/designpattern/patterns/`, `java/src/main/java/com/designpattern/architectures/`, `java/src/main/java/com/designpattern/synergies/`
+  - **Kotlin**: `kotlin/src/main/kotlin/com/designpattern/patterns/`, `kotlin/src/main/kotlin/com/designpattern/synergies/`
+  - **Rust**: `rust/src/patterns/`, `rust/src/synergies/`
 
 ---
 
@@ -217,6 +227,17 @@ Behavioral patterns focus on algorithms, communication, and the assignment of re
   - *Cons*: Adding a new element class requires updating all visitor interfaces and implementations; breaks encapsulation if visitor needs private state.
 - **When NOT to Use**:
   - When the element hierarchy changes frequently, or in languages with native algebraic data types and pattern matching (Rust, Kotlin, Scala).
+- **Repo Docs**: `docs/docs/patterns/behavioral/visitor.md`
+
+### 3.11 Interpreter
+- **Problem Signature**: A recurring domain problem can be expressed as sentences in a small, well-defined language or grammar (e.g., boolean filter expressions, pricing rule DSLs, query predicates).
+- **Core Mechanics**: Represent each grammar rule as a Terminal or Non-Terminal Expression node in an Abstract Syntax Tree (AST) with a uniform `interpret(context)` method.
+- **Trade-offs**:
+  - *Pros*: Easy to extend or compose grammar rules via AST nodes; clear mapping from BNF grammar to code.
+  - *Cons*: Class explosion and performance degradation for complex grammars; hard to maintain once grammar exceeds ~15–20 rules.
+- **When NOT to Use**:
+  - For complex languages or high-throughput parsing—use a dedicated parser generator (ANTLR, Tree-sitter, Pest) or an embedded scripting engine instead.
+- **Repo Docs**: `docs/docs/patterns/behavioral/interpreter.md`
 
 ---
 
@@ -259,6 +280,17 @@ Concurrency patterns coordinate simultaneous execution across threads, event loo
   - *Cons*: Message serialization overhead; debugging asynchronous message delivery order is challenging.
 - **When NOT to Use**:
   - For synchronous, latency-critical operations requiring instant return values.
+- **Repo Docs**: `docs/docs/patterns/concurrency/active-object.md`
+
+### 4.5 Producer-Consumer
+- **Problem Signature**: One or more producers generate work items at variable rates while one or more consumers process them independently, requiring decoupling and backpressure.
+- **Core Mechanics**: Producers push items into a thread-safe bounded queue/channel; consumers pull items concurrently. Bounded capacity applies backpressure when consumers lag, preventing unbounded memory growth.
+- **Trade-offs**:
+  - *Pros*: Decouples production rate from consumption rate; absorbs traffic bursts; prevents OOM via bounded buffers.
+  - *Cons*: Requires careful shutdown signaling (poison pill / channel close) to avoid goroutine/thread leaks or dropped items.
+- **When NOT to Use**:
+  - When work is strictly request-response with low latency requirements and no rate mismatch between caller and processor.
+- **Repo Docs**: `docs/docs/patterns/concurrency/producer-consumer.md`
 
 ---
 
@@ -303,3 +335,39 @@ System-level architectural patterns organize boundaries, dependencies, and respo
   - *Cons*: Layer-to-layer data duplication (DTO to Entity to ViewModel); steep initial development overhead.
 - **When NOT to Use**:
   - Small to mid-sized projects or startups optimizing for fast iteration and rapid product validation.
+
+---
+
+## 6. React Idiomatic Patterns (UI Component Composition)
+
+React models UI as declarative functions of state. Prefer these idiomatic patterns over GoF class hierarchies, Higher-Order Components (HOCs), or prop drilling. See `docs/docs/idiomatic/react.md` and `typescript/src/patterns/idiomatic/`.
+
+### 6.1 Compound Components
+- **Problem Signature**: Multi-part UI controls (Tabs, Accordions, Dialogs, Select menus) share coordinated state, causing fragile prop drilling or rigid configuration objects.
+- **Core Mechanics**: A parent component manages shared state and exposes it via React Context; child subcomponents (`Tabs.Trigger`, `Tabs.Panel`) consume that Context implicitly (acting as an implicit Mediator/Composite).
+- **Trade-offs**:
+  - *Pros*: Flexible consumer layout; eliminates prop drilling; clean declarative JSX API.
+  - *Cons*: Implicit Context dependency requires runtime guard errors if subcomponents are rendered outside their parent provider.
+- **When NOT to Use**:
+  - Simple atomic components with no shared state or subcomponent coordination.
+
+### 6.2 Custom Hooks
+- **Problem Signature**: Multiple unrelated components duplicate stateful logic or side effects (data fetching, pagination, form state, subscriptions).
+- **Core Mechanics**: Encapsulate React hooks (`useState`, `useEffect`, `useCallback`) inside a `use*` function returning reactive state and actions—serving as a declarative functional Strategy/Observer without altering the component tree.
+- **Trade-offs**:
+  - *Pros*: Eliminates HOC "wrapper hell"; separates reactive state from Pure UI presentation; easily unit-testable.
+  - *Cons*: Hook dependency arrays require discipline to avoid stale closures or redundant re-renders.
+- **When NOT to Use**:
+  - Pure stateless transformations or formatters (use plain TypeScript functions instead).
+
+---
+
+## 7. SOLID Principle-to-Pattern Mapping
+
+Consult `docs/docs/principles/solid.md` for full diagrams and examples:
+
+- **SRP (Single Responsibility Principle)**: Split multi-actor classes via **Facade**, **Mediator**, or **Hexagonal Ports & Adapters**.
+- **OCP (Open/Closed Principle)**: Replace growing conditional ladders with **Strategy**, **Factory Method**, **Decorator**, **Observer**, or **Chain of Responsibility**.
+- **LSP (Liskov Substitution Principle)**: Eliminate broken subclass overrides via composition (**Bridge**, **Strategy**), immutable types, or narrower shared contracts.
+- **ISP (Interface Segregation Principle)**: Split fat interfaces into focused role interfaces; use **Adapter** when integrating external fat APIs.
+- **DIP (Dependency Inversion Principle)**: Invert domain-to-infrastructure dependencies using domain-owned Port interfaces, **Repository**, and **Dependency Injection**.

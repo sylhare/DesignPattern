@@ -1,7 +1,7 @@
 ---
 name: design-pattern-advisor
-description: Analyze code smells, architectural boundary violations, and anti-patterns to recommend idiomatic GoF design patterns, concurrency models, and architectural layouts with concrete refactoring recipes. Use when asked for design advice, pattern recommendations, refactoring smells, or architectural evaluation.
-allowed-tools: Read, Grep, Glob, dev-mcp_code_outline, dev-mcp_lsp, dev-mcp_run_checks, edit, write, task
+description: Analyze code smells, SOLID violations, architectural boundary leaks, and anti-patterns to recommend idiomatic GoF design patterns, concurrency models, React UI idioms, and architectural layouts with concrete refactoring recipes. Use when asked for design advice, pattern recommendations, refactoring smells, or architectural evaluation.
+allowed-tools: Read, Grep, Glob
 context: fork
 ---
 
@@ -35,35 +35,48 @@ graph TD
    - Architectural query mode: Evaluate system descriptions, specifications, or module interaction diagrams.
 
 2. **Inspect Code Metrics & Structure**:
-   - Use `dev-mcp_code_outline` or `Grep` to compute class sizes, method counts, parameter counts, and inheritance depth.
+   - Use `Read`, `Grep`, and `Glob` to compute class sizes, method counts, parameter counts, and inheritance depth.
    - Identify coupling hotspots: classes importing >10 internal packages or orchestrating disparate subsystems.
    - Map data flow and persistence boundaries (e.g., direct DB queries inside presentation or domain logic).
 
 3. **Check Language Context**:
-   - Tailor recommendations to idiomatic paradigms:
-     - **TypeScript**: Discourage unnecessary class hierarchies; prefer discriminated unions, functional composition, and higher-order functions.
-     - **Go**: Favor small interfaces (`io.Reader`), composition over inheritance, explicit error propagation, channels/goroutines for concurrency.
-     - **Python**: Prefer `dataclass`, protocol types (`typing.Protocol`), context managers, and generators over boilerplate object hierarchies.
-     - **Java / Kotlin**: Leverage modern features (Java 21 records/sealed interfaces, Kotlin data classes/coroutines/extension functions).
-     - **Rust**: Leverage trait-based composition, zero-cost abstractions, enum-based state machines, and ownership-friendly patterns.
+   - Tailor recommendations to idiomatic paradigms (see `docs/docs/idiomatic/`):
+     - **TypeScript** (`docs/docs/idiomatic/typescript.md`, `typescript/src/`): Discourage unnecessary class hierarchies; prefer discriminated unions, functional composition, and higher-order functions.
+     - **React** (`docs/docs/idiomatic/react.md`, `typescript/src/patterns/idiomatic/`): Prefer **Compound Components** (shared implicit state via Context) and **Custom Hooks** (reusable stateful logic without wrapper hell) over class inheritance, HOCs, or prop drilling.
+     - **Go** (`docs/docs/idiomatic/go.md`, `go/pkg/`): Favor small interfaces (`io.Reader`), composition over inheritance, explicit error propagation, channels/goroutines for concurrency.
+     - **Python** (`docs/docs/idiomatic/python.md`, `python/src/design_patterns/`): Prefer `dataclass`, protocol types (`typing.Protocol`), context managers, and generators over boilerplate object hierarchies.
+     - **Java / Kotlin** (`docs/docs/idiomatic/java.md`, `docs/docs/idiomatic/kotlin.md`, `java/src/main/java/com/designpattern/`, `kotlin/src/main/kotlin/com/designpattern/`): Leverage modern features (Java 21 records/sealed interfaces, Kotlin data classes/coroutines/extension functions).
+     - **Rust** (`docs/docs/idiomatic/rust.md`, `rust/src/`): Leverage trait-based composition, zero-cost abstractions, enum-based state machines, and ownership-friendly patterns.
 
 ---
 
-## Phase 2: Smell & Anti-Pattern Diagnostic
+## Phase 2: Smell, SOLID & Anti-Pattern Diagnostic
 
-Consult the exhaustive catalog in `skills/design-pattern-advisor/references/smell-catalog.md`. Audit the target against these primary smells:
+Consult the exhaustive catalog in `skills/design-pattern-advisor/references/smell-catalog.md` and `docs/docs/advisor-skill/smell-to-pattern-matrix.md`. Audit the target against these primary smells (thresholds aligned with `smell-catalog.md`):
 
 | Code Smell | Core Diagnostic Trigger | Potential Pattern Remedies |
 | :--- | :--- | :--- |
-| **God Class / Large Class** | LOC > 500, >15 methods, mixed domain concerns | **Facade**, **Mediator**, **Strategy**, **SRP Extraction** |
-| **Long Method / High CC** | Method LOC > 40, Cyclomatic Complexity > 10, deep branching | **Strategy**, **Command**, **Template Method**, **Pipeline** |
+| **God Class / Large Class** | LOC > 500, >15 public methods, >10 imports, mixed domain concerns | **Facade**, **Mediator**, **Strategy**, **SRP Extraction** |
+| **Long Method / High CC** | Method LOC > 40, Cyclomatic Complexity > 10, nesting > 3, > 4 params | **Strategy**, **Command**, **Template Method**, **Pipeline** |
 | **Primitive Obsession** | Raw strings/ints for domain concepts (Money, Email, Status) | **Value Object (DDD)**, **Builder**, **Type-Safe Enums** |
-| **Feature Envy** | Method calls getters of another class more than its own fields | **Move Method**, **Visitor**, **Strategy** |
-| **Shotgun Surgery** | Modifying one feature forces edits across 5+ files | **Observer**, **Facade**, **Mediator** |
-| **Divergent Change** | Class modified for unrelated business reasons | **Hexagonal (Ports & Adapters)**, **Bridge**, **Strategy** |
-| **Inappropriate Intimacy** | Classes accessing each other's private/internal state | **Mediator**, **Adapter**, **Law of Demeter Refactor** |
+| **Feature Envy** | Method calls > 3 getters/fields of another class, Law of Demeter chain | **Move Method**, **Visitor**, **Strategy** |
+| **Shotgun Surgery** | Modifying one feature forces edits across 5+ distinct files | **Observer**, **Facade**, **Mediator**, **Factory Registry** |
+| **Divergent Change** | Class modified for unrelated business/infrastructure reasons | **Hexagonal (Ports & Adapters)**, **Bridge**, **Decorator** |
+| **Inappropriate Intimacy** | Classes accessing private/internal state or circular module deps | **Mediator**, **Adapter**, **Composition over Inheritance** |
 | **Leaky Persistence** | SQL queries, ORM entities, or DB models in business logic | **Repository**, **Data Mapper**, **Hexagonal Architecture** |
-| **Speculative Generality** | Interfaces with only 1 implementation, unused hooks | **Collapse Hierarchy**, **YAGNI Pruning (No Pattern)** |
+| **Speculative Generality** | Interfaces with only 1 implementation, unused hooks/generics | **Collapse Hierarchy**, **YAGNI Pruning (No Pattern)** |
+
+### SOLID Diagnostic Rubric
+
+Evaluate every module against all five **SOLID** principles (see `docs/docs/principles/solid.md`):
+
+| Principle | Violation Signal | Recommended Remedy |
+| :--- | :--- | :--- |
+| **SRP** (Single Responsibility) | Class has multiple unrelated actors/reasons to change (e.g., domain rules + SQL + HTTP formatting) | Extract cohesive domain collaborators, **Facade**, **Hexagonal Ports & Adapters** |
+| **OCP** (Open/Closed) | Adding a new variant forces editing existing `switch` / `if-else` ladders across modules | **Strategy**, **Factory Method**, **Decorator**, **Observer**, **Chain of Responsibility** |
+| **LSP** (Liskov Substitution) | Subclass overrides break parent invariants, throw `UnsupportedOperationException`, or require `instanceof` checks | Replace inheritance with composition (**Bridge** / **Strategy**), narrow shared interfaces, immutable types |
+| **ISP** (Interface Segregation) | Fat interfaces force implementers to stub unused methods or depend on unrelated capabilities | Split into narrow role interfaces (e.g., Go `io.Reader`/`io.Writer`), **Adapter** |
+| **DIP** (Dependency Inversion) | High-level domain logic directly instantiates or imports low-level drivers (DB, HTTP, filesystem SDKs) | Define domain-owned Port interfaces, inject concrete adapters via **Dependency Injection** / **Hexagonal Architecture** |
 
 ---
 
@@ -73,17 +86,17 @@ Consult the deterministic visual decision trees:
 1. `skills/design-pattern-advisor/decision-trees/pattern-decision-tree.mermaid`
 2. `skills/design-pattern-advisor/decision-trees/architectural-decision-tree.mermaid`
 
-And consult `skills/design-pattern-advisor/references/pattern-recommendations.md`.
+And consult `skills/design-pattern-advisor/references/pattern-recommendations.md` alongside this repository's documentation (`docs/docs/patterns/`, `docs/docs/architectures/`, `docs/docs/idiomatic/`, `docs/docs/synergies/order-fulfillment-engine.md`).
 
 ### Evaluation Rules:
-1. **Creational**:
+1. **Creational** (`docs/docs/patterns/creational/`):
    - Multi-step construction with optional configurations -> **Builder**.
    - Decouple caller from concrete instantiation -> **Factory Method**.
    - Families of related products -> **Abstract Factory**.
    - Costly initialization / prototyping -> **Prototype**.
    - Global state -> **Discourage Singleton**; favor **Dependency Injection** or scoped context.
 
-2. **Structural**:
+2. **Structural** (`docs/docs/patterns/structural/`):
    - Incompatible interfaces needing interop -> **Adapter**.
    - Dynamic behavior extension without inheritance -> **Decorator**.
    - Simplified interface over complex subsystem -> **Facade**.
@@ -92,7 +105,7 @@ And consult `skills/design-pattern-advisor/references/pattern-recommendations.md
    - Virtual proxy / lazy loading / access control -> **Proxy**.
    - Huge number of fine-grained immutable objects -> **Flyweight**.
 
-3. **Behavioral**:
+3. **Behavioral** (`docs/docs/patterns/behavioral/`):
    - Multiple swappable algorithms / conditional ladder -> **Strategy**.
    - Object behavior changes based on internal state -> **State**.
    - Decouple sender from receiver, support undo/redo/queue -> **Command**.
@@ -101,17 +114,26 @@ And consult `skills/design-pattern-advisor/references/pattern-recommendations.md
    - Complex communication between peer objects -> **Mediator**.
    - Invariant algorithm skeleton with customizable steps -> **Template Method**.
    - Operations across disparate composite elements without polluting classes -> **Visitor**.
+   - Sequential traversal without exposing collection internals -> **Iterator**.
+   - Capture and restore state snapshots without breaking encapsulation -> **Memento**.
+   - Evaluate a small domain-specific language (DSL), query filter, or rule grammar -> **Interpreter**.
 
-4. **Concurrency**:
+4. **Concurrency** (`docs/docs/patterns/concurrency/`):
    - Bounded task execution -> **Worker Pool**.
    - Concurrent read-heavy data access -> **Read-Write Lock**.
    - Thread-safe lazy initialization -> **Once / Double-Checked Lock**.
    - Staged asynchronous data transformation -> **Pipeline / Channel**.
+   - Decouple variable-rate task generation from processing via bounded buffer/queue -> **Producer-Consumer**.
+   - Lock-free asynchronous method execution via private message queue -> **Active Object / Actor**.
 
-5. **Architectural Layout**:
-   - Core business domain independent of frameworks, databases, and transports -> **Hexagonal (Ports & Adapters)**.
-   - Traditional web request-response, server-rendered views -> **MVC**.
-   - High domain complexity, ubiquitous language, strict transactional invariants -> **DDD (Domain-Driven Design)**.
+5. **UI / React Idioms** (`docs/docs/idiomatic/react.md`):
+   - Multi-part UI controls with shared implicit state and flexible layout -> **Compound Components**.
+   - Reusable stateful logic and side effects across components without HOC wrapper hell -> **Custom Hooks**.
+
+6. **Architectural Layout** (`docs/docs/architectures/`):
+   - Core business domain independent of frameworks, databases, and transports -> **Hexagonal (Ports & Adapters)** (`docs/docs/architectures/hexagonal-ports-adapters.md`).
+   - Traditional web request-response, server-rendered views -> **MVC** (`docs/docs/architectures/mvc.md`).
+   - High domain complexity, ubiquitous language, strict transactional invariants -> **DDD (Domain-Driven Design)** (`docs/docs/architectures/ddd-sample-slice.md`).
    - Multi-ring enterprise isolation with strict dependency inversion -> **Clean Architecture**.
 
 ---

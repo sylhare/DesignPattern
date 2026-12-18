@@ -11,7 +11,7 @@ A single monolithic class assumes responsibility for too many disparate aspects 
 
 - **Detection Thresholds**:
   - Class Lines of Code (LOC) > 500 (or > 1000 in legacy codebases).
-  - Method count > 20 public methods.
+  - Method count > 15 public methods.
   - Excessive imports/dependencies (> 10 distinct packages/subsystems).
   - Low cohesion (methods operate on disjoint subsets of instance fields).
   - Frequent merge conflicts in version control.
@@ -296,7 +296,7 @@ public class Customer {
 Making a single conceptual modification or adding one new business rule forces small, tedious edits across many different classes or files throughout the codebase.
 
 - **Detection Thresholds**:
-  - Pull requests for single issues touch > 7 distinct files with 1–2 line edits in each.
+  - Pull requests for single issues touch 5+ distinct files with 1–2 line edits in each.
   - High risk of missing an update in an obscure module, leading to runtime inconsistency.
   - Duplication of decision logic across presentation, business, and persistence layers.
 
@@ -434,6 +434,76 @@ Two classes spend too much time probing each other's private fields, internals, 
 2. **Adapter Pattern**: Introduce an adapter to mediate interface incompatibility cleanly.
 3. **Replace Inheritance with Composition**: Favor dependency injection over subclassing.
 
+### Code Transformation Example
+
+#### Before: Inappropriate Intimacy (Bidirectional Internal State Probing)
+```typescript
+class Inventory {
+  public _stockMap: Map<string, number> = new Map();
+  public checkout!: CheckoutService;
+
+  public restock(sku: string, qty: number): void {
+    const current = this._stockMap.get(sku) ?? 0;
+    this._stockMap.set(sku, current + qty);
+    // Directly reaches into CheckoutService's private pending queue
+    this.checkout._pendingSkus.delete(sku);
+  }
+}
+
+class CheckoutService {
+  public _pendingSkus: Set<string> = new Set();
+  constructor(private readonly inventory: Inventory) {}
+
+  public reserve(sku: string): boolean {
+    // Bypasses Inventory API and mutates its internal map directly
+    const stock = this.inventory._stockMap.get(sku) ?? 0;
+    if (stock <= 0) {
+      this._pendingSkus.add(sku);
+      return false;
+    }
+    this.inventory._stockMap.set(sku, stock - 1);
+    return true;
+  }
+}
+```
+
+#### After: Encapsulated APIs Coordinated via Mediator
+```typescript
+class Inventory {
+  private readonly stockMap = new Map<string, number>();
+
+  public tryDecrement(sku: string): boolean {
+    const stock = this.stockMap.get(sku) ?? 0;
+    if (stock <= 0) return false;
+    this.stockMap.set(sku, stock - 1);
+    return true;
+  }
+
+  public addStock(sku: string, qty: number): void {
+    this.stockMap.set(sku, (this.stockMap.get(sku) ?? 0) + qty);
+  }
+}
+
+class FulfillmentMediator {
+  private readonly pendingSkus = new Set<string>();
+
+  constructor(private readonly inventory: Inventory) {}
+
+  public reserve(sku: string): boolean {
+    if (this.inventory.tryDecrement(sku)) {
+      return true;
+    }
+    this.pendingSkus.add(sku);
+    return false;
+  }
+
+  public restock(sku: string, qty: number): void {
+    this.inventory.addStock(sku, qty);
+    this.pendingSkus.delete(sku);
+  }
+}
+```
+
 ---
 
 ## 8. Leaky Persistence Abstraction
@@ -454,6 +524,54 @@ Database-specific types, SQL statements, ORM transaction tokens, or query builde
 1. **Repository Pattern**: Provide in-memory collection-like semantics for domain object retrieval.
 2. **Data Mapper Pattern**: Map database rows to pure domain entities and back, decoupling schema from domain logic.
 3. **Ports & Adapters (Hexagonal)**: Place repository interfaces inside the domain ring and implementations inside the infrastructure ring.
+
+### Code Transformation Example
+
+#### Before: SQL & DB Handle Leaked into Domain Service
+```python
+import sqlite3
+
+class InvoiceService:
+    def mark_paid(self, conn: sqlite3.Connection, invoice_id: str) -> None:
+        cursor = conn.execute("SELECT status, total_cents FROM invoices WHERE id = ?", (invoice_id,))
+        row = cursor.fetchone()
+        if row is None or row[0] == "PAID":
+            raise ValueError("Invoice cannot be paid")
+        conn.execute("UPDATE invoices SET status = 'PAID' WHERE id = ?", (invoice_id,))
+        conn.commit()
+```
+
+#### After: Pure Domain Entity & Driven Repository Port
+```python
+from dataclasses import dataclass
+from typing import Protocol
+
+@dataclass
+class Invoice:
+    id: str
+    status: str
+    total_cents: int
+
+    def mark_paid(self) -> None:
+        if self.status == "PAID":
+            raise ValueError("Invoice is already paid")
+        self.status = "PAID"
+
+class InvoiceRepository(Protocol):
+    def get(self, invoice_id: str) -> Invoice | None: ...
+    def save(self, invoice: Invoice) -> None: ...
+
+class InvoiceService:
+    def __init__(self, repo: InvoiceRepository) -> None:
+        self._repo = repo
+
+    def mark_paid(self, invoice_id: str) -> None:
+        invoice = self._repo.get(invoice_id)
+        if invoice is None:
+            raise ValueError("Invoice not found")
+        invoice.mark_paid()
+        self._repo.save(invoice)
+```
 
 ---
 
@@ -477,3 +595,48 @@ Abstractions, interfaces, inheritance hierarchies, and extensibility hooks creat
 1. **Collapse Hierarchy**: Merge abstract class into the single concrete class.
 2. **Inline Class / Interface**: Eliminate unnecessary wrapper classes and interfaces.
 3. **YAGNI Pruning**: Strictly delete speculative code paths and simplify to straightforward functions.
+
+### Code Transformation Example
+
+#### Before: Over-Engineered Single-Implementation Abstraction
+```java
+public interface StringNormalizerStrategy<TContext> {
+    String normalize(String input, TContext context);
+}
+
+public abstract class AbstractStringNormalizer<TContext> implements StringNormalizerStrategy<TContext> {
+    protected String preHook(String input) { return input; }
+    protected String postHook(String input) { return input; }
+}
+
+public class DefaultTrimLowerNormalizer extends AbstractStringNormalizer<Void> {
+    @Override
+    public String normalize(String input, Void unused) {
+        return postHook(preHook(input).trim().toLowerCase());
+    }
+}
+```
+
+#### After: YAGNI-Pruned Direct Function
+```java
+public final class StringNormalizer {
+    private StringNormalizer() {}
+
+    public static String normalize(String input) {
+        return input.trim().toLowerCase();
+    }
+}
+```
+
+---
+
+## SOLID Principle Cross-Reference & Repository Links
+
+| Smell | Primary SOLID Violation(s) | Repository Reference |
+| :--- | :--- | :--- |
+| God Class / Divergent Change | **SRP** | `docs/docs/principles/solid.md` |
+| Long Method / Conditional Ladder | **OCP** | `docs/docs/principles/solid.md` |
+| Fragile Subclassing / Inappropriate Intimacy | **LSP**, **ISP** | `docs/docs/principles/solid.md`, `docs/docs/principles/law-of-demeter.md` |
+| Leaky Persistence Abstraction | **DIP**, **SRP** | `docs/docs/architectures/hexagonal-ports-adapters.md` |
+| Speculative Generality | YAGNI (Over-Abstraction) | `docs/docs/principles/code-reduction-yagni.md` |
+| Full Smell-to-Pattern Matrix | All | `docs/docs/advisor-skill/smell-to-pattern-matrix.md` |

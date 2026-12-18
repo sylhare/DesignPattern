@@ -107,7 +107,7 @@ export class PaymentProcessor {
 - **Trigger**: Methods or constructors with > 4 parameters, especially consecutive booleans or strings.
 
 ### 2.2 Prerequisites & Invariant Lock
-- Identify all call sites across the codebase using language server references (`dev-mcp_lsp references`).
+- Identify all call sites across the codebase using `Grep` or IDE/LSP symbol references.
 - Document required vs optional parameters and any validation invariants.
 
 ### 2.3 Mechanical Transformation Steps
@@ -172,6 +172,10 @@ class ServerConfigBuilder:
 def create_http_server(config: ServerConfig) -> Server:
     ...
 ```
+
+### 2.5 Safety Checks & Rollback Triggers
+- Verify every call site migrated to `ServerConfig` produces identical runtime defaults (especially boolean flags like `use_tls` and `enable_cors`).
+- **Rollback Trigger**: If partial migration leaves ambiguous overloads or `build()` rejects valid legacy configurations, revert call-site edits and tighten characterization tests on default values.
 
 ---
 
@@ -247,6 +251,10 @@ func (r *PostgresOrderRepository) Save(ctx context.Context, order *Order) error 
 }
 ```
 
+### 3.5 Safety Checks & Rollback Triggers
+- Verify domain packages have zero imports of database drivers, ORM packages, or HTTP frameworks (DIP check; see `docs/docs/architectures/hexagonal-ports-adapters.md`).
+- **Rollback Trigger**: If transaction boundaries split across multiple repository calls cause partial writes, restore the transactional unit-of-work boundary inside the adapter before re-extracting.
+
 ---
 
 ## Recipe 4: Wrap with Decorator (Cross-Cutting Concerns)
@@ -270,6 +278,75 @@ func (r *PostgresOrderRepository) Save(ctx context.Context, order *Order) error 
    `new LoggingDecorator(new CachingDecorator(new SqlUserRepository()))`.
 5. **Strip Boilerplate from Core Service**: Delete logging, caching, and retry logic from the core business service.
 
+### 4.4 Code Transformation
+
+#### Before
+```typescript
+class SqlUserRepository {
+  private cache = new Map<string, User>();
+
+  public async findById(id: string): Promise<User | null> {
+    const start = Date.now();
+    if (this.cache.has(id)) {
+      console.log(`Cache hit for ${id} in ${Date.now() - start}ms`);
+      return this.cache.get(id)!;
+    }
+    const user = await this.queryDatabase(id);
+    if (user) this.cache.set(id, user);
+    console.log(`DB query for ${id} in ${Date.now() - start}ms`);
+    return user;
+  }
+
+  private async queryDatabase(id: string): Promise<User | null> {
+    return null; // SQL query
+  }
+}
+```
+
+#### After
+```typescript
+interface UserRepository {
+  findById(id: string): Promise<User | null>;
+}
+
+class SqlUserRepository implements UserRepository {
+  public async findById(id: string): Promise<User | null> {
+    return null; // Pure SQL query only
+  }
+}
+
+class CachingUserRepository implements UserRepository {
+  private cache = new Map<string, User>();
+  constructor(private readonly inner: UserRepository) {}
+
+  public async findById(id: string): Promise<User | null> {
+    if (this.cache.has(id)) return this.cache.get(id)!;
+    const user = await this.inner.findById(id);
+    if (user) this.cache.set(id, user);
+    return user;
+  }
+}
+
+class LoggingUserRepository implements UserRepository {
+  constructor(private readonly inner: UserRepository) {}
+
+  public async findById(id: string): Promise<User | null> {
+    const start = Date.now();
+    const result = await this.inner.findById(id);
+    console.log(`findById(${id}) took ${Date.now() - start}ms`);
+    return result;
+  }
+}
+
+// Composed at startup:
+// const repo = new LoggingUserRepository(new CachingUserRepository(new SqlUserRepository()));
+```
+
+### 4.5 Safety Checks & Rollback Triggers
+- Verify decorator stacking order matches intended semantics (e.g., `Logging -> Caching -> Retry -> DB`, not `Retry -> Caching`).
+- Verify exceptions propagate identically without being swallowed by wrappers.
+- **Rollback Trigger**: If stack depth degrades latency or debugging traces become opaque, collapse single-use decorators back into middleware or inline hooks.
+
 ---
 
 ## Recipe 5: Extract Command for Undo/Redo & Deferred Execution
@@ -283,16 +360,66 @@ func (r *PostgresOrderRepository) Save(ctx context.Context, order *Order) error 
 - Ensure commands capture all required state at time of creation (immutable parameters).
 
 ### 5.3 Mechanical Transformation Steps
-1. **Define Command Interface**:
-   ```typescript
-   interface Command {
-     execute(): Promise<void>;
-     undo(): Promise<void>;
-   }
-   ```
+1. **Define Command Interface**: Declare `execute()` and `undo()` methods.
 2. **Create Concrete Command**: Encapsulate the target receiver and parameters inside the command class.
 3. **Introduce Command Invoker / History Manager**: Maintain an execution stack for undo/redo history.
 4. **Replace Direct Invocations**: Dispatch commands through the invoker instead of calling service methods directly.
+
+### 5.4 Code Transformation
+
+#### Before
+```typescript
+class DocumentController {
+  constructor(private readonly doc: TextDocument) {}
+
+  public onInsertText(position: number, text: string): void {
+    // Direct mutation: no undo history, no audit log, no queuing
+    this.doc.insert(position, text);
+  }
+}
+```
+
+#### After
+```typescript
+interface Command {
+  execute(): void;
+  undo(): void;
+}
+
+class InsertTextCommand implements Command {
+  constructor(
+    private readonly doc: TextDocument,
+    private readonly position: number,
+    private readonly text: string
+  ) {}
+
+  public execute(): void {
+    this.doc.insert(this.position, this.text);
+  }
+
+  public undo(): void {
+    this.doc.delete(this.position, this.text.length);
+  }
+}
+
+class CommandHistory {
+  private readonly stack: Command[] = [];
+
+  public dispatch(cmd: Command): void {
+    cmd.execute();
+    this.stack.push(cmd);
+  }
+
+  public undoLast(): void {
+    this.stack.pop()?.undo();
+  }
+}
+```
+
+### 5.5 Safety Checks & Rollback Triggers
+- Test idempotency and round-trip invariants: `execute()` followed by `undo()` must restore exact prior state.
+- Bound history stack size to prevent unbounded memory growth in long-running sessions.
+- **Rollback Trigger**: If side effects cannot be reliably inverted (e.g., external HTTP webhooks already sent), abort Command undo and switch to Saga/compensating actions or Memento snapshots.
 
 ---
 
@@ -311,6 +438,53 @@ func (r *PostgresOrderRepository) Save(ctx context.Context, order *Order) error 
 2. **Move Orchestration Logic**: Move the multi-step subsystem instantiation and call sequence into the Facade.
 3. **Redirect Clients**: Update client classes to call the Facade instead of individual subsystem components.
 4. **Encapsulate Subsystem Visibility**: If supported by the language (package-private in Java/Go, private modules in Rust/TS), restrict direct access to subsystem internals.
+
+### 6.4 Code Transformation
+
+#### Before
+```go
+// Every caller manually orchestrates 4 subsystem types in a fragile sequence
+func HandleUpload(raw []byte) ([]byte, error) {
+    demuxer := NewDemuxer()
+    stream, err := demuxer.Extract(raw)
+    if err != nil { return nil, err }
+    codec := NewH264Codec()
+    encoded, err := codec.Encode(stream)
+    if err != nil { return nil, err }
+    muxer := NewMP4Muxer()
+    return muxer.Package(encoded)
+}
+```
+
+#### After
+```go
+type VideoEncoderFacade struct {
+    demuxer *Demuxer
+    codec   *H264Codec
+    muxer   *MP4Muxer
+}
+
+func NewVideoEncoderFacade() *VideoEncoderFacade {
+    return &VideoEncoderFacade{
+        demuxer: NewDemuxer(),
+        codec:   NewH264Codec(),
+        muxer:   NewMP4Muxer(),
+    }
+}
+
+func (f *VideoEncoderFacade) ConvertToMP4(raw []byte) ([]byte, error) {
+    stream, err := f.demuxer.Extract(raw)
+    if err != nil { return nil, err }
+    encoded, err := f.codec.Encode(stream)
+    if err != nil { return nil, err }
+    return f.muxer.Package(encoded)
+}
+```
+
+### 6.5 Safety Checks & Rollback Triggers
+- Ensure the Facade only delegates and coordinates—never add core business logic or state directly into the Facade.
+- Verify advanced callers still have an escape hatch if they legitimately need low-level tuning.
+- **Rollback Trigger**: If the Facade accumulates >15 methods or starts growing conditional flags for every caller, split it into role-specific facades (ISP) or roll back to direct subsystem injection.
 
 ---
 
@@ -334,16 +508,69 @@ func (r *PostgresOrderRepository) Save(ctx context.Context, order *Order) error 
 4. **Publish Event**: In the core service, replace the 5 direct calls with a single `dispatcher.publish(event)`.
 5. **Verify Extensibility**: Add a new secondary action by simply registering a new listener, verifying zero edits to the core service.
 
+### 7.4 Code Transformation
+
+#### Before
+```python
+class RegistrationService:
+    def __init__(self, mailer, analytics, billing, audit) -> None:
+        self._mailer = mailer
+        self._analytics = analytics
+        self._billing = billing
+        self._audit = audit
+
+    def register(self, user_id: str, email: str) -> None:
+        # Tightly coupled to 4 downstream services
+        self._mailer.send_welcome(email)
+        self._analytics.track("user_registered", user_id)
+        self._billing.create_customer(user_id)
+        self._audit.log(f"Registered {user_id}")
+```
+
+#### After
+```python
+from dataclasses import dataclass
+from typing import Callable
+
+@dataclass(frozen=True)
+class UserRegisteredEvent:
+    user_id: str
+    email: str
+
+class EventDispatcher:
+    def __init__(self) -> None:
+        self._handlers: list[Callable[[UserRegisteredEvent], None]] = []
+
+    def subscribe(self, handler: Callable[[UserRegisteredEvent], None]) -> None:
+        self._handlers.append(handler)
+
+    def publish(self, event: UserRegisteredEvent) -> None:
+        for handler in self._handlers:
+            handler(event)
+
+class RegistrationService:
+    def __init__(self, dispatcher: EventDispatcher) -> None:
+        self._dispatcher = dispatcher
+
+    def register(self, user_id: str, email: str) -> None:
+        self._dispatcher.publish(UserRegisteredEvent(user_id=user_id, email=email))
+```
+
+### 7.5 Safety Checks & Rollback Triggers
+- Verify listener failure isolation: one failing listener must not silently corrupt state or drop unrelated listeners unless atomic rollback is required.
+- Verify unsubscribe/lifecycle cleanup to prevent lapsed-listener memory leaks.
+- **Rollback Trigger**: If listeners require strict execution ordering or synchronous return values from each other, revert to an explicit orchestrator/Chain of Responsibility.
+
 ---
 
 ## Recipe 8: Replace Subclassing with Composition (Bridge / Strategy)
 
 ### 8.1 Trigger & Smell Addressed
-- **Smell**: Inappropriate Intimacy, Fragile Base Class.
+- **Smell**: Inappropriate Intimacy, Fragile Base Class, LSP Violation.
 - **Trigger**: Deep inheritance trees with subclass combinations like `WindowsFileLogger`, `LinuxFileLogger`, `WindowsDbLogger`, `LinuxDbLogger`.
 
 ### 8.2 Prerequisites & Invariant Lock
-- Identify the orthogonal axes of variation (e.g., Platform vs Output Destination).
+- Identify the orthogonal axes of variation (e.g., Platform/Formatter vs Output Destination).
 - Ensure all subclasses can be tested against the base class behavior.
 
 ### 8.3 Mechanical Transformation Steps
@@ -352,3 +579,69 @@ func (r *PostgresOrderRepository) Save(ctx context.Context, order *Order) error 
 3. **Create Concrete Sinks**: Implement `FileSink`, `DatabaseSink`, `ConsoleSink`.
 4. **Inject Implementation into Abstraction**: Let `Logger` receive `LogSink` in constructor.
 5. **Delete Combinatorial Subclasses**: Replace `WindowsFileLogger` with `Logger(fileSink, windowsFormatter)`.
+
+### 8.4 Code Transformation
+
+#### Before
+```java
+// Cartesian explosion: 2 platforms x 2 sinks = 4 subclasses (grows as M * N)
+abstract class BaseLogger {
+    abstract void log(String message);
+}
+
+class WindowsFileLogger extends BaseLogger {
+    void log(String msg) { /* CRLF format + write to file */ }
+}
+
+class LinuxFileLogger extends BaseLogger {
+    void log(String msg) { /* LF format + write to file */ }
+}
+
+class WindowsDbLogger extends BaseLogger {
+    void log(String msg) { /* CRLF format + insert into DB */ }
+}
+
+class LinuxDbLogger extends BaseLogger {
+    void log(String msg) { /* LF format + insert into DB */ }
+}
+```
+
+#### After
+```java
+interface LogSink {
+    void write(String formattedMessage);
+}
+
+interface LogFormatter {
+    String format(String message);
+}
+
+class Logger {
+    private final LogSink sink;
+    private final LogFormatter formatter;
+
+    Logger(LogSink sink, LogFormatter formatter) {
+        this.sink = sink;
+        this.formatter = formatter;
+    }
+
+    public void log(String message) {
+        sink.write(formatter.format(message));
+    }
+}
+
+// Composed linearly (M + N classes instead of M * N):
+// new Logger(new FileSink(), new WindowsFormatter());
+```
+
+### 8.5 Safety Checks & Rollback Triggers
+- Verify Liskov Substitution Principle (LSP): every `LogSink` and `LogFormatter` implementation honors its contract without throwing `UnsupportedOperationException`.
+- Verify all former subclass callers migrate cleanly to the composed constructor.
+- **Rollback Trigger**: If only one axis actually varies (e.g., only one sink will ever exist), collapse the unused interface to avoid Speculative Generality (YAGNI).
+
+---
+
+## Repository References
+- Pattern documentation: `docs/docs/patterns/` and `docs/docs/architectures/`
+- End-to-end synergy example: `docs/docs/synergies/order-fulfillment-engine.md`
+- Reference implementations: `go/pkg/`, `java/src/main/java/com/designpattern/`, `kotlin/src/main/kotlin/com/designpattern/`, `python/src/design_patterns/`, `rust/src/`, `typescript/src/`
