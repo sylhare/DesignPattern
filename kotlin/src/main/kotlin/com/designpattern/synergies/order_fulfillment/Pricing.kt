@@ -21,8 +21,6 @@ class PremiumPricingStrategy(val discountPercentage: Double = 0.10) : PricingStr
     }
 }
 
-open class PricingDecorator(private val wrapped: PricingStrategy) : PricingStrategy by wrapped
-
 class TaxDecorator(
     private val wrapped: PricingStrategy,
     val taxRate: Double
