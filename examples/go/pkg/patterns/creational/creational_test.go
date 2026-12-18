@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sylhare/DesignPattern/go/pkg/patterns/creational"
+	"pattern/pkg/patterns/creational"
 )
 
 func TestFactoryPattern(t *testing.T) {

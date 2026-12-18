@@ -200,7 +200,6 @@ impl<E1: Expression, E2: Expression> Expression for OrExpression<E1, E2> {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/interpreter/InterpreterDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/interpreter/InterpreterDemo.java)
 
 ```java
 public interface Expression {

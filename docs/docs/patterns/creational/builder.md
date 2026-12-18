@@ -246,12 +246,12 @@ data class HttpRequest(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`typescript/src/patterns/creational/builder.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/builder.ts)
-- **Go**: [`go/pkg/patterns/creational/builder.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/builder.go)
-- **Python**: [`python/src/design_patterns/patterns/creational/builder.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/creational/builder.py)
-- **Rust**: [`rust/src/patterns/creational/builder.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/creational/builder.rs)
-- **Java**: [`ToyBuilder.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/builder/ToyBuilder.java), [`OrderBuilder.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderBuilder.java)
-- **Kotlin**: [`DslBuilder.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt)
+- **TypeScript**: [`examples/typescript/src/patterns/creational/builder.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/builder.ts)
+- **Go**: [`examples/go/pkg/patterns/creational/builder.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/builder.go)
+- **Python**: [`examples/python/src/design_patterns/patterns/creational/builder.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/builder.py)
+- **Rust**: [`examples/rust/src/patterns/creational/builder.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/creational/builder.rs)
+- **Java**: [`OrderBuilder.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderBuilder.java)
+- **Kotlin**: [`DslBuilder.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt)
 
 ---
 

@@ -207,7 +207,6 @@ impl<T: DataMinerOps> DataMiner<T> {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/template/TemplateDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/template/TemplateDemo.java)
 
 ```java
 import java.util.List;

@@ -171,11 +171,10 @@ class StripePaymentAdapter(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`typescript/src/patterns/structural/adapter.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/adapter.ts)
-- **Go**: [`go/pkg/patterns/structural/adapter.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/adapter.go)
-- **Python**: [`python/src/design_patterns/patterns/structural/adapter.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/adapter.py)
-- **Rust**: [`rust/src/patterns/structural/adapter.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/structural/adapter.rs)
-- **Java**: [`CartridgeAdapter.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/Adapter/CartridgeAdapter.java), [`AdapterDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/Adapter/AdapterDemo.java)
+- **TypeScript**: [`examples/typescript/src/patterns/structural/adapter.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/adapter.ts)
+- **Go**: [`examples/go/pkg/patterns/structural/adapter.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/adapter.go)
+- **Python**: [`examples/python/src/design_patterns/patterns/structural/adapter.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/adapter.py)
+- **Rust**: [`examples/rust/src/patterns/structural/adapter.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/adapter.rs)
 
 ---
 

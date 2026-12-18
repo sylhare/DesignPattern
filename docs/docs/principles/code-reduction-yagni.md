@@ -66,7 +66,7 @@ function processPayment(user: User | null, amount: number): boolean {
 
 ## 2. Replacing Conditionals with Polymorphism
 
-When branching logic repeatedly switches on a type or rail across multiple functions, move each branch into a small policy object or function table. For a full multi-language catalog example using shipping cost calculation, see the [Strategy Pattern](../patterns/behavioral/strategy.md) guide ([TypeScript](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/strategy.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/strategy.go), [Python](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/strategy.py)).
+When branching logic repeatedly switches on a type or rail across multiple functions, move each branch into a small policy object or function table. For a full multi-language catalog example using shipping cost calculation, see the [Strategy Pattern](../patterns/behavioral/strategy.md) guide ([TypeScript](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/strategy.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/strategy.go), [Python](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/strategy.py)).
 
 ### Before: Branching Smell
 ```python
@@ -105,7 +105,7 @@ def calculate_processing_fee(rail: str, amount: float) -> float:
 
 ## 3. Parameter Objects
 
-Functions taking 4+ primitive parameters often hide a missing domain concept. Group cohesive parameters into immutable structures (see also [OrderBuilder](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/builder.go) and [FulfillmentOptions](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/facade.go)).
+Functions taking 4+ primitive parameters often hide a missing domain concept. Group cohesive parameters into immutable structures (see also [OrderBuilder](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/synergies/order_fulfillment/builder.go) and [FulfillmentOptions](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/synergies/order_fulfillment/facade.go)).
 
 ### Before: Primitive Obsession
 ```go
@@ -134,7 +134,7 @@ func SearchFlights(query FlightSearchQuery) ([]Flight, error) {
 
 ## 4. Result Types vs. Exception Abuse
 
-Exceptions should represent unexpected failures, not routine business outcomes (such as "user not found" or "validation error"). Use `Result<T, E>` or idiomatic `(value, error)` returns. See how Rust models fallible transitions in [`models.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/synergies/order_fulfillment/models.rs).
+Exceptions should represent unexpected failures, not routine business outcomes (such as "user not found" or "validation error"). Use `Result<T, E>` or idiomatic `(value, error)` returns. See how Rust models fallible transitions in [`models.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/synergies/order_fulfillment/models.rs).
 
 ### TypeScript Result Type
 ```typescript

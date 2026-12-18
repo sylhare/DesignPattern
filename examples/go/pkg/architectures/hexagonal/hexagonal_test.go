@@ -7,9 +7,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/sylhare/DesignPattern/go/pkg/architectures/hexagonal/adapters"
-	"github.com/sylhare/DesignPattern/go/pkg/architectures/hexagonal/application"
-	"github.com/sylhare/DesignPattern/go/pkg/architectures/hexagonal/domain"
+	"pattern/pkg/architectures/hexagonal/adapters"
+	"pattern/pkg/architectures/hexagonal/application"
+	"pattern/pkg/architectures/hexagonal/domain"
 )
 
 func TestHexagonalArchitecture_Transfer(t *testing.T) {

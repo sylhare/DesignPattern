@@ -91,7 +91,7 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`typescript/src/patterns/behavioral/state.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/state.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/state.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/state.ts)
 
 ```typescript
 export interface StateContext {
@@ -163,7 +163,7 @@ func (t *TrafficLight) Change() string { return t.state.Next(t) }
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`python/src/design_patterns/patterns/behavioral/state.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/state.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/state.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/state.py)
 
 ```python
 from abc import ABC, abstractmethod
@@ -201,7 +201,7 @@ class TrafficLight:
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`rust/src/patterns/behavioral/state.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/behavioral/state.rs)
+> Source: [`examples/rust/src/patterns/behavioral/state.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/state.rs)
 
 ```rust
 pub trait TrafficLightState {
@@ -238,7 +238,7 @@ impl TrafficLight {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Order-fulfillment synergy example: [`java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java)
+> Order-fulfillment synergy example: [`examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java)
 
 ```java
 public interface TrafficLightState {
@@ -265,7 +265,7 @@ public class TrafficLight {
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
 
-> Order-fulfillment synergy example: [`kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt)
+> Order-fulfillment synergy example: [`examples/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt)
 
 ```kotlin
 sealed interface TrafficLightState {

@@ -191,10 +191,10 @@ class TaskController:
 
 ### Source & Test Files on GitHub
 
-- Python Model: [`model.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/mvc/model.py)
-- Python View: [`view.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/mvc/view.py)
-- Python Controller: [`controller.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/mvc/controller.py)
-- Python Tests: [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/python/tests/test_architectures.py)
+- Python Model: [`model.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/model.py)
+- Python View: [`view.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/view.py)
+- Python Controller: [`controller.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/mvc/controller.py)
+- Python Tests: [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_architectures.py)
 
 ---
 

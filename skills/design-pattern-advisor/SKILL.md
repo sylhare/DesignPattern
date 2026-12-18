@@ -41,12 +41,12 @@ graph TD
 
 3. **Check Language Context**:
    - Tailor recommendations to idiomatic paradigms (see `docs/docs/idiomatic/`):
-     - **TypeScript** (`docs/docs/idiomatic/typescript.md`, `typescript/src/`): Discourage unnecessary class hierarchies; prefer discriminated unions, functional composition, and higher-order functions.
-     - **React** (`docs/docs/idiomatic/react.md`, `typescript/src/patterns/idiomatic/`): Prefer **Compound Components** (shared implicit state via Context) and **Custom Hooks** (reusable stateful logic without wrapper hell) over class inheritance, HOCs, or prop drilling.
-     - **Go** (`docs/docs/idiomatic/go.md`, `go/pkg/`): Favor small interfaces (`io.Reader`), composition over inheritance, explicit error propagation, channels/goroutines for concurrency.
-     - **Python** (`docs/docs/idiomatic/python.md`, `python/src/design_patterns/`): Prefer `dataclass`, protocol types (`typing.Protocol`), context managers, and generators over boilerplate object hierarchies.
-     - **Java / Kotlin** (`docs/docs/idiomatic/java.md`, `docs/docs/idiomatic/kotlin.md`, `java/src/main/java/com/designpattern/`, `kotlin/src/main/kotlin/com/designpattern/`): Leverage modern features (Java 21 records/sealed interfaces, Kotlin data classes/coroutines/extension functions).
-     - **Rust** (`docs/docs/idiomatic/rust.md`, `rust/src/`): Leverage trait-based composition, zero-cost abstractions, enum-based state machines, and ownership-friendly patterns.
+     - **TypeScript** (`docs/docs/idiomatic/typescript.md`, `examples/typescript/src/`): Discourage unnecessary class hierarchies; prefer discriminated unions, functional composition, and higher-order functions.
+     - **React** (`docs/docs/idiomatic/react.md`, `examples/typescript/src/patterns/idiomatic/`): Prefer **Compound Components** (shared implicit state via Context) and **Custom Hooks** (reusable stateful logic without wrapper hell) over class inheritance, HOCs, or prop drilling.
+     - **Go** (`docs/docs/idiomatic/go.md`, `examples/go/pkg/`): Favor small interfaces (`io.Reader`), composition over inheritance, explicit error propagation, channels/goroutines for concurrency.
+     - **Python** (`docs/docs/idiomatic/python.md`, `examples/python/src/design_patterns/`): Prefer `dataclass`, protocol types (`typing.Protocol`), context managers, and generators over boilerplate object hierarchies.
+     - **Java / Kotlin** (`docs/docs/idiomatic/java.md`, `docs/docs/idiomatic/kotlin.md`, `examples/java/src/main/java/com/designpattern/`, `examples/kotlin/src/main/kotlin/com/designpattern/`): Leverage modern features (Java 21 records/sealed interfaces, Kotlin data classes/coroutines/extension functions).
+     - **Rust** (`docs/docs/idiomatic/rust.md`, `examples/rust/src/`): Leverage trait-based composition, zero-cost abstractions, enum-based state machines, and ownership-friendly patterns.
 
 ---
 

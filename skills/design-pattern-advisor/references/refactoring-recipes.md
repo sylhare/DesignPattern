@@ -644,4 +644,4 @@ class Logger {
 ## Repository References
 - Pattern documentation: `docs/docs/patterns/` and `docs/docs/architectures/`
 - End-to-end synergy example: `docs/docs/synergies/order-fulfillment-engine.md`
-- Reference implementations: `go/pkg/`, `java/src/main/java/com/designpattern/`, `kotlin/src/main/kotlin/com/designpattern/`, `python/src/design_patterns/`, `rust/src/`, `typescript/src/`
+- Reference implementations: `examples/go/pkg/`, `examples/java/src/main/java/com/designpattern/`, `examples/kotlin/src/main/kotlin/com/designpattern/`, `examples/python/src/design_patterns/`, `examples/rust/src/`, `examples/typescript/src/`

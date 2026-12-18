@@ -199,11 +199,10 @@ class EmailNotificationCreator : NotificationCreator() {
 
 ### Full Runnable Code
 
-- **TypeScript**: [`typescript/src/patterns/creational/factory-method.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/factory-method.ts)
-- **Go**: [`go/pkg/patterns/creational/factory.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/factory.go)
-- **Python**: [`python/src/design_patterns/patterns/creational/factory_method.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/creational/factory_method.py)
-- **Rust**: [`rust/src/patterns/creational/factory.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/creational/factory.rs)
-- **Java**: [`ShapeFactory.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/ShapeFactory.java), [`FactoryDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/FactoryDemo.java)
+- **TypeScript**: [`examples/typescript/src/patterns/creational/factory-method.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/factory-method.ts)
+- **Go**: [`examples/go/pkg/patterns/creational/factory.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/factory.go)
+- **Python**: [`examples/python/src/design_patterns/patterns/creational/factory_method.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/factory_method.py)
+- **Rust**: [`examples/rust/src/patterns/creational/factory.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/creational/factory.rs)
 
 ---
 

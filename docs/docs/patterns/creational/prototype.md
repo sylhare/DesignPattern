@@ -178,9 +178,8 @@ data class DocumentPrototype(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`typescript/src/patterns/creational/prototype.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/prototype.ts)
-- **Python**: [`python/src/design_patterns/patterns/creational/prototype.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/creational/prototype.py)
-- **Java**: [`ShapeCache.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/Prototype/ShapeCache.java), [`PrototypeDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/Prototype/PrototypeDemo.java)
+- **TypeScript**: [`examples/typescript/src/patterns/creational/prototype.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/prototype.ts)
+- **Python**: [`examples/python/src/design_patterns/patterns/creational/prototype.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/prototype.py)
 
 ---
 

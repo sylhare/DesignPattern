@@ -197,11 +197,10 @@ class CachingDataFetcherProxy(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`typescript/src/patterns/structural/proxy.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/proxy.ts)
-- **Go**: [`go/pkg/patterns/structural/proxy.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/proxy.go)
-- **Python**: [`python/src/design_patterns/patterns/structural/proxy.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/proxy.py)
-- **Rust**: [`rust/src/patterns/structural/proxy.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/structural/proxy.rs)
-- **Java**: [`ProxyDisplay.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/proxy/ProxyDisplay.java), [`ProxyDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/proxy/ProxyDemo.java)
+- **TypeScript**: [`examples/typescript/src/patterns/structural/proxy.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/proxy.ts)
+- **Go**: [`examples/go/pkg/patterns/structural/proxy.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/proxy.go)
+- **Python**: [`examples/python/src/design_patterns/patterns/structural/proxy.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/proxy.py)
+- **Rust**: [`examples/rust/src/patterns/structural/proxy.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/proxy.rs)
 
 ---
 

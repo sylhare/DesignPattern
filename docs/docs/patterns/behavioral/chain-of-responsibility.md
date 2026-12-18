@@ -85,7 +85,7 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`typescript/src/patterns/behavioral/chain-of-responsibility.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/chain-of-responsibility.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/chain-of-responsibility.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/chain-of-responsibility.ts)
 
 ```typescript
 export interface HttpRequestContext {
@@ -124,7 +124,7 @@ export class AuthenticationHandler extends BaseRequestHandler {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`go/pkg/patterns/behavioral/chain_of_responsibility.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/chain_of_responsibility.go)
+> Source: [`examples/go/pkg/patterns/behavioral/chain_of_responsibility.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/chain_of_responsibility.go)
 
 ```go
 package patterns
@@ -163,7 +163,7 @@ func (a *AuthenticationHandler) Handle(req *HTTPRequestContext) string {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py)
 
 ```python
 from abc import ABC, abstractmethod
@@ -234,7 +234,6 @@ impl RequestHandler for AuthHandler {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/chain/ChainDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/chain/ChainDemo.java)
 
 ```java
 public abstract class RequestHandler {

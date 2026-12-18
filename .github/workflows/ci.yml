@@ -24,15 +24,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: typescript/package-lock.json
+          cache-dependency-path: examples/typescript/package-lock.json
       - name: Install dependencies
-        run: npm --prefix typescript ci
+        run: npm --prefix examples/typescript ci
       - name: Typecheck
-        run: npm --prefix typescript run typecheck
+        run: npm --prefix examples/typescript run typecheck
       - name: Build
-        run: npm --prefix typescript run build
+        run: npm --prefix examples/typescript run build
       - name: Test
-        run: npm --prefix typescript test
+        run: npm --prefix examples/typescript test
 
   python:
     name: Python
@@ -47,9 +47,9 @@ jobs:
       - name: Setup Python
         run: uv python install 3.12
       - name: Lint with Ruff
-        run: uvx ruff check python
+        run: uvx ruff check examples/python
       - name: Run Pytest
-        run: uv run --directory python --frozen pytest
+        run: uv run --directory examples/python --frozen pytest
 
   go:
     name: Go
@@ -60,21 +60,21 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: "1.23.x"
-          cache-dependency-path: go/go.sum
+          cache-dependency-path: examples/go/go.sum
       - name: Check formatting
         run: |
-          unformatted=$(gofmt -l go/)
+          unformatted=$(gofmt -l examples/go/)
           if [ -n "$unformatted" ]; then
             echo "Unformatted Go files:"
             echo "$unformatted"
             exit 1
           fi
       - name: Vet
-        run: go -C go vet ./...
+        run: go -C examples/go vet ./...
       - name: Build
-        run: go -C go build ./...
+        run: go -C examples/go build ./...
       - name: Run Go Tests
-        run: go -C go test -race -v ./...
+        run: go -C examples/go test -race -v ./...
 
   rust:
     name: Rust
@@ -88,13 +88,13 @@ jobs:
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust
+          workspaces: examples/rust
       - name: Check formatting
-        run: cargo fmt --manifest-path rust/Cargo.toml --check
+        run: cargo fmt --manifest-path examples/rust/Cargo.toml --check
       - name: Lint with Clippy
-        run: cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+        run: cargo clippy --manifest-path examples/rust/Cargo.toml --all-targets -- -D warnings
       - name: Run Cargo Tests
-        run: cargo test --manifest-path rust/Cargo.toml --verbose
+        run: cargo test --manifest-path examples/rust/Cargo.toml --verbose
 
   jvm:
     name: Java & Kotlin
@@ -109,9 +109,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Build & Test Java
-        run: ./java/gradlew -p java check
+        run: ./examples/java/gradlew -p examples/java check
       - name: Build & Test Kotlin
-        run: ./kotlin/gradlew -p kotlin check
+        run: ./examples/kotlin/gradlew -p examples/kotlin check
 
   docs:
     name: Documentation Build

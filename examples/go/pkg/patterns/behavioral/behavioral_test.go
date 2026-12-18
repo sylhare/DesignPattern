@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/sylhare/DesignPattern/go/pkg/patterns/behavioral"
+	"pattern/pkg/patterns/behavioral"
 )
 
 func TestStrategyPattern(t *testing.T) {

@@ -178,7 +178,6 @@ impl Editor {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/memento/MementoDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/memento/MementoDemo.java)
 
 ```java
 public class Editor {

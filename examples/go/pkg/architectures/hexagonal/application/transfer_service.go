@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/sylhare/DesignPattern/go/pkg/architectures/hexagonal/domain"
-	"github.com/sylhare/DesignPattern/go/pkg/architectures/hexagonal/ports"
+	"pattern/pkg/architectures/hexagonal/domain"
+	"pattern/pkg/architectures/hexagonal/ports"
 )
 
 var (

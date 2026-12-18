@@ -3,7 +3,7 @@ package ports
 import (
 	"context"
 
-	"github.com/sylhare/DesignPattern/go/pkg/architectures/hexagonal/domain"
+	"pattern/pkg/architectures/hexagonal/domain"
 )
 
 type AccountRepository interface {

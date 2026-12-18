@@ -86,7 +86,7 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`typescript/src/patterns/behavioral/iterator.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/iterator.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/iterator.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/iterator.ts)
 
 ```typescript
 export interface CustomIterator<T> {
@@ -155,7 +155,7 @@ func (s *SliceIterator[T]) Next() (T, bool) {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`python/src/design_patterns/patterns/behavioral/iterator.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/iterator.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/iterator.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/iterator.py)
 
 ```python
 from typing import Generic, List, Optional, TypeVar
@@ -209,7 +209,6 @@ impl<T: Clone> Iterator for ItemIterator<T> {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/iterator/IteratorDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/iterator/IteratorDemo.java)
 
 ```java
 import java.util.List;

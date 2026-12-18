@@ -195,7 +195,6 @@ impl ChatRoom {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/mediator/MediatorDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/mediator/MediatorDemo.java)
 
 ```java
 import java.util.ArrayList;

@@ -181,11 +181,10 @@ object AppConfig {
 
 ### Full Runnable Code
 
-- **TypeScript**: [`typescript/src/patterns/creational/singleton.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/singleton.ts)
-- **Go**: [`go/pkg/patterns/creational/singleton.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/singleton.go)
-- **Python**: [`python/src/design_patterns/patterns/creational/singleton.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/creational/singleton.py)
-- **Rust**: [`rust/src/patterns/creational/singleton.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/creational/singleton.rs)
-- **Java**: [`Singleton.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/singleton/Singleton.java), [`SingletonDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/singleton/SingletonDemo.java)
+- **TypeScript**: [`examples/typescript/src/patterns/creational/singleton.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/singleton.ts)
+- **Go**: [`examples/go/pkg/patterns/creational/singleton.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/singleton.go)
+- **Python**: [`examples/python/src/design_patterns/patterns/creational/singleton.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/singleton.py)
+- **Rust**: [`examples/rust/src/patterns/creational/singleton.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/creational/singleton.rs)
 
 ---
 

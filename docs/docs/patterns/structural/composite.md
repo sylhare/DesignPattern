@@ -198,9 +198,8 @@ class DirectoryNode(override val name: String) : FileSystemNode {
 
 ### Full Runnable Code
 
-- **TypeScript**: [`typescript/src/patterns/structural/composite.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/composite.ts)
-- **Python**: [`python/src/design_patterns/patterns/structural/composite.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/composite.py)
-- **Java**: [`Employee.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/composite/Employee.java), [`CompositeDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/composite/CompositeDemo.java)
+- **TypeScript**: [`examples/typescript/src/patterns/structural/composite.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/composite.ts)
+- **Python**: [`examples/python/src/design_patterns/patterns/structural/composite.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/composite.py)
 
 ---
 

@@ -84,7 +84,7 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`typescript/src/patterns/behavioral/command.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/command.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/command.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/command.ts)
 
 ```typescript
 export interface Command {
@@ -120,7 +120,7 @@ export class CommandHistory {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`go/pkg/patterns/behavioral/command.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/command.go)
+> Source: [`examples/go/pkg/patterns/behavioral/command.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/command.go)
 
 ```go
 package patterns
@@ -153,7 +153,7 @@ func (c *AppendTextCommand) Undo()    { c.doc.DeleteEnd(len(c.text)) }
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`python/src/design_patterns/patterns/behavioral/command.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/command.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/command.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/command.py)
 
 ```python
 from abc import ABC, abstractmethod
@@ -181,7 +181,7 @@ class AppendTextCommand(Command):
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`rust/src/patterns/behavioral/command.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/behavioral/command.rs)
+> Source: [`examples/rust/src/patterns/behavioral/command.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/command.rs)
 
 ```rust
 pub struct TextDocument {
@@ -211,7 +211,6 @@ impl Command for AppendTextCommand {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/command/CommandDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/command/CommandDemo.java)
 
 ```java
 public interface Command {

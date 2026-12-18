@@ -38,14 +38,13 @@ A modern polyglot repository showcasing classic and contemporary Design Patterns
 
 This repository is a multi-language monorepo demonstrating idiomatic design pattern implementations across:
 
-- **TypeScript & React** (`typescript/`): TypeScript 5.x, React 19, Vite, and Vitest.
-- **Python** (`python/`): Python 3.12+, Hatchling, uv, and Pytest.
-- **Go** (`go/`): Go 1.23+, standard library idioms, and Testify.
-- **Java** (`java/`): Modern Java 21 LTS, Gradle (Kotlin DSL), JUnit 5, and AssertJ.
-- **Kotlin** (`kotlin/`): Kotlin 2.x, Gradle (Kotlin DSL), JUnit 5, and Kotest assertions.
-- **Rust** (`rust/`): Rust 2021 edition, Cargo, and native unit/integration tests.
+- **TypeScript & React** (`examples/typescript/`): TypeScript 5.x, React 19, Vite, and Vitest.
+- **Python** (`examples/python/`): Python 3.12+, Hatchling, uv, and Pytest.
+- **Go** (`examples/go/`): Go 1.23+, standard library idioms, and Testify.
+- **Java** (`examples/java/`): Modern Java 21 LTS, Gradle (Kotlin DSL), JUnit 5, and AssertJ.
+- **Kotlin** (`examples/kotlin/`): Kotlin 2.x, Gradle (Kotlin DSL), JUnit 5, and Kotest assertions.
+- **Rust** (`examples/rust/`): Rust 2021 edition, Cargo, and native unit/integration tests.
 - **Documentation Hub** (`docs/`): Production Docusaurus v3 site with Mermaid diagrams and polyglot code tabs.
-- **Legacy Reference** (`Pattern/`): Original legacy Java reference implementations preserved for comparison.
 
 ---
 
@@ -57,13 +56,13 @@ This repository is a multi-language monorepo demonstrating idiomatic design patt
 │   ├── docs/             # Markdown & MDX pattern specifications
 │   ├── src/              # Custom React pages & CSS
 │   └── docusaurus.config.ts # Configuration (baseUrl: /DesignPattern/)
-├── typescript/           # TypeScript 5.x & React 19 implementation with Vite & Vitest
-├── python/               # Python 3.12+ implementation with uv & pytest
-├── go/                   # Go 1.23+ implementation with testify
-├── java/                 # Modern Java 21 LTS implementation with Gradle
-├── kotlin/               # Kotlin 2.x implementation with Gradle
-├── rust/                 # Rust 2021 implementation with Cargo
-├── Pattern/              # Legacy Java reference implementations
+├── examples/             # Polyglot design pattern implementations
+│   ├── typescript/       # TypeScript 5.x & React 19 implementation with Vite & Vitest
+│   ├── python/           # Python 3.12+ implementation with uv & pytest
+│   ├── go/               # Go 1.23+ implementation with testify
+│   ├── java/             # Modern Java 21 LTS implementation with Gradle
+│   ├── kotlin/           # Kotlin 2.x implementation with Gradle
+│   └── rust/             # Rust 2021 implementation with Cargo
 ├── Makefile              # Monorepo orchestration targets
 └── .github/workflows/    # CI (test all stacks) & GitHub Pages deployment
     ├── ci.yml            # Tests all 6 language toolchains and docs build
@@ -99,64 +98,64 @@ Each project can also be executed natively using its standard language toolchain
 
 ```bash
 # Install dependencies
-npm --prefix typescript install
+npm --prefix examples/typescript install
 
 # Run Vitest test suite
-npm --prefix typescript test
+npm --prefix examples/typescript test
 
 # Run TypeScript typechecker
-npm --prefix typescript run typecheck
+npm --prefix examples/typescript run typecheck
 ```
 
 ### Python 3.12+
 
 ```bash
 # Run Pytest with uv
-uv run --directory python pytest
+uv run --directory examples/python pytest
 
 # Run tests with verbose output
-uv run --directory python pytest -v
+uv run --directory examples/python pytest -v
 ```
 
 ### Go 1.23+
 
 ```bash
 # Run all Go package tests
-go -C go test -v ./...
+go -C examples/go test -v ./...
 
 # Run specific package tests
-go -C go test -v ./pkg/patterns/behavioral/...
-go -C go test -v ./pkg/synergies/order_fulfillment/...
+go -C examples/go test -v ./pkg/patterns/behavioral/...
+go -C examples/go test -v ./pkg/synergies/order_fulfillment/...
 ```
 
 ### Java 21 LTS
 
 ```bash
 # Run JUnit 5 tests via Gradle wrapper
-./java/gradlew -p java test
+./examples/java/gradlew -p examples/java test
 
 # Build project jar
-./java/gradlew -p java build
+./examples/java/gradlew -p examples/java build
 ```
 
 ### Kotlin 2.x
 
 ```bash
 # Run JUnit 5 & Kotest tests via Gradle wrapper
-./kotlin/gradlew -p kotlin test
+./examples/kotlin/gradlew -p examples/kotlin test
 
 # Build project jar
-./kotlin/gradlew -p kotlin build
+./examples/kotlin/gradlew -p examples/kotlin build
 ```
 
 ### Rust 2021
 
 ```bash
 # Run Cargo test suite
-cargo test --manifest-path rust/Cargo.toml
+cargo test --manifest-path examples/rust/Cargo.toml
 
 # Run tests with output enabled
-cargo test --manifest-path rust/Cargo.toml -- --nocapture
+cargo test --manifest-path examples/rust/Cargo.toml -- --nocapture
 ```
 
 ---

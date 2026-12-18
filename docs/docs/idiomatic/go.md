@@ -22,7 +22,7 @@ The **Functional Options Pattern** defines configuration as functions that mutat
 
 ### Implementation
 
-> Source: [`go/pkg/patterns/idiomatic/options.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/idiomatic/options.go)
+> Source: [`examples/go/pkg/patterns/idiomatic/options.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/idiomatic/options.go)
 
 ```go
 package idiomatic
@@ -99,7 +99,7 @@ In Go, **Pipelines** connect stages of processing via directional channels (`<-c
 
 ### Context-Aware Stage Shape
 
-> Source: [`go/pkg/patterns/concurrency/pipeline.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/concurrency/pipeline.go)
+> Source: [`examples/go/pkg/patterns/concurrency/pipeline.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/pipeline.go)
 
 ```go
 func Stage(ctx context.Context, in <-chan int, fn func(int) int) <-chan int {

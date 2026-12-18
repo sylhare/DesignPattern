@@ -66,7 +66,7 @@ flowchart LR
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`typescript/src/patterns/concurrency/pipeline.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/concurrency/pipeline.ts)
+> Source: [`examples/typescript/src/patterns/concurrency/pipeline.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/concurrency/pipeline.ts)
 
 ```typescript
 export type PipelineStage<TIn, TOut> = (input: TIn) => Promise<TOut> | TOut;
@@ -98,7 +98,7 @@ export class AsyncPipeline<TIn, TOut> {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`go/pkg/patterns/concurrency/pipeline.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/concurrency/pipeline.go) · See also [Go Idiomatic Channel Pipelines](../../idiomatic/go.md#2-goroutine--channel-pipelines) for `context.Context` cancellation.
+> Source: [`examples/go/pkg/patterns/concurrency/pipeline.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/pipeline.go) · See also [Go Idiomatic Channel Pipelines](../../idiomatic/go.md#2-goroutine--channel-pipelines) for `context.Context` cancellation.
 
 ```go
 package concurrency
@@ -136,7 +136,7 @@ func FanIn(channels ...<-chan int) <-chan int {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`python/src/design_patterns/patterns/concurrency/pipeline.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/concurrency/pipeline.py)
+> Source: [`examples/python/src/design_patterns/patterns/concurrency/pipeline.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/concurrency/pipeline.py)
 
 ```python
 import asyncio

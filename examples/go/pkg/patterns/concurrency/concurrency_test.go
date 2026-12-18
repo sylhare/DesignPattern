@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/sylhare/DesignPattern/go/pkg/patterns/concurrency"
+	"pattern/pkg/patterns/concurrency"
 )
 
 func TestWorkerPool(t *testing.T) {

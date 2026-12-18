@@ -135,7 +135,7 @@ function calculateDiscount(type: string, amount: number): number {
 
 ### Remedy: Strategy / Polymorphic Abstraction
 
-Define an interface or abstract contract and add new behaviors through new implementations without editing tested code. See the runnable [Strategy Pattern](../patterns/behavioral/strategy.md) implementations in [TypeScript](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/strategy.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/strategy.go), and [Python](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/strategy.py).
+Define an interface or abstract contract and add new behaviors through new implementations without editing tested code. See the runnable [Strategy Pattern](../patterns/behavioral/strategy.md) implementations in [TypeScript](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/strategy.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/strategy.go), and [Python](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/strategy.py).
 
 ```mermaid
 classDiagram
@@ -469,7 +469,7 @@ flowchart LR
 
 ### Remedy: Invert the Dependency Arrow via Port / Interface
 
-The high-level module defines the port (interface). The concrete driver adapts to the port. See this applied end to end in the [Hexagonal Architecture](../architectures/hexagonal-ports-adapters.md) implementations ([TypeScript](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/architectures/hexagonal/application/register-user.usecase.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/architectures/hexagonal/application/transfer_service.go), [Java](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/architectures/hexagonal/OrderService.java)).
+The high-level module defines the port (interface). The concrete driver adapts to the port. See this applied end to end in the [Hexagonal Architecture](../architectures/hexagonal-ports-adapters.md) implementations ([TypeScript](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/architectures/hexagonal/application/register-user.usecase.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/architectures/hexagonal/application/transfer_service.go), [Java](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/architectures/hexagonal/OrderService.java)).
 
 ```mermaid
 flowchart LR

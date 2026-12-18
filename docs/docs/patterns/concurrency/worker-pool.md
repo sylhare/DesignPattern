@@ -68,7 +68,7 @@ flowchart TD
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`typescript/src/patterns/concurrency/worker-pool.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/concurrency/worker-pool.ts)
+> Source: [`examples/typescript/src/patterns/concurrency/worker-pool.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/concurrency/worker-pool.ts)
 
 ```typescript
 export type Task<T> = () => Promise<T>;
@@ -102,7 +102,7 @@ export class WorkerPool {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`go/pkg/patterns/concurrency/worker_pool.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/concurrency/worker_pool.go)
+> Source: [`examples/go/pkg/patterns/concurrency/worker_pool.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/concurrency/worker_pool.go)
 
 ```go
 package concurrency
@@ -144,7 +144,7 @@ func (wp *WorkerPool) Process(jobs []Job, processFn func(Job) Result) []Result {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`python/src/design_patterns/patterns/concurrency/worker_pool.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/concurrency/worker_pool.py)
+> Source: [`examples/python/src/design_patterns/patterns/concurrency/worker_pool.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/concurrency/worker_pool.py)
 
 ```python
 import asyncio
@@ -174,7 +174,7 @@ class WorkerPool:
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`rust/src/patterns/concurrency/worker_pool.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/concurrency/worker_pool.rs)
+> Source: [`examples/rust/src/patterns/concurrency/worker_pool.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/concurrency/worker_pool.rs)
 
 ```rust
 use std::sync::{mpsc, Arc, Mutex};

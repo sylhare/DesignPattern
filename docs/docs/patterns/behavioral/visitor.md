@@ -212,7 +212,6 @@ pub fn calculate_area(shape: &Shape) -> f64 {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/visitor/VisitorDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/visitor/VisitorDemo.java)
 
 ```java
 public interface ShapeVisitor {

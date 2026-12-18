@@ -5,12 +5,12 @@ This guide maps architectural and design problems to appropriate patterns across
 ### Repository Cross-References
 - **Documentation**: `docs/docs/patterns/` (`creational/`, `structural/`, `behavioral/`, `concurrency/`), `docs/docs/architectures/`, `docs/docs/idiomatic/`, `docs/docs/principles/solid.md`, `docs/docs/synergies/order-fulfillment-engine.md`
 - **Language Implementations**:
-  - **Go**: `go/pkg/patterns/`, `go/pkg/architectures/`, `go/pkg/synergies/`
-  - **TypeScript / React**: `typescript/src/patterns/`, `typescript/src/architectures/`, `typescript/src/synergies/`
-  - **Python**: `python/src/design_patterns/patterns/`, `python/src/design_patterns/architectures/`, `python/src/design_patterns/synergies/`
-  - **Java**: `java/src/main/java/com/designpattern/patterns/`, `java/src/main/java/com/designpattern/architectures/`, `java/src/main/java/com/designpattern/synergies/`
-  - **Kotlin**: `kotlin/src/main/kotlin/com/designpattern/patterns/`, `kotlin/src/main/kotlin/com/designpattern/synergies/`
-  - **Rust**: `rust/src/patterns/`, `rust/src/synergies/`
+  - **Go**: `examples/go/pkg/patterns/`, `examples/go/pkg/architectures/`, `examples/go/pkg/synergies/`
+  - **TypeScript / React**: `examples/typescript/src/patterns/`, `examples/typescript/src/architectures/`, `examples/typescript/src/synergies/`
+  - **Python**: `examples/python/src/design_patterns/patterns/`, `examples/python/src/design_patterns/architectures/`, `examples/python/src/design_patterns/synergies/`
+  - **Java**: `examples/java/src/main/java/com/designpattern/patterns/`, `examples/java/src/main/java/com/designpattern/architectures/`, `examples/java/src/main/java/com/designpattern/synergies/`
+  - **Kotlin**: `examples/kotlin/src/main/kotlin/com/designpattern/patterns/`, `examples/kotlin/src/main/kotlin/com/designpattern/synergies/`
+  - **Rust**: `examples/rust/src/patterns/`, `examples/rust/src/synergies/`
 
 ---
 
@@ -340,7 +340,7 @@ System-level architectural patterns organize boundaries, dependencies, and respo
 
 ## 6. React Idiomatic Patterns (UI Component Composition)
 
-React models UI as declarative functions of state. Prefer these idiomatic patterns over GoF class hierarchies, Higher-Order Components (HOCs), or prop drilling. See `docs/docs/idiomatic/react.md` and `typescript/src/patterns/idiomatic/`.
+React models UI as declarative functions of state. Prefer these idiomatic patterns over GoF class hierarchies, Higher-Order Components (HOCs), or prop drilling. See `docs/docs/idiomatic/react.md` and `examples/typescript/src/patterns/idiomatic/`.
 
 ### 6.1 Compound Components
 - **Problem Signature**: Multi-part UI controls (Tabs, Accordions, Dialogs, Select menus) share coordinated state, causing fragile prop drilling or rigid configuration objects.

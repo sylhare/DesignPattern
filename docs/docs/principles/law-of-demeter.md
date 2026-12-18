@@ -236,9 +236,9 @@ Does a builder pattern (`builder.withName("A").withAge(30).build()`) or stream p
 
 **No.** The Law of Demeter governs *structural coupling between different domain concepts*.
 - Returning `this` in a fluent builder does not expose foreign collaborator boundaries. See the runnable [Builder](../patterns/creational/builder.md) and [Facade](../patterns/structural/facade.md) examples in the repository:
-  - TypeScript: [`facade.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/facade.ts), [`builder.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/builder.ts)
-  - Go: [`facade.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/facade.go), [`builder.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/builder.go)
-  - Python: [`aggregate.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/aggregate.py) (Aggregate Root encapsulating `OrderLine` access)
+  - TypeScript: [`facade.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/facade.ts), [`builder.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/builder.ts)
+  - Go: [`facade.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/facade.go), [`builder.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/builder.go)
+  - Python: [`aggregate.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/aggregate.py) (Aggregate Root encapsulating `OrderLine` access)
 - Stream transformations return new data structures of the same abstraction pipeline rather than navigating deep object hierarchies.
 
 ---

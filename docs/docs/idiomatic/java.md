@@ -20,7 +20,7 @@ In Java 21, **Sealed Interfaces**, **Records**, and **Pattern Matching for `swit
 
 ### Implementation
 
-> Source: [`java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java)
+> Source: [`examples/java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java)
 
 ```java
 public sealed interface PaymentMethod permits CreditCard, BankTransfer, Crypto, Cash {}
@@ -73,7 +73,7 @@ In traditional Java, a `java.lang.Thread` mapped 1:1 to an operating system (OS)
 
 ### Implementation
 
-> Source: [`java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java)
+> Source: [`examples/java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java)
 
 ```java
 public record DashboardData(String userProfile, List<String> orders, int loyaltyPoints) {}

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/sylhare/DesignPattern/go/pkg/patterns/structural"
+	"pattern/pkg/patterns/structural"
 )
 
 func TestAdapterPattern(t *testing.T) {

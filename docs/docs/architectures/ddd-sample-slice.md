@@ -258,11 +258,11 @@ class OrderRepository(ABC):
 
 ### Source & Test Files on GitHub
 
-- Value Objects: [`value_objects.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/value_objects.py)
-- Aggregate Root: [`aggregate.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/aggregate.py)
-- Domain Events: [`events.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/events.py)
-- Repository: [`repository.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/architectures/ddd_slice/repository.py)
-- Tests: [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/python/tests/test_architectures.py)
+- Value Objects: [`value_objects.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/value_objects.py)
+- Aggregate Root: [`aggregate.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/aggregate.py)
+- Domain Events: [`events.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/events.py)
+- Repository: [`repository.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/architectures/ddd_slice/repository.py)
+- Tests: [`test_architectures.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_architectures.py)
 
 ---
 

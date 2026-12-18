@@ -20,7 +20,7 @@ The **Compound Components Pattern** establishes an implicit contract between a p
 
 ### Implementation
 
-> Source: [`typescript/src/patterns/idiomatic/compound-components.tsx`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/idiomatic/compound-components.tsx)
+> Source: [`examples/typescript/src/patterns/idiomatic/compound-components.tsx`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/idiomatic/compound-components.tsx)
 
 ```tsx
 interface TabsContextValue {
@@ -95,7 +95,7 @@ A **Custom Hook** is a JavaScript function whose name starts with `use` and that
 
 ### Implementation
 
-> Source: [`typescript/src/patterns/idiomatic/use-counter.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/idiomatic/use-counter.ts)
+> Source: [`examples/typescript/src/patterns/idiomatic/use-counter.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/idiomatic/use-counter.ts)
 
 ```typescript
 import { useState, useCallback } from 'react';

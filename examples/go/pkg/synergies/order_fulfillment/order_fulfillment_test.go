@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	orderfulfillment "github.com/sylhare/DesignPattern/go/pkg/synergies/order_fulfillment"
+	orderfulfillment "pattern/pkg/synergies/order_fulfillment"
 )
 
 func TestOrderFulfillmentSynergy(t *testing.T) {

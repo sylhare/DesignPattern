@@ -202,10 +202,6 @@ class Circle(renderer: Renderer, private val radius: Double) : Shape(renderer) {
 </TabItem>
 </Tabs>
 
-### Full Runnable Code
-
-- **Java**: [`CircleAPI.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/bridge/CircleAPI.java), [`Ball.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/bridge/Ball.java), [`Bubble.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/bridge/Bubble.java), [`BridgeDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/bridge/BridgeDemo.java)
-
 ---
 
 ## Further Reading & References

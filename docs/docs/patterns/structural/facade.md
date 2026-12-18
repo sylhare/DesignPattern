@@ -190,12 +190,12 @@ class MediaConverterFacade(
 
 ### Full Runnable Code
 
-- **TypeScript**: [`typescript/src/patterns/structural/facade.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/structural/facade.ts)
-- **Go**: [`go/pkg/patterns/structural/facade.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/structural/facade.go)
-- **Python**: [`python/src/design_patterns/patterns/structural/facade.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/structural/facade.py)
-- **Rust**: [`rust/src/patterns/structural/facade.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/structural/facade.rs)
-- **Java**: [`DrawMaker.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/facade/DrawMaker.java), [`OrderFulfillmentFacade.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.java)
-- **Kotlin**: [`OrderFulfillmentFacade.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.kt)
+- **TypeScript**: [`examples/typescript/src/patterns/structural/facade.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/structural/facade.ts)
+- **Go**: [`examples/go/pkg/patterns/structural/facade.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/structural/facade.go)
+- **Python**: [`examples/python/src/design_patterns/patterns/structural/facade.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/structural/facade.py)
+- **Rust**: [`examples/rust/src/patterns/structural/facade.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/structural/facade.rs)
+- **Java**: [`OrderFulfillmentFacade.java`](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.java)
+- **Kotlin**: [`OrderFulfillmentFacade.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.kt)
 
 ---
 

@@ -20,7 +20,7 @@ The **Decorator Pattern** in Python wraps functions or methods using `@decorator
 
 ### Implementation
 
-> Source: [`python/src/design_patterns/patterns/idiomatic/decorators.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/idiomatic/decorators.py)
+> Source: [`examples/python/src/design_patterns/patterns/idiomatic/decorators.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/decorators.py)
 
 ```python
 import functools, time
@@ -75,7 +75,7 @@ The `@contextlib.contextmanager` decorator converts a simple generator function 
 
 ### Implementation
 
-> Source: [`python/src/design_patterns/patterns/idiomatic/context_managers.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/idiomatic/context_managers.py)
+> Source: [`examples/python/src/design_patterns/patterns/idiomatic/context_managers.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/context_managers.py)
 
 ```python
 from contextlib import contextmanager
@@ -131,7 +131,7 @@ In classic Python, duck typing ("if it walks like a duck, it's a duck") allowed 
 
 ### Implementation
 
-> Source: [`python/src/design_patterns/patterns/idiomatic/protocols.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/idiomatic/protocols.py)
+> Source: [`examples/python/src/design_patterns/patterns/idiomatic/protocols.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/idiomatic/protocols.py)
 
 ```python
 from typing import Any, Protocol, runtime_checkable

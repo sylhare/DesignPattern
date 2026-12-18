@@ -20,7 +20,7 @@ Kotlin introduces the `by` keyword to support first-class **Class Delegation** a
 
 ### Class Delegation Implementation
 
-> Source: [`kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt)
+> Source: [`examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt)
 
 ```kotlin
 interface DocumentService {
@@ -88,7 +88,7 @@ Kotlin's **Type-Safe Builders** combine **function literals with receiver** (`T.
 
 ### Implementation
 
-> Source: [`kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt)
+> Source: [`examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt`](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt)
 
 ```kotlin
 @DslMarker

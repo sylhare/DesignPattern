@@ -78,7 +78,7 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
-> Source: [`typescript/src/patterns/behavioral/observer.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/observer.ts)
+> Source: [`examples/typescript/src/patterns/behavioral/observer.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/behavioral/observer.ts)
 
 ```typescript
 export interface Observer<T> {
@@ -107,7 +107,7 @@ export class Observable<T> {
 </TabItem>
 <TabItem value="go" label="Go">
 
-> Source: [`go/pkg/patterns/behavioral/observer.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/observer.go)
+> Source: [`examples/go/pkg/patterns/behavioral/observer.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/behavioral/observer.go)
 
 ```go
 package patterns
@@ -146,7 +146,7 @@ func (o *Observable) Notify(data string) {
 </TabItem>
 <TabItem value="python" label="Python">
 
-> Source: [`python/src/design_patterns/patterns/behavioral/observer.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/observer.py)
+> Source: [`examples/python/src/design_patterns/patterns/behavioral/observer.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/behavioral/observer.py)
 
 ```python
 from abc import ABC, abstractmethod
@@ -176,7 +176,7 @@ class Observable(Generic[T]):
 </TabItem>
 <TabItem value="rust" label="Rust">
 
-> Source: [`rust/src/patterns/behavioral/observer.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/behavioral/observer.rs)
+> Source: [`examples/rust/src/patterns/behavioral/observer.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/behavioral/observer.rs)
 
 ```rust
 use std::sync::{Arc, Mutex};
@@ -210,7 +210,6 @@ impl Observable {
 </TabItem>
 <TabItem value="java" label="Java">
 
-> Classic Java demo: [`Pattern/src/pattern/behavioral/observer/ObserverDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/observer/ObserverDemo.java)
 
 ```java
 import java.util.List;

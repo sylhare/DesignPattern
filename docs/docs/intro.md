@@ -34,7 +34,7 @@ graph LR
     Observer --> Audit[Audit Logger]
 ```
 
-See the full 7-pattern composition in the [Order Fulfillment Engine](./synergies/order-fulfillment-engine.md) guide, backed by runnable implementations in [TypeScript](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/synergies/order_fulfillment/order-fulfillment-facade.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/synergies/order_fulfillment/facade.go), [Python](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/synergies/order_fulfillment/facade.py), [Rust](https://github.com/sylhare/DesignPattern/blob/master/rust/src/synergies/order_fulfillment/facade.rs), [Java](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.java), and [Kotlin](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.kt).
+See the full 7-pattern composition in the [Order Fulfillment Engine](./synergies/order-fulfillment-engine.md) guide, backed by runnable implementations in [TypeScript](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/synergies/order_fulfillment/order-fulfillment-facade.ts), [Go](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/synergies/order_fulfillment/facade.go), [Python](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/synergies/order_fulfillment/facade.py), [Rust](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/synergies/order_fulfillment/facade.rs), [Java](https://github.com/sylhare/DesignPattern/blob/master/examples/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.java), and [Kotlin](https://github.com/sylhare/DesignPattern/blob/master/examples/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderFulfillmentFacade.kt).
 
 ---
 
@@ -42,10 +42,10 @@ See the full 7-pattern composition in the [Order Fulfillment Engine](./synergies
 
 Every pattern page compares idiomatic implementations side by side using synchronized language tabs. For a classic starting example comparing thread-safe initialization across TypeScript, Go, Python, Rust, Java, and Kotlin, see the **[Singleton Pattern](./patterns/creational/singleton.md)** guide and its repository sources:
 
-- TypeScript: [`singleton.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/creational/singleton.ts)
-- Go: [`singleton.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/singleton.go) ([tests](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/creational/creational_test.go))
-- Python: [`singleton.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/creational/singleton.py) ([tests](https://github.com/sylhare/DesignPattern/blob/master/python/tests/test_patterns.py))
-- Rust: [`singleton.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/creational/singleton.rs)
+- TypeScript: [`singleton.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/creational/singleton.ts)
+- Go: [`singleton.go`](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/singleton.go) ([tests](https://github.com/sylhare/DesignPattern/blob/master/examples/go/pkg/patterns/creational/creational_test.go))
+- Python: [`singleton.py`](https://github.com/sylhare/DesignPattern/blob/master/examples/python/src/design_patterns/patterns/creational/singleton.py) ([tests](https://github.com/sylhare/DesignPattern/blob/master/examples/python/tests/test_patterns.py))
+- Rust: [`singleton.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/creational/singleton.rs)
 
 ---
 

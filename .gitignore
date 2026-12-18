@@ -45,13 +45,13 @@ $RECYCLE.BIN/
 # Java / Kotlin / Gradle
 # ==========================================
 .gradle/
-*/.gradle/
+**/.gradle/
 build/
-*/build/
+**/build/
 out/
-*/out/
+**/out/
 bin/
-*/bin/
+**/bin/
 *.class
 *.jar
 *.war
@@ -63,16 +63,19 @@ replay_pid*
 # Python (uv / pytest / mypy / ruff)
 # ==========================================
 __pycache__/
-*/__pycache__/
-*/**/__pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 .venv/
+**/.venv/
 venv/
 env/
 .pytest_cache/
+**/.pytest_cache/
 .mypy_cache/
+**/.mypy_cache/
 .ruff_cache/
+**/.ruff_cache/
 *.egg-info/
 .coverage
 .coverage.*
@@ -84,24 +87,24 @@ htmlcov/
 # Node.js / TypeScript / React / Docusaurus
 # ==========================================
 node_modules/
-*/node_modules/
+**/node_modules/
 dist/
-*/dist/
+**/dist/
 .docusaurus/
-*/.docusaurus/
+**/.docusaurus/
 .wireit/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 coverage/
-*/coverage/
+**/coverage/
 
 # ==========================================
 # Rust / Cargo
 # ==========================================
 target/
-*/target/
+**/target/
 **/*.rs.bk
 
 # ==========================================

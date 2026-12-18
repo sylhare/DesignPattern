@@ -20,7 +20,7 @@ A **Discriminated Union** (tagged union) models mutually exclusive variants usin
 
 ### Implementation
 
-> Source: [`typescript/src/patterns/idiomatic/discriminated-unions.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/idiomatic/discriminated-unions.ts)
+> Source: [`examples/typescript/src/patterns/idiomatic/discriminated-unions.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/idiomatic/discriminated-unions.ts)
 
 ```typescript
 export type PaymentState =
@@ -79,7 +79,7 @@ cancelOrder(userId, orderId); // Compiles without error! High-risk bug.
 
 ### Implementation
 
-> Source: [`typescript/src/patterns/idiomatic/branded-types.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/idiomatic/branded-types.ts)
+> Source: [`examples/typescript/src/patterns/idiomatic/branded-types.ts`](https://github.com/sylhare/DesignPattern/blob/master/examples/typescript/src/patterns/idiomatic/branded-types.ts)
 
 ```typescript
 declare const __brand: unique symbol;

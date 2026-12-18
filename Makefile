@@ -7,47 +7,47 @@ all: test
 test: test-ts test-go test-python test-rust test-java test-kotlin
 
 test-ts:
-	npm --prefix typescript test
+	npm --prefix examples/typescript test
 
 test-go:
-	go -C go test -race ./...
+	go -C examples/go test -race ./...
 
 test-python:
-	uv run --directory python --frozen pytest
+	uv run --directory examples/python --frozen pytest
 
 test-rust:
-	cargo test --manifest-path rust/Cargo.toml
+	cargo test --manifest-path examples/rust/Cargo.toml
 
 test-java:
-	./java/gradlew -p java test
+	./examples/java/gradlew -p examples/java test
 
 test-kotlin:
-	./kotlin/gradlew -p kotlin test
+	./examples/kotlin/gradlew -p examples/kotlin test
 
 lint:
-	npm --prefix typescript run typecheck
-	uvx ruff check python
-	test -z "$$(gofmt -l go/)"
-	go -C go vet ./...
-	cargo fmt --manifest-path rust/Cargo.toml --check
-	cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+	npm --prefix examples/typescript run typecheck
+	uvx ruff check examples/python
+	test -z "$$(gofmt -l examples/go/)"
+	go -C examples/go vet ./...
+	cargo fmt --manifest-path examples/rust/Cargo.toml --check
+	cargo clippy --manifest-path examples/rust/Cargo.toml --all-targets -- -D warnings
 	npm --prefix docs run typecheck
 
 build:
-	npm --prefix typescript run build
-	go -C go build ./...
-	cargo build --manifest-path rust/Cargo.toml
-	./java/gradlew -p java classes
-	./kotlin/gradlew -p kotlin classes
+	npm --prefix examples/typescript run build
+	go -C examples/go build ./...
+	cargo build --manifest-path examples/rust/Cargo.toml
+	./examples/java/gradlew -p examples/java classes
+	./examples/kotlin/gradlew -p examples/kotlin classes
 
 docs:
 	npm --prefix docs run typecheck
 	npm --prefix docs run build
 
 clean:
-	rm -rf typescript/node_modules typescript/dist
-	rm -rf python/.venv python/.pytest_cache python/.ruff_cache python/.mypy_cache
-	rm -rf rust/target
-	rm -rf java/build java/.gradle
-	rm -rf kotlin/build kotlin/.gradle
+	rm -rf examples/typescript/node_modules examples/typescript/dist
+	rm -rf examples/python/.venv examples/python/.pytest_cache examples/python/.ruff_cache examples/python/.mypy_cache
+	rm -rf examples/rust/target
+	rm -rf examples/java/build examples/java/.gradle
+	rm -rf examples/kotlin/build examples/kotlin/.gradle
 	rm -rf docs/build

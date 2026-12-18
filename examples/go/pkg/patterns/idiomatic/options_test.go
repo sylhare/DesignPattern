@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sylhare/DesignPattern/go/pkg/patterns/idiomatic"
+	"pattern/pkg/patterns/idiomatic"
 )
 
 func TestFunctionalOptions_Defaults(t *testing.T) {

@@ -183,10 +183,6 @@ object TreeFactory {
 </TabItem>
 </Tabs>
 
-### Full Runnable Code
-
-- **Java**: [`FlyweightDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/structural/flyweight/FlyweightDemo.java)
-
 ---
 
 ## Further Reading & References

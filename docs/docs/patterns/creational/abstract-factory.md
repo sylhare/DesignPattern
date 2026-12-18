@@ -227,10 +227,6 @@ class DarkThemeFactory : GUIFactory {
 </TabItem>
 </Tabs>
 
-### Full Runnable Code
-
-- **Java**: [`AbstractFactory.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/AbstractFactory.java), [`FactoryProducer.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/FactoryProducer.java), [`AbstractFactoryDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/creational/factory/AbstractFactoryDemo.java)
-
 ---
 
 ## Further Reading & References

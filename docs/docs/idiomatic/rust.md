@@ -20,7 +20,7 @@ The **Typestate Pattern** leverages Rust's type system and move semantics to enc
 
 ### Implementation
 
-> Source: [`rust/src/patterns/idiomatic/typestate.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/idiomatic/typestate.rs)
+> Source: [`examples/rust/src/patterns/idiomatic/typestate.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/typestate.rs)
 
 ```rust
 use std::marker::PhantomData;
@@ -94,7 +94,7 @@ In Rust, **Resource Acquisition Is Initialization (RAII)** is guaranteed by the 
 
 ### Implementation
 
-> Source: [`rust/src/patterns/idiomatic/raii_guard.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/idiomatic/raii_guard.rs)
+> Source: [`examples/rust/src/patterns/idiomatic/raii_guard.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/raii_guard.rs)
 
 ```rust
 pub struct TransactionGuard<'a> {
@@ -149,7 +149,7 @@ The **Newtype Pattern** wraps an existing type in a single-field tuple struct (`
 
 ### Implementation
 
-> Source: [`rust/src/patterns/idiomatic/newtype.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/idiomatic/newtype.rs)
+> Source: [`examples/rust/src/patterns/idiomatic/newtype.rs`](https://github.com/sylhare/DesignPattern/blob/master/examples/rust/src/patterns/idiomatic/newtype.rs)
 
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
