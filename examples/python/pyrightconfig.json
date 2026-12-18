@@ -1,0 +1,14 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "src"
+    },
+    {
+      "root": "tests",
+      "extraPaths": ["src"]
+    }
+  ],
+  "extraPaths": ["src"],
+  "venvPath": ".",
+  "venv": ".venv"
+}

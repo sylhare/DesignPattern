@@ -1,0 +1,1 @@
+"""Synergy pattern composite implementations."""
