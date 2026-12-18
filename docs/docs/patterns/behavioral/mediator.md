@@ -16,7 +16,11 @@ The **Mediator Pattern** is a behavioral design pattern that reduces chaotic dep
 
 ## Problem Solved & Intent
 
-In rich GUI dialogue boxes, microservice coordinators, or chat systems, individual components (text fields, checkboxes, buttons) often need to react to one another's state. When every component holds references to all other components, a complex "many-to-many" spaghetti network forms. Modifying or reusing a single component becomes virtually impossible.
+### Real-World Analogy
+
+Think of an airport air traffic control tower. Pilots do not radio every other plane in the sky to negotiate who lands first; instead, every pilot talks solely to the tower, which coordinates takeoffs and landings safely.
+
+In rich GUI dialogue boxes, microservice coordinators, or chat systems, individual components (text fields, checkboxes, buttons) often need to react to one another's state. When every component holds references to all other components, a complex "many-to-many" spaghetti network forms. Modifying or reusing a single component becomes very difficult.
 
 The Mediator pattern solves this by:
 - Replacing `M:N` tangled relationships with `1:N` relationships centered around a mediator.
@@ -191,6 +195,8 @@ impl ChatRoom {
 </TabItem>
 <TabItem value="java" label="Java">
 
+> Classic Java demo: [`Pattern/src/pattern/behavioral/mediator/MediatorDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/mediator/MediatorDemo.java)
+
 ```java
 import java.util.ArrayList;
 import java.util.List;
@@ -226,3 +232,10 @@ class ChatRoom {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [Mediator](https://refactoring.guru/design-patterns/mediator).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Mediator, p. 273).

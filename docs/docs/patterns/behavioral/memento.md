@@ -16,6 +16,10 @@ The **Memento Pattern** is a behavioral design pattern that lets you save and re
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a quick-save slot in a video game. Before entering a boss room, the game packs your health, inventory, and position into an opaque save file; if you lose, the game reloads that save file without ever letting the save-slot menu edit your stats directly.
+
 When creating features like undo/redo, revision history, or checkpointing, an external caretaker needs to save an object's internal state. If the object exposes its private fields to the caretaker via public getters and setters, encapsulation is destroyed.
 
 The Memento pattern solves this by:
@@ -174,6 +178,8 @@ impl Editor {
 </TabItem>
 <TabItem value="java" label="Java">
 
+> Classic Java demo: [`Pattern/src/pattern/behavioral/memento/MementoDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/memento/MementoDemo.java)
+
 ```java
 public class Editor {
     private String content = "";
@@ -204,3 +210,10 @@ class Editor {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [Memento](https://refactoring.guru/design-patterns/memento).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Memento, p. 283).

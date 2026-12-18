@@ -16,6 +16,10 @@ The **Visitor Pattern** is a behavioral design pattern that allows adding new op
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a building inspector visiting a neighborhood of homes, schools, and factories. Rather than training each building's owner to run fire-safety, plumbing, and electrical audits, specialized inspectors visit each building and apply the rules tailored to that building type.
+
 Consider a document object model or AST with diverse nodes (e.g., `Paragraph`, `Table`, `Image`). If you need to add export functions (e.g. Export to HTML, Export to Markdown, Export to PDF), modifying every node class to add export methods pollutes the core data models with presentation and export logic.
 
 The Visitor pattern solves this by:
@@ -130,33 +134,18 @@ type ShapeVisitor interface {
 	VisitRectangle(r *Rectangle) string
 }
 
-type Shape interface {
-	Accept(v ShapeVisitor) string
-}
+type Shape interface{ Accept(v ShapeVisitor) string }
 
-type Circle struct {
-	Radius float64
-}
+type Circle struct{ Radius float64 }
+func (c *Circle) Accept(v ShapeVisitor) string { return v.VisitCircle(c) }
 
-func (c *Circle) Accept(v ShapeVisitor) string {
-	return v.VisitCircle(c)
-}
-
-type Rectangle struct {
-	Width  float64
-	Height float64
-}
-
-func (r *Rectangle) Accept(v ShapeVisitor) string {
-	return v.VisitRectangle(r)
-}
+type Rectangle struct{ Width, Height float64 }
+func (r *Rectangle) Accept(v ShapeVisitor) string { return v.VisitRectangle(r) }
 
 type AreaVisitor struct{}
-
 func (a *AreaVisitor) VisitCircle(c *Circle) string {
 	return fmt.Sprintf("Circle Area: %.2f", 3.14159*c.Radius*c.Radius)
 }
-
 func (a *AreaVisitor) VisitRectangle(r *Rectangle) string {
 	return fmt.Sprintf("Rectangle Area: %.2f", r.Width*r.Height)
 }
@@ -223,6 +212,8 @@ pub fn calculate_area(shape: &Shape) -> f64 {
 </TabItem>
 <TabItem value="java" label="Java">
 
+> Classic Java demo: [`Pattern/src/pattern/behavioral/visitor/VisitorDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/visitor/VisitorDemo.java)
+
 ```java
 public interface ShapeVisitor {
     String visit(Circle circle);
@@ -263,3 +254,10 @@ fun calculateArea(shape: Shape): Double = when (shape) {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [Visitor](https://refactoring.guru/design-patterns/visitor).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Visitor, p. 331).

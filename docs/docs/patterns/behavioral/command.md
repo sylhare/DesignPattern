@@ -16,6 +16,10 @@ The **Command Pattern** is a behavioral design pattern that turns a request into
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a diner writing down a meal order on a paper slip. The waiter hands that slip to the kitchen without knowing how to cook, the kitchen can queue slips in order, and if a diner cancels a dish, the slip can be pulled off the rail before it is plated.
+
 Directly binding UI buttons, CLI commands, or HTTP endpoints to receiver logic tightly couples the triggering mechanisms to business logic. Furthermore, operations that require audit logs, transactional rollback (`undo`/`redo`), or deferred asynchronous queueing cannot be easily implemented if actions are merely method calls.
 
 The Command pattern solves this by:
@@ -80,6 +84,8 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
+> Source: [`typescript/src/patterns/behavioral/command.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/command.ts)
+
 ```typescript
 export interface Command {
   execute(): void;
@@ -114,6 +120,8 @@ export class CommandHistory {
 </TabItem>
 <TabItem value="go" label="Go">
 
+> Source: [`go/pkg/patterns/behavioral/command.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/command.go)
+
 ```go
 package patterns
 
@@ -145,6 +153,8 @@ func (c *AppendTextCommand) Undo()    { c.doc.DeleteEnd(len(c.text)) }
 </TabItem>
 <TabItem value="python" label="Python">
 
+> Source: [`python/src/design_patterns/patterns/behavioral/command.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/command.py)
+
 ```python
 from abc import ABC, abstractmethod
 from typing import List
@@ -170,6 +180,8 @@ class AppendTextCommand(Command):
 
 </TabItem>
 <TabItem value="rust" label="Rust">
+
+> Source: [`rust/src/patterns/behavioral/command.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/behavioral/command.rs)
 
 ```rust
 pub struct TextDocument {
@@ -198,6 +210,8 @@ impl Command for AppendTextCommand {
 
 </TabItem>
 <TabItem value="java" label="Java">
+
+> Classic Java demo: [`Pattern/src/pattern/behavioral/command/CommandDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/command/CommandDemo.java)
 
 ```java
 public interface Command {
@@ -247,3 +261,10 @@ class AppendCommand(
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [Command](https://refactoring.guru/design-patterns/command).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Command, p. 233).

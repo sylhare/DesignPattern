@@ -16,6 +16,10 @@ The **Chain of Responsibility Pattern** is a behavioral design pattern that lets
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of calling customer support. An automated menu handles simple balance checks, a tier-1 agent handles routine refunds, and an escalation specialist handles complex billing disputes. Each station either resolves your request on the spot or forwards it to the next level in line.
+
 Monolithic request-processing pipelines (such as HTTP middleware, authentication checks, authorization verification, data validation, and rate limiting) often devolve into deeply nested `if-else` blocks inside a single controller or handler. Adding, removing, or reordering checks requires modifying fragile monolithic methods.
 
 The Chain of Responsibility solves this by:
@@ -81,6 +85,8 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
+> Source: [`typescript/src/patterns/behavioral/chain-of-responsibility.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/chain-of-responsibility.ts)
+
 ```typescript
 export interface HttpRequestContext {
   token?: string;
@@ -118,6 +124,8 @@ export class AuthenticationHandler extends BaseRequestHandler {
 </TabItem>
 <TabItem value="go" label="Go">
 
+> Source: [`go/pkg/patterns/behavioral/chain_of_responsibility.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/chain_of_responsibility.go)
+
 ```go
 package patterns
 
@@ -132,9 +140,7 @@ type RequestHandler interface {
 	Handle(req *HTTPRequestContext) string
 }
 
-type BaseRequestHandler struct {
-	next RequestHandler
-}
+type BaseRequestHandler struct{ next RequestHandler }
 
 func (b *BaseRequestHandler) SetNext(h RequestHandler) RequestHandler {
 	b.next = h
@@ -142,26 +148,22 @@ func (b *BaseRequestHandler) SetNext(h RequestHandler) RequestHandler {
 }
 
 func (b *BaseRequestHandler) Handle(req *HTTPRequestContext) string {
-	if b.next != nil {
-		return b.next.Handle(req)
-	}
+	if b.next != nil { return b.next.Handle(req) }
 	return "OK: Request processed successfully"
 }
 
-type AuthenticationHandler struct {
-	BaseRequestHandler
-}
+type AuthenticationHandler struct{ BaseRequestHandler }
 
 func (a *AuthenticationHandler) Handle(req *HTTPRequestContext) string {
-	if req.Token != "valid-token" {
-		return "FAIL: Unauthorized"
-	}
+	if req.Token != "valid-token" { return "FAIL: Unauthorized" }
 	return a.BaseRequestHandler.Handle(req)
 }
 ```
 
 </TabItem>
 <TabItem value="python" label="Python">
+
+> Source: [`python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/chain_of_responsibility.py)
 
 ```python
 from abc import ABC, abstractmethod
@@ -232,6 +234,8 @@ impl RequestHandler for AuthHandler {
 </TabItem>
 <TabItem value="java" label="Java">
 
+> Classic Java demo: [`Pattern/src/pattern/behavioral/chain/ChainDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/chain/ChainDemo.java)
+
 ```java
 public abstract class RequestHandler {
     private RequestHandler next;
@@ -285,3 +289,10 @@ class AuthHandler : RequestHandler() {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Chain of Responsibility, p. 223).

@@ -16,6 +16,10 @@ The **Active Object Pattern** decouples method execution from method invocation 
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a busy restaurant kitchen. Diners do not walk into the kitchen to cook their own meals or fight over the stove; instead, a server writes each order on a ticket, places it on the kitchen rail, and hands the diner a buzzer. The chef works through tickets one by one at the stove and triggers the buzzer when the dish is ready.
+
 When multiple threads concurrently call methods on a shared mutable object, coarse-grained mutex locking causes thread contention, priority inversion, and deadlocks. Furthermore, clients calling long-running tasks synchronously freeze until the method returns.
 
 The Active Object pattern solves this by:
@@ -260,3 +264,11 @@ class ActiveObject(scope: CoroutineScope) {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **POSA2**: Douglas C. Schmidt et al., *Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects* (Active Object).
+- **Original Paper**: R. Greg Lavender & Douglas C. Schmidt, [*Active Object: An Object Behavioral Pattern for Concurrent Programming*](https://www.dre.vanderbilt.edu/~schmidt/PDF/Act-Obj.pdf).
+- **Go Concurrency**: [Share Memory By Communicating — The Go Blog](https://go.dev/blog/codelab-share).

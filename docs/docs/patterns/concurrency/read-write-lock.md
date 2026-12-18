@@ -16,6 +16,10 @@ The **Read-Write Lock Pattern** (also known as *Shared-Exclusive Lock*) optimize
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a departure board at a train station. Hundreds of passengers can read the board at the same time without getting in each other's way, because reading does not alter it. When a station clerk needs to update a schedule, however, updates are applied exclusively so no passenger reads a half-written departure time.
+
 Standard mutual exclusion locks (`Mutex`) allow only one thread at a time into a critical section. In read-heavy scenarios (e.g. in-memory caches, configuration registries, catalog lookups), multiple readers accessing shared state concurrently do not cause data races because read operations do not mutate state. Forcing readers to serialize through a single mutex drastically degrades throughput.
 
 The Read-Write Lock pattern solves this by:
@@ -74,10 +78,7 @@ export class AsyncReadWriteLock {
 
   releaseRead(): void {
     this.readers--;
-    if (this.readers === 0 && this.waitingWriters.length > 0) {
-      const nextWriter = this.waitingWriters.shift();
-      if (nextWriter) nextWriter();
-    }
+    if (this.readers === 0) this.waitingWriters.shift()?.();
   }
 
   async acquireWrite(): Promise<void> {
@@ -90,13 +91,9 @@ export class AsyncReadWriteLock {
   releaseWrite(): void {
     this.writer = false;
     if (this.waitingWriters.length > 0) {
-      const nextWriter = this.waitingWriters.shift();
-      if (nextWriter) nextWriter();
+      this.waitingWriters.shift()?.();
     } else {
-      while (this.waitingReaders.length > 0) {
-        const nextReader = this.waitingReaders.shift();
-        if (nextReader) nextReader();
-      }
+      while (this.waitingReaders.length > 0) this.waitingReaders.shift()?.();
     }
   }
 }
@@ -238,3 +235,12 @@ class SharedCache {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Go Standard Library**: [`sync.RWMutex` — Go Package Docs](https://pkg.go.dev/sync#RWMutex).
+- **Rust Standard Library**: [`std::sync::RwLock` — Rust Docs](https://doc.rust-lang.org/std/sync/struct.RwLock.html).
+- **Java Documentation**: [`ReentrantReadWriteLock` — Java SE API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html).
+- **Java Concurrency**: Brian Goetz et al., *Java Concurrency in Practice* (Chapter 13: Read-Write Locks).

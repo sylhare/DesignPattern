@@ -16,6 +16,10 @@ The **Template Method Pattern** is a behavioral design pattern that defines the 
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a standardized home-building plan. Every house follows the same sequence—pour the foundation, frame the walls, install the roof, and wire the rooms—while individual buyers customize specific steps such as choosing brick or timber walls and tile or metal roofing.
+
 When multiple components execute a similar sequence of steps (e.g. data mining pipelines: `openFile()` -> `extractData()` -> `parseData()` -> `generateReport()` -> `closeFile()`), implementing the entire workflow independently in each subclass causes widespread code duplication. Minor variations between PDF, CSV, and Doc mining would clone the entire orchestration logic.
 
 The Template Method solves this by:
@@ -203,6 +207,8 @@ impl<T: DataMinerOps> DataMiner<T> {
 </TabItem>
 <TabItem value="java" label="Java">
 
+> Classic Java demo: [`Pattern/src/pattern/behavioral/template/TemplateDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/template/TemplateDemo.java)
+
 ```java
 import java.util.List;
 
@@ -244,3 +250,10 @@ abstract class DataMiner {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [Template Method](https://refactoring.guru/design-patterns/template-method).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Template Method, p. 325).

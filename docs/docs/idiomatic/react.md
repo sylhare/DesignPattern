@@ -20,16 +20,9 @@ The **Compound Components Pattern** establishes an implicit contract between a p
 
 ### Implementation
 
-```tsx
-import {
-  createContext,
-  useContext,
-  useState,
-  useCallback,
-  type ReactNode,
-  type HTMLAttributes,
-} from 'react';
+> Source: [`typescript/src/patterns/idiomatic/compound-components.tsx`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/idiomatic/compound-components.tsx)
 
+```tsx
 interface TabsContextValue {
   activeTab: string;
   setActiveTab: (value: string) => void;
@@ -37,85 +30,33 @@ interface TabsContextValue {
 
 const TabsContext = createContext<TabsContextValue | null>(null);
 
-export function useTabsContext(): TabsContextValue {
-  const context = useContext(TabsContext);
-  if (!context) {
-    throw new Error('Tabs compound subcomponents must be used within a <Tabs> provider');
-  }
-  return context;
+function useTabsContext(): TabsContextValue {
+  const ctx = useContext(TabsContext);
+  if (!ctx) throw new Error('Tabs subcomponents must be used within <Tabs>');
+  return ctx;
 }
 
-export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  children: ReactNode;
-}
-
-export function TabsRoot({
-  value,
-  defaultValue = '',
-  onValueChange,
-  children,
-  className,
-  ...rest
-}: TabsProps) {
-  const [internalValue, setInternalValue] = useState(defaultValue);
-  const isControlled = value !== undefined;
-  const activeTab = isControlled ? value : internalValue;
-
-  const setActiveTab = useCallback(
-    (nextTab: string) => {
-      if (!isControlled) {
-        setInternalValue(nextTab);
-      }
-      onValueChange?.(nextTab);
-    },
-    [isControlled, onValueChange]
-  );
-
+function TabsRoot({ defaultValue = '', children }: { defaultValue?: string; children: ReactNode }) {
+  const [activeTab, setActiveTab] = useState(defaultValue);
+  // ... supports controlled `value` and `onValueChange` in source
   return (
     <TabsContext.Provider value={{ activeTab, setActiveTab }}>
-      <div className={className} data-slot="tabs" {...rest}>
-        {children}
-      </div>
+      <div data-slot="tabs">{children}</div>
     </TabsContext.Provider>
   );
 }
 
-export function TabsTrigger({ value, disabled = false, children, ...rest }: { value: string; disabled?: boolean; children: ReactNode }) {
+function TabsTrigger({ value, children }: { value: string; children: ReactNode }) {
   const { activeTab, setActiveTab } = useTabsContext();
-  const isSelected = activeTab === value;
-
-  return (
-    <button
-      role="tab"
-      aria-selected={isSelected}
-      data-state={isSelected ? 'active' : 'inactive'}
-      disabled={disabled}
-      onClick={() => !disabled && setActiveTab(value)}
-      {...rest}
-    >
-      {children}
-    </button>
-  );
+  return <button role="tab" aria-selected={activeTab === value} onClick={() => setActiveTab(value)}>{children}</button>;
 }
 
-export function TabsPanel({ value, children, ...rest }: { value: string; children: ReactNode }) {
+function TabsPanel({ value, children }: { value: string; children: ReactNode }) {
   const { activeTab } = useTabsContext();
-  if (activeTab !== value) return null;
-
-  return (
-    <div role="tabpanel" data-state="active" {...rest}>
-      {children}
-    </div>
-  );
+  return activeTab === value ? <div role="tabpanel">{children}</div> : null;
 }
 
-export const Tabs = Object.assign(TabsRoot, {
-  Trigger: TabsTrigger,
-  Panel: TabsPanel,
-});
+export const Tabs = Object.assign(TabsRoot, { Trigger: TabsTrigger, Panel: TabsPanel });
 ```
 
 ### Declarative Usage
@@ -138,7 +79,7 @@ export const Tabs = Object.assign(TabsRoot, {
 
 #### When to Use
 - Multi-part interactive UI controls with shared state (e.g. Tabs, Accordions, Dialogs, Select menus, Steppers).
-- Design system libraries where consumers require complete flexibility over layout and placement of subcomponents.
+- Design system libraries where consumers need flexibility over layout and placement of subcomponents.
 
 #### When NOT to Use
 - Simple atomic components with no shared state or coordination (adds unnecessary Context indirection).
@@ -154,6 +95,8 @@ A **Custom Hook** is a JavaScript function whose name starts with `use` and that
 
 ### Implementation
 
+> Source: [`typescript/src/patterns/idiomatic/use-counter.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/idiomatic/use-counter.ts)
+
 ```typescript
 import { useState, useCallback } from 'react';
 
@@ -163,34 +106,19 @@ export interface UseCounterOptions {
   step?: number;
 }
 
-export interface UseCounterReturn {
-  count: number;
-  increment: () => void;
-  decrement: () => void;
-  reset: () => void;
-  set: (value: number | ((prev: number) => number)) => void;
-}
-
-export function useCounter(
-  initialValue: number = 0,
-  options: UseCounterOptions = {}
-): UseCounterReturn {
+export function useCounter(initialValue = 0, options: UseCounterOptions = {}) {
   const { min, max, step = 1 } = options;
+  const clamp = (v: number) =>
+    Math.min(max ?? Infinity, Math.max(min ?? -Infinity, v));
 
-  const clamp = (val: number) => {
-    let res = val;
-    if (min !== undefined && res < min) res = min;
-    if (max !== undefined && res > max) res = max;
-    return res;
-  };
-
-  const [count, setCount] = useState<number>(() => clamp(initialValue));
+  const [count, setCount] = useState(() => clamp(initialValue));
 
   const increment = useCallback(() => setCount((c) => clamp(c + step)), [min, max, step]);
   const decrement = useCallback(() => setCount((c) => clamp(c - step)), [min, max, step]);
   const reset = useCallback(() => setCount(clamp(initialValue)), [initialValue, min, max]);
+  // ... `set` helper for direct updates in source
 
-  return { count, increment, decrement, reset, set: (v) => setCount((prev) => clamp(typeof v === 'function' ? v(prev) : v)) };
+  return { count, increment, decrement, reset };
 }
 ```
 
@@ -206,3 +134,11 @@ export function useCounter(
 
 #### When NOT to Use
 - Pure stateless calculations or formatters (prefer standard pure TypeScript functions).
+
+---
+
+## Further Reading & References
+
+- **React Docs**: [Passing Data Deeply with Context](https://react.dev/learn/passing-data-deeply-with-context).
+- **React Docs**: [Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks).
+- **Patterns.dev**: [Compound Pattern](https://www.patterns.dev/react/compound-pattern/).

@@ -16,6 +16,10 @@ The **Strategy Pattern** is a behavioral design pattern that defines a family of
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of getting to the airport. You can take a taxi, ride the subway, or cycle—all reach the same destination, but each trades off time, cost, and comfort differently. You pick the transport option that fits your current trip without changing your destination.
+
 When a class needs to execute an operation in various ways (e.g. shipping calculation, routing paths, sorting algorithms, payment processing), embedding all algorithm variants into a single class with `if-else` or `switch` statements creates code rot. Extending or tuning an algorithm risks regressions across other variants.
 
 The Strategy pattern solves this by:
@@ -79,44 +83,33 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
+> Source: [`typescript/src/patterns/behavioral/strategy.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/strategy.ts)
+
 ```typescript
 export interface ShippingStrategy {
   calculate(weightKg: number): number;
 }
 
 export class StandardShippingStrategy implements ShippingStrategy {
-  calculate(weightKg: number): number {
-    return Math.max(5.0, weightKg * 1.5);
-  }
+  calculate(weightKg: number): number { return Math.max(5.0, weightKg * 1.5); }
 }
 
 export class ExpressShippingStrategy implements ShippingStrategy {
-  calculate(weightKg: number): number {
-    return Math.max(10.0, weightKg * 3.0);
-  }
+  calculate(weightKg: number): number { return Math.max(10.0, weightKg * 3.0); }
 }
-
-export class OvernightShippingStrategy implements ShippingStrategy {
-  calculate(weightKg: number): number {
-    return Math.max(25.0, weightKg * 7.5);
-  }
-}
+// ... OvernightShippingStrategy in source
 
 export class ShippingCostCalculator {
   constructor(private strategy: ShippingStrategy) {}
-
-  setStrategy(strategy: ShippingStrategy): void {
-    this.strategy = strategy;
-  }
-
-  calculateCost(weightKg: number): number {
-    return this.strategy.calculate(weightKg);
-  }
+  setStrategy(strategy: ShippingStrategy): void { this.strategy = strategy; }
+  calculateCost(weightKg: number): number { return this.strategy.calculate(weightKg); }
 }
 ```
 
 </TabItem>
 <TabItem value="go" label="Go">
+
+> Source: [`go/pkg/patterns/behavioral/strategy.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/behavioral/strategy.go)
 
 ```go
 package patterns
@@ -137,18 +130,12 @@ func (e *ExpressShippingStrategy) Calculate(weightKg float64) float64 {
 	return math.Max(10.0, weightKg*3.0)
 }
 
-type ShippingCostCalculator struct {
-	strategy ShippingStrategy
-}
+type ShippingCostCalculator struct{ strategy ShippingStrategy }
 
-func NewShippingCostCalculator(strategy ShippingStrategy) *ShippingCostCalculator {
-	return &ShippingCostCalculator{strategy: strategy}
+func NewShippingCostCalculator(s ShippingStrategy) *ShippingCostCalculator {
+	return &ShippingCostCalculator{strategy: s}
 }
-
-func (c *ShippingCostCalculator) SetStrategy(strategy ShippingStrategy) {
-	c.strategy = strategy
-}
-
+func (c *ShippingCostCalculator) SetStrategy(s ShippingStrategy) { c.strategy = s }
 func (c *ShippingCostCalculator) CalculateCost(weightKg float64) float64 {
 	return c.strategy.Calculate(weightKg)
 }
@@ -156,6 +143,8 @@ func (c *ShippingCostCalculator) CalculateCost(weightKg float64) float64 {
 
 </TabItem>
 <TabItem value="python" label="Python">
+
+> Source: [`python/src/design_patterns/patterns/behavioral/strategy.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/strategy.py)
 
 ```python
 from abc import ABC, abstractmethod
@@ -186,6 +175,8 @@ class ShippingCostCalculator:
 </TabItem>
 <TabItem value="rust" label="Rust">
 
+> Source: [`rust/src/patterns/behavioral/strategy.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/behavioral/strategy.rs)
+
 ```rust
 pub trait ShippingStrategy: Send + Sync {
     fn calculate(&self, weight_kg: f64) -> f64;
@@ -214,6 +205,8 @@ impl ShippingCostCalculator {
 
 </TabItem>
 <TabItem value="java" label="Java">
+
+> Classic Java demo: [`Pattern/src/pattern/behavioral/strategy/StrategyDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/strategy/StrategyDemo.java)
 
 ```java
 public interface ShippingStrategy {
@@ -250,3 +243,10 @@ class ShippingCostCalculator(var strategy: ShippingStrategy) {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [Strategy](https://refactoring.guru/design-patterns/strategy).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Strategy, p. 315).

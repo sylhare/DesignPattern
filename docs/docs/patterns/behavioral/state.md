@@ -16,6 +16,10 @@ The **State Pattern** is a behavioral design pattern that allows an object to al
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of the buttons on a smartphone. Pressing the side button wakes the screen when the phone is locked, takes a photo when the camera app is open, or silences an incoming call when the phone is ringing. The hardware button stays the same, while its behavior depends on the phone's current state.
+
 Finite state machines often suffer from massive conditional branching (nested `switch` or `if/else` statements across dozens of methods) to check current state flags (`if (state == DRAFT) ... else if (state == PAID) ...`). Adding new states or altering transition rules requires editing every method, which is fragile and violates the Open/Closed Principle.
 
 The State pattern solves this by:
@@ -87,6 +91,8 @@ classDiagram
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
+> Source: [`typescript/src/patterns/behavioral/state.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/state.ts)
+
 ```typescript
 export interface StateContext {
   setState(state: TrafficLightState): void;
@@ -112,20 +118,11 @@ export class GreenState implements TrafficLightState {
     return 'Changed from GREEN to YELLOW';
   }
 }
-
-export class YellowState implements TrafficLightState {
-  readonly name = 'YELLOW';
-  next(context: StateContext): string {
-    context.setState(new RedState());
-    return 'Changed from YELLOW to RED';
-  }
-}
+// ... YellowState transitions back to RedState
 
 export class TrafficLight implements StateContext {
   private currentState: TrafficLightState = new RedState();
-
   setState(state: TrafficLightState): void { this.currentState = state; }
-  getState(): TrafficLightState { return this.currentState; }
   change(): string { return this.currentState.next(this); }
 }
 ```
@@ -154,17 +151,9 @@ func (g GreenState) Next(ctx *TrafficLight) string {
 	ctx.SetState(YellowState{})
 	return "Changed from GREEN to YELLOW"
 }
+// ... YellowState transitions back to RedState
 
-type YellowState struct{}
-func (y YellowState) Name() string { return "YELLOW" }
-func (y YellowState) Next(ctx *TrafficLight) string {
-	ctx.SetState(RedState{})
-	return "Changed from YELLOW to RED"
-}
-
-type TrafficLight struct {
-	state TrafficLightState
-}
+type TrafficLight struct{ state TrafficLightState }
 
 func NewTrafficLight() *TrafficLight { return &TrafficLight{state: RedState{}} }
 func (t *TrafficLight) SetState(s TrafficLightState) { t.state = s }
@@ -173,6 +162,8 @@ func (t *TrafficLight) Change() string { return t.state.Next(t) }
 
 </TabItem>
 <TabItem value="python" label="Python">
+
+> Source: [`python/src/design_patterns/patterns/behavioral/state.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/state.py)
 
 ```python
 from abc import ABC, abstractmethod
@@ -199,26 +190,18 @@ class GreenState(TrafficLightState):
         context.set_state(YellowState())
         return "Changed from GREEN to YELLOW"
 
-class YellowState(TrafficLightState):
-    @property
-    def name(self) -> str: return "YELLOW"
-    def next_state(self, context: "TrafficLight") -> str:
-        context.set_state(RedState())
-        return "Changed from YELLOW to RED"
+# ... YellowState transitions back to RedState
 
 class TrafficLight:
-    def __init__(self) -> None:
-        self._state: TrafficLightState = RedState()
-
-    def set_state(self, state: TrafficLightState) -> None:
-        self._state = state
-
-    def change(self) -> str:
-        return self._state.next_state(self)
+    def __init__(self) -> None: self._state: TrafficLightState = RedState()
+    def set_state(self, state: TrafficLightState) -> None: self._state = state
+    def change(self) -> str: return self._state.next_state(self)
 ```
 
 </TabItem>
 <TabItem value="rust" label="Rust">
+
+> Source: [`rust/src/patterns/behavioral/state.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/behavioral/state.rs)
 
 ```rust
 pub trait TrafficLightState {
@@ -237,16 +220,9 @@ impl TrafficLightState for GreenLight {
     fn next_state(&self) -> Box<dyn TrafficLightState> { Box::new(YellowLight) }
     fn name(&self) -> &'static str { "GREEN" }
 }
+// ... YellowLight transitions back to RedLight
 
-pub struct YellowLight;
-impl TrafficLightState for YellowLight {
-    fn next_state(&self) -> Box<dyn TrafficLightState> { Box::new(RedLight) }
-    fn name(&self) -> &'static str { "YELLOW" }
-}
-
-pub struct TrafficLight {
-    pub state: Box<dyn TrafficLightState>,
-}
+pub struct TrafficLight { pub state: Box<dyn TrafficLightState> }
 
 impl TrafficLight {
     pub fn new() -> Self { Self { state: Box::new(RedLight) } }
@@ -261,6 +237,8 @@ impl TrafficLight {
 
 </TabItem>
 <TabItem value="java" label="Java">
+
+> Order-fulfillment synergy example: [`java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/synergies/order_fulfillment/OrderState.java)
 
 ```java
 public interface TrafficLightState {
@@ -286,6 +264,8 @@ public class TrafficLight {
 
 </TabItem>
 <TabItem value="kotlin" label="Kotlin">
+
+> Order-fulfillment synergy example: [`kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/synergies/order_fulfillment/OrderState.kt)
 
 ```kotlin
 sealed interface TrafficLightState {
@@ -317,3 +297,11 @@ class TrafficLight {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [State](https://refactoring.guru/design-patterns/state).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (State, p. 305).
+- **The Rust Book**: [Implementing an Object-Oriented Design Pattern (State)](https://doc.rust-lang.org/book/ch18-03-oo-design-patterns.html).

@@ -20,46 +20,17 @@ A **Discriminated Union** (tagged union) models mutually exclusive variants usin
 
 ### Implementation
 
+> Source: [`typescript/src/patterns/idiomatic/discriminated-unions.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/idiomatic/discriminated-unions.ts)
+
 ```typescript
-export interface IdlePayment {
-  readonly status: 'idle';
-}
-
-export interface PendingPayment {
-  readonly status: 'pending';
-  readonly transactionId: string;
-  readonly amount: number;
-  readonly startedAt: number;
-}
-
-export interface SuccessPayment {
-  readonly status: 'success';
-  readonly transactionId: string;
-  readonly amount: number;
-  readonly receiptUrl: string;
-  readonly completedAt: number;
-}
-
-export interface FailedPayment {
-  readonly status: 'failed';
-  readonly transactionId?: string;
-  readonly amount: number;
-  readonly error: string;
-  readonly code: number;
-  readonly retryable: boolean;
-}
-
 export type PaymentState =
-  | IdlePayment
-  | PendingPayment
-  | SuccessPayment
-  | FailedPayment;
+  | { readonly status: 'idle' }
+  | { readonly status: 'pending'; readonly transactionId: string; readonly amount: number }
+  | { readonly status: 'success'; readonly amount: number; readonly receiptUrl: string }
+  | { readonly status: 'failed'; readonly code: number; readonly error: string; readonly retryable: boolean };
 
-/**
- * Compile-time exhaustiveness check. If any variant of PaymentState
- * is omitted in a switch, TypeScript fails to compile here.
- */
-export function assertNever(value: never, message: string = 'Unhandled variant'): never {
+/** Compile-time exhaustiveness check: fails to compile if a variant is unhandled. */
+export function assertNever(value: never, message = 'Unhandled variant'): never {
   throw new Error(`${message}: ${JSON.stringify(value)}`);
 }
 
@@ -68,11 +39,11 @@ export function formatPaymentStatus(state: PaymentState): string {
     case 'idle':
       return 'Ready for checkout';
     case 'pending':
-      return `Processing transaction ${state.transactionId} for $${state.amount}`;
+      return `Processing ${state.transactionId} ($${state.amount})`;
     case 'success':
       return `Paid $${state.amount}. Receipt: ${state.receiptUrl}`;
     case 'failed':
-      return `Failed (${state.code}): ${state.error} (Retryable: ${state.retryable})`;
+      return `Failed (${state.code}): ${state.error}`;
     default:
       return assertNever(state);
   }
@@ -108,45 +79,31 @@ cancelOrder(userId, orderId); // Compiles without error! High-risk bug.
 
 ### Implementation
 
+> Source: [`typescript/src/patterns/idiomatic/branded-types.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/idiomatic/branded-types.ts)
+
 ```typescript
 declare const __brand: unique symbol;
 
 export type Brand<T, B extends string> = T & { readonly [__brand]: B };
-
 export type UserId = Brand<string, 'UserId'>;
 export type OrderId = Brand<string, 'OrderId'>;
-export type Email = Brand<string, 'Email'>;
-export type PositiveNumber = Brand<number, 'PositiveNumber'>;
 
-// Smart constructor & runtime validator
 export function isUserId(value: string): value is UserId {
-  return typeof value === 'string' && /^usr_[a-zA-Z0-9_-]+$/.test(value);
+  return /^usr_[a-zA-Z0-9_-]+$/.test(value);
 }
 
 export function createUserId(raw: string): UserId {
-  if (!isUserId(raw)) {
-    throw new Error(`Invalid UserId format: "${raw}"`);
-  }
+  if (!isUserId(raw)) throw new Error(`Invalid UserId format: "${raw}"`);
   return raw;
 }
-
-export function isOrderId(value: string): value is OrderId {
-  return typeof value === 'string' && /^ord_[a-zA-Z0-9_-]+$/.test(value);
-}
-
-export function createOrderId(raw: string): OrderId {
-  if (!isOrderId(raw)) {
-    throw new Error(`Invalid OrderId format: "${raw}"`);
-  }
-  return raw;
-}
+// ... OrderId, Email, and PositiveNumber smart constructors in source
 ```
 
 ### Why TypeScript Provides This Idiom
-Because JavaScript has no nominal types and TypeScript erases all type annotations at compile time, branded types provide strict compile-time distinction for domain identifiers and validated primitives without creating heap-allocated wrapper objects (`new UserId(...)`).
+Because JavaScript has no nominal types and TypeScript erases all type annotations at compile time, branded types provide compile-time distinction for domain identifiers and validated primitives without creating heap-allocated wrapper objects (`new UserId(...)`).
 
 ### Comparison to GoF Patterns
-- **Primitive Obsession / Value Object**: In classic OOP, preventing primitive obsession requires creating full classes (e.g. `class UserId { constructor(private val: string) {} }`), adding GC pressure and serialization ceremony. Branded types yield true zero-cost Value Objects that remain plain JSON strings or numbers at runtime.
+- **Primitive Obsession / Value Object**: In classic OOP, preventing primitive obsession requires creating full classes (e.g. `class UserId { constructor(private val: string) {} }`), adding GC pressure and serialization ceremony. Branded types yield zero-cost Value Objects that remain plain JSON strings or numbers at runtime.
 
 ### When to Use & When NOT to Use
 
@@ -156,3 +113,10 @@ Because JavaScript has no nominal types and TypeScript erases all type annotatio
 
 #### When NOT to Use
 - Internal utility scripts where primitive obsessions pose no domain integrity risks and the validation overhead outweighs safety benefits.
+
+---
+
+## Further Reading & References
+
+- **TypeScript Handbook**: [Narrowing — Discriminated Unions & Exhaustiveness Checking](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions).
+- **TypeScript FAQ**: [Nominal Typing / Branded Types](https://basarat.gitbook.io/typescript/main-1/nominaltyping).

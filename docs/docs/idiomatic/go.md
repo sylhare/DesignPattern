@@ -22,33 +22,23 @@ The **Functional Options Pattern** defines configuration as functions that mutat
 
 ### Implementation
 
+> Source: [`go/pkg/patterns/idiomatic/options.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/idiomatic/options.go)
+
 ```go
 package idiomatic
-
-import (
-	"errors"
-	"fmt"
-	"strings"
-	"time"
-)
 
 type Server struct {
 	host       string
 	port       int
 	timeout    time.Duration
-	maxConns   int
-	tlsEnabled bool
-	rateLimit  int
+	tlsEnabled bool // ... maxConns, rateLimit
 }
 
 type Option func(*Server) error
 
 func WithHost(host string) Option {
 	return func(s *Server) error {
-		host = strings.TrimSpace(host)
-		if host == "" {
-			return errors.New("server host cannot be empty")
-		}
+		if host = strings.TrimSpace(host); host == "" { return errors.New("empty host") }
 		s.host = host
 		return nil
 	}
@@ -56,51 +46,18 @@ func WithHost(host string) Option {
 
 func WithPort(port int) Option {
 	return func(s *Server) error {
-		if port < 1 || port > 65535 {
-			return fmt.Errorf("invalid port %d", port)
-		}
+		if port < 1 || port > 65535 { return fmt.Errorf("invalid port %d", port) }
 		s.port = port
 		return nil
 	}
 }
-
-func WithTimeout(timeout time.Duration) Option {
-	return func(s *Server) error {
-		if timeout <= 0 {
-			return errors.New("server timeout must be positive")
-		}
-		s.timeout = timeout
-		return nil
-	}
-}
-
-func WithTLS(enabled bool) Option {
-	return func(s *Server) error {
-		s.tlsEnabled = enabled
-		return nil
-	}
-}
+// ... WithTimeout, WithTLS, etc.
 
 func NewServer(opts ...Option) (*Server, error) {
-	// Sensible defaults
-	srv := &Server{
-		host:       "127.0.0.1",
-		port:       8080,
-		timeout:    30 * time.Second,
-		maxConns:   100,
-		tlsEnabled: false,
-		rateLimit:  1000,
-	}
-
+	srv := &Server{host: "127.0.0.1", port: 8080, timeout: 30 * time.Second}
 	for _, opt := range opts {
-		if opt == nil {
-			continue
-		}
-		if err := opt(srv); err != nil {
-			return nil, fmt.Errorf("failed to apply server option: %w", err)
-		}
+		if opt != nil { if err := opt(srv); err != nil { return nil, err } }
 	}
-
 	return srv, nil
 }
 ```
@@ -138,45 +95,32 @@ Go does not have method overloading, default arguments, or optional named parame
 ### Intent & Problem
 Batch processing large data streams sequentially underutilizes multi-core CPUs and causes memory bottlenecks when holding entire datasets in memory.
 
-In Go, **Pipelines** connect stages of processing via directional channels (`<-chan T`). Each stage runs in its own goroutine, streaming items asynchronously with backpressure.
+In Go, **Pipelines** connect stages of processing via directional channels (`<-chan T`). Each stage runs in its own goroutine, streaming items asynchronously with backpressure. For the full Fan-Out / Fan-In stage implementation, see the [Pipeline Pattern](../patterns/concurrency/pipeline.md) reference.
 
-### Implementation
+### Context-Aware Stage Shape
+
+> Source: [`go/pkg/patterns/concurrency/pipeline.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/concurrency/pipeline.go)
 
 ```go
-func Generator(ctx context.Context, nums ...int) <-chan int {
-    out := make(chan int)
-    go func() {
-        defer close(out)
-        for _, n := range nums {
-            select {
-            case <-ctx.Done():
-                return
-            case out <- n:
-            }
-        }
-    }()
-    return out
-}
-
-func SquareStage(ctx context.Context, in <-chan int) <-chan int {
-    out := make(chan int)
-    go func() {
-        defer close(out)
-        for n := range in {
-            select {
-            case <-ctx.Done():
-                return
-            case out <- n * n:
-            }
-        }
-    }()
-    return out
+func Stage(ctx context.Context, in <-chan int, fn func(int) int) <-chan int {
+	out := make(chan int)
+	go func() {
+		defer close(out)
+		for n := range in {
+			select {
+			case <-ctx.Done():
+				return // prevent goroutine leaks on cancellation
+			case out <- fn(n):
+			}
+		}
+	}()
+	return out
 }
 ```
 
 ### Comparison to GoF Patterns
-- **GoF Iterator Pattern**: Iterators in OOP require imperative `hasNext()` / `next()` cursor methods and synchronization for concurrent consumption. Go channels natively function as thread-safe, non-blocking or blocking iterators over streams (`for val := range ch`).
-- **GoF Pipeline / Active Object**: Active Objects serialize requests via thread queues. In Go, channels and select statements provide lock-free concurrency directly at the language runtime level.
+- **GoF Iterator Pattern**: Iterators in OOP require imperative `hasNext()` / `next()` cursor methods and synchronization for concurrent consumption. Go channels natively function as thread-safe iterators over streams (`for val := range ch`).
+- **GoF Pipeline / Active Object**: Active Objects serialize requests via thread queues. In Go, channels and `select` statements provide concurrency coordination directly at the language runtime level.
 
 ### When to Use & When NOT to Use
 
@@ -185,4 +129,12 @@ func SquareStage(ctx context.Context, in <-chan int) <-chan int {
 - Parallel compute or I/O workloads benefiting from concurrent fan-out and fan-in worker pools.
 
 #### When NOT to Use
-- Simple synchronous transformations over small in-memory collections where plain slices and `for` loops have significantly lower overhead and fewer moving parts.
+- Simple synchronous transformations over small in-memory collections where plain slices and `for` loops have lower overhead and fewer moving parts.
+
+---
+
+## Further Reading & References
+
+- **Effective Go**: [Concurrency & Channels — Effective Go](https://go.dev/doc/effective_go#concurrency).
+- **Functional Options**: Rob Pike, [*Self-referential functions and the design of options*](https://commandcenter.blogspot.com/2014/01/self-referential-functions-and-design.html), and Dave Cheney, [*Functional options for friendly APIs*](https://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis).
+- **Go Blog**: [Go Concurrency Patterns: Pipelines and cancellation](https://go.dev/blog/pipelines).

@@ -16,14 +16,18 @@ The **Pipeline Pattern** (also known as *Pipes and Filters* or *Fan-Out/Fan-In P
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a car wash conveyor belt. One station rinses the car, the next applies soap, the third scrubs, and the last dries it—all at the same time on different cars. Rather than washing one car from start to finish before the next enters, each station stays busy and cars leave the tunnel continuously.
+
 Monolithic batch-processing pipelines force an entire dataset through one operation before starting the next (e.g. read 100,000 records, then parse all 100,000, then filter all, then write all). This causes:
-1. Massive memory consumption storing intermediate collections.
+1. High memory consumption storing intermediate collections.
 2. Low CPU utilization, since cores sit idle waiting for I/O operations.
 3. High latency before first results are produced.
 
 The Pipeline pattern solves this by:
 - Streaming data through independent, concurrent stages.
-- Allowing upstream stages to produce item $N+1$ while downstream stages are still processing item $N$.
+- Allowing upstream stages to produce item `N + 1` while downstream stages are still processing item `N`.
 - Scaling individual bottlenecks via Fan-Out (parallel workers per stage) and Fan-In (merging results).
 
 ---
@@ -62,6 +66,8 @@ flowchart LR
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
+> Source: [`typescript/src/patterns/concurrency/pipeline.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/concurrency/pipeline.ts)
+
 ```typescript
 export type PipelineStage<TIn, TOut> = (input: TIn) => Promise<TOut> | TOut;
 
@@ -92,6 +98,8 @@ export class AsyncPipeline<TIn, TOut> {
 </TabItem>
 <TabItem value="go" label="Go">
 
+> Source: [`go/pkg/patterns/concurrency/pipeline.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/concurrency/pipeline.go) · See also [Go Idiomatic Channel Pipelines](../../idiomatic/go.md#2-goroutine--channel-pipelines) for `context.Context` cancellation.
+
 ```go
 package concurrency
 
@@ -99,10 +107,7 @@ import "sync"
 
 func Generate(nums ...int) <-chan int {
 	out := make(chan int, len(nums))
-	go func() {
-		defer close(out)
-		for _, n := range nums { out <- n }
-	}()
+	go func() { defer close(out); for _, n := range nums { out <- n } }()
 	return out
 }
 
@@ -111,10 +116,7 @@ func FanOut(in <-chan int, workers int, fn func(int) int) []<-chan int {
 	for i := 0; i < workers; i++ {
 		out := make(chan int)
 		channels[i] = out
-		go func(ch chan int) {
-			defer close(ch)
-			for n := range in { ch <- fn(n) }
-		}(out)
+		go func(ch chan int) { defer close(ch); for n := range in { ch <- fn(n) } }(out)
 	}
 	return channels
 }
@@ -124,10 +126,7 @@ func FanIn(channels ...<-chan int) <-chan int {
 	var wg sync.WaitGroup
 	for _, ch := range channels {
 		wg.Add(1)
-		go func(c <-chan int) {
-			defer wg.Done()
-			for val := range c { out <- val }
-		}(ch)
+		go func(c <-chan int) { defer wg.Done(); for val := range c { out <- val } }(ch)
 	}
 	go func() { wg.Wait(); close(out) }()
 	return out
@@ -136,6 +135,8 @@ func FanIn(channels ...<-chan int) <-chan int {
 
 </TabItem>
 <TabItem value="python" label="Python">
+
+> Source: [`python/src/design_patterns/patterns/concurrency/pipeline.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/concurrency/pipeline.py)
 
 ```python
 import asyncio
@@ -158,10 +159,7 @@ class AsyncPipeline(Generic[TIn, TOut]):
     async def process(self, input_val: TIn) -> TOut:
         current: Any = input_val
         for stage in self._stages:
-            if asyncio.iscoroutinefunction(stage):
-                current = await stage(current)
-            else:
-                current = stage(current)
+            current = await stage(current) if asyncio.iscoroutinefunction(stage) else stage(current)
         return current
 ```
 
@@ -196,18 +194,29 @@ pub fn pipeline_stage2(in_rx: Receiver<i32>) -> Receiver<String> {
 
 ```java
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
 import java.util.function.Function;
 
-public class Pipeline<T> {
-    private final Function<T, CompletableFuture<?>> pipeline;
+public class AsyncPipeline<I, O> {
+    private final Function<I, CompletableFuture<O>> runner;
 
-    public Pipeline() {
-        this.pipeline = CompletableFuture::completedFuture;
+    private AsyncPipeline(Function<I, CompletableFuture<O>> runner) {
+        this.runner = runner;
     }
 
-    public <R> Pipeline<R> addStage(Function<T, R> stage) {
-        // Compose stages asynchronously
-        return null; // Implemented via CompletableFuture.thenApplyAsync
+    public static <T> AsyncPipeline<T, T> start() {
+        return new AsyncPipeline<>(CompletableFuture::completedFuture);
+    }
+
+    public <R> AsyncPipeline<I, R> pipe(Function<O, R> stage, Executor executor) {
+        return new AsyncPipeline<>(input ->
+            runner.apply(input).thenApplyAsync(stage, executor)
+        );
+    }
+
+    public CompletableFuture<O> execute(I input) {
+        // ... chain additional stages or attach error handlers
+        return runner.apply(input);
     }
 }
 ```
@@ -227,3 +236,12 @@ fun processPipeline(input: Flow<Int>): Flow<String> = input
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Go Concurrency Patterns**: [Pipelines and cancellation — The Go Blog](https://go.dev/blog/pipelines).
+- **Java Documentation**: [`CompletableFuture` — Java SE API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html).
+- **Kotlin Documentation**: [Asynchronous Flow — Kotlin Docs](https://kotlinlang.org/docs/flow.html).
+- **POSA1**: Frank Buschmann et al., *Pattern-Oriented Software Architecture, Volume 1* (Pipes and Filters).

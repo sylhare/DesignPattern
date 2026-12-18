@@ -20,10 +20,10 @@ The **Decorator Pattern** in Python wraps functions or methods using `@decorator
 
 ### Implementation
 
+> Source: [`python/src/design_patterns/patterns/idiomatic/decorators.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/idiomatic/decorators.py)
+
 ```python
-from __future__ import annotations
-import functools
-import time
+import functools, time
 from typing import Any, Callable, TypeVar, cast
 
 F = TypeVar("F", bound=Callable[..., Any])
@@ -31,52 +31,25 @@ F = TypeVar("F", bound=Callable[..., Any])
 def retry(
     max_attempts: int = 3,
     delay: float = 0.01,
-    backoff_factor: float = 1.0,
     exceptions: tuple[type[BaseException], ...] = (Exception,),
 ) -> Callable[[F], F]:
-    """Parametrized retry decorator using @functools.wraps to preserve function signature and docstrings."""
+    """Parametrized retry decorator preserving signature/docstrings via @functools.wraps."""
     def decorator(func: F) -> F:
         @functools.wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
-            current_delay = delay
             last_err: BaseException | None = None
-
             for attempt in range(1, max_attempts + 1):
                 try:
                     return func(*args, **kwargs)
                 except exceptions as err:
                     last_err = err
-                    if attempt == max_attempts:
-                        break
-                    if current_delay > 0:
-                        time.sleep(current_delay)
-                    current_delay *= backoff_factor
-
-            if last_err is not None:
-                raise last_err
-            raise RuntimeError(f"Retry failed for {func.__name__}")
-
+                    if attempt < max_attempts and delay > 0:
+                        time.sleep(delay)
+            raise last_err if last_err is not None else RuntimeError("Retry failed")
         return cast(F, wrapper)
-
     return decorator
 
-def timing(collector: list[float] | None = None) -> Callable[[F], F]:
-    """Measures function execution duration and attaches telemetry."""
-    def decorator(func: F) -> F:
-        @functools.wraps(func)
-        def wrapper(*args: Any, **kwargs: Any) -> Any:
-            start = time.perf_counter()
-            try:
-                return func(*args, **kwargs)
-            finally:
-                elapsed_ms = (time.perf_counter() - start) * 1000.0
-                setattr(wrapper, "last_execution_time_ms", elapsed_ms)
-                if collector is not None:
-                    collector.append(elapsed_ms)
-
-        return cast(F, wrapper)
-
-    return decorator
+# ... see source for backoff_factor support and @timing telemetry decorator
 ```
 
 ### Comparison to GoF Patterns
@@ -102,12 +75,11 @@ The `@contextlib.contextmanager` decorator converts a simple generator function 
 
 ### Implementation
 
+> Source: [`python/src/design_patterns/patterns/idiomatic/context_managers.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/idiomatic/context_managers.py)
+
 ```python
-from __future__ import annotations
-import os
-import time
 from contextlib import contextmanager
-from typing import Any, Generator, Protocol
+from typing import Generator, Protocol
 
 class TransactionalResource(Protocol):
     def commit(self) -> None: ...
@@ -117,7 +89,7 @@ class TransactionalResource(Protocol):
 def managed_transaction(
     resource: TransactionalResource,
 ) -> Generator[TransactionalResource, None, None]:
-    """Context manager that commits on clean exit, or rolls back on exception."""
+    """Commits on clean exit, rolls back on exception."""
     try:
         yield resource
         resource.commit()
@@ -125,21 +97,7 @@ def managed_transaction(
         resource.rollback()
         raise
 
-@contextmanager
-def timed_block(
-    label: str,
-    collector: dict[str, float] | None = None,
-) -> Generator[dict[str, Any], None, None]:
-    """Context manager measuring execution time of an enclosed block."""
-    stats: dict[str, Any] = {"label": label, "elapsed_ms": 0.0}
-    start = time.perf_counter()
-    try:
-        yield stats
-    finally:
-        elapsed = (time.perf_counter() - start) * 1000.0
-        stats["elapsed_ms"] = elapsed
-        if collector is not None:
-            collector[label] = elapsed
+# ... see source for timed_block() telemetry context manager
 ```
 
 ### Usage
@@ -173,44 +131,29 @@ In classic Python, duck typing ("if it walks like a duck, it's a duck") allowed 
 
 ### Implementation
 
+> Source: [`python/src/design_patterns/patterns/idiomatic/protocols.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/idiomatic/protocols.py)
+
 ```python
-from __future__ import annotations
 from typing import Any, Protocol, runtime_checkable
 
 @runtime_checkable
 class Renderable(Protocol):
-    """Structural protocol for objects that can render to string."""
     def render(self) -> str: ...
 
-@runtime_checkable
-class Serializable(Protocol):
-    """Structural protocol for objects that can convert to dict."""
-    def to_dict(self) -> dict[str, Any]: ...
-
-# Concrete domain class that NEVER mentions Renderable or Serializable!
 class Article:
+    """Satisfies Renderable structurally without inheriting from it."""
     def __init__(self, title: str, content: str, author: str) -> None:
-        self.title = title
-        self.content = content
-        self.author = author
+        self.title, self.content, self.author = title, content, author
 
     def render(self) -> str:
         return f"# {self.title}\nBy {self.author}\n\n{self.content}"
 
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "title": self.title,
-            "content": self.content,
-            "author": self.author,
-        }
-
 def export_rendered(item: Renderable) -> str:
-    """Type-safe consumer accepting any object with a .render() method."""
     return item.render()
 ```
 
 ### Why Python Provides This Idiom
-Protocols allow Python developers to preserve the idiomatic dynamic duck-typing philosophy while gaining full static analysis and autocomplete support in tools like `mypy` and `pyright`.
+Protocols allow Python developers to preserve the idiomatic dynamic duck-typing philosophy while gaining static analysis and autocomplete support in tools like `mypy` and `pyright`.
 
 ### Comparison to GoF Patterns
 - **GoF Strategy / Interface Segregation**: In Java or C++, implementing a Strategy requires inheriting from an interface. With Python Protocols, third-party libraries and existing domain models can be used as strategies without modifying their source code or injecting adapter classes.
@@ -223,3 +166,10 @@ Protocols allow Python developers to preserve the idiomatic dynamic duck-typing 
 
 #### When NOT to Use
 - Internal implementation inheritance where code sharing and default method implementations are required (prefer Abstract Base Classes or composition).
+
+---
+
+## Further Reading & References
+
+- **Python PEPs**: [PEP 318 — Decorators for Functions and Methods](https://peps.python.org/pep-0318/), [PEP 343 — The `with` Statement](https://peps.python.org/pep-0343/), [PEP 544 — Protocols: Structural subtyping](https://peps.python.org/pep-0544/).
+- **Python Documentation**: [`functools.wraps`](https://docs.python.org/3/library/functools.html#functools.wraps) and [`contextlib.contextmanager`](https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager).

@@ -20,76 +20,47 @@ Kotlin introduces the `by` keyword to support first-class **Class Delegation** a
 
 ### Class Delegation Implementation
 
+> Source: [`kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/Delegation.kt)
+
 ```kotlin
 interface DocumentService {
     fun read(id: String): String
     fun write(id: String, content: String)
 }
 
-class InMemoryDocumentService : DocumentService {
-    private val storage = mutableMapOf<String, String>()
-    override fun read(id: String): String = storage[id] ?: ""
-    override fun write(id: String, content: String) { storage[id] = content }
-}
-
-/**
- * Class delegation using `by`: AuditedDocumentService delegates all
- * non-overridden methods directly to `delegate` without boilerplate forwarders.
- */
+// `by delegate` forwards all non-overridden interface methods automatically
 class AuditedDocumentService(
     private val delegate: DocumentService
 ) : DocumentService by delegate {
     val auditLog = mutableListOf<String>()
 
-    override fun read(id: String): String {
-        auditLog.add("READ $id")
-        return delegate.read(id)
-    }
-
     override fun write(id: String, content: String) {
         auditLog.add("WRITE $id")
         delegate.write(id, content)
     }
+    // ... override read() if needed; all other methods forward automatically
 }
 ```
 
 ### Property Delegation Implementation
 
 ```kotlin
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-
-// Custom property delegate enforcing bounds clamping
-class ClampedInt(private val min: Int, private val max: Int, initialValue: Int) : ReadWriteProperty<Any?, Int> {
-    private var currentValue: Int = initialValue.coerceIn(min, max)
-
-    override fun getValue(thisRef: Any?, property: KProperty<*>): Int = currentValue
-    override fun setValue(thisRef: Any?, property: KProperty<*>, value: Int) {
-        currentValue = value.coerceIn(min, max)
+class ClampedInt(private val min: Int, private val max: Int, initial: Int) : ReadWriteProperty<Any?, Int> {
+    private var value = initial.coerceIn(min, max)
+    override fun getValue(thisRef: Any?, property: KProperty<*>) = value
+    override fun setValue(thisRef: Any?, property: KProperty<*>, newValue: Int) {
+        value = newValue.coerceIn(min, max)
     }
 }
 
 class UserAccount(initialUsername: String, initialScore: Int = 0) {
     val changeLog = mutableListOf<String>()
-
-    // Observable property: logs transitions
     var username: String by Delegates.observable(initialUsername) { prop, old, new ->
-        changeLog.add("${prop.name} changed from '$old' to '$new'")
+        changeLog.add("${prop.name}: '$old' -> '$new'")
     }
-
-    // Vetoable property: rejects negative balance mutations
-    var balance: Double by Delegates.vetoable(0.0) { _, _, new ->
-        new >= 0.0
-    }
-
-    // Lazy initialization property
-    val profileReport: String by lazy {
-        "UserReport: username=$username"
-    }
-
-    // Custom clamped property
-    var score: Int by ClampedInt(min = 0, max = 100, initialValue = initialScore)
+    var balance: Double by Delegates.vetoable(0.0) { _, _, new -> new >= 0.0 }
+    val profileReport: String by lazy { "UserReport: username=$username" }
+    var score: Int by ClampedInt(min = 0, max = 100, initial = initialScore)
 }
 ```
 
@@ -117,13 +88,13 @@ Kotlin's **Type-Safe Builders** combine **function literals with receiver** (`T.
 
 ### Implementation
 
+> Source: [`kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt`](https://github.com/sylhare/DesignPattern/blob/master/kotlin/src/main/kotlin/com/designpattern/patterns/idiomatic/DslBuilder.kt)
+
 ```kotlin
 @DslMarker
 annotation class HtmlDsl
 
-interface Element {
-    fun render(builder: StringBuilder, indent: String)
-}
+interface Element { fun render(builder: StringBuilder, indent: String) }
 
 @HtmlDsl
 abstract class Tag(val name: String) : Element {
@@ -136,48 +107,20 @@ abstract class Tag(val name: String) : Element {
         return tag
     }
 
-    operator fun String.unaryPlus() {
-        children.add(TextElement(this))
-    }
-
-    override fun render(builder: StringBuilder, indent: String) {
-        builder.append(indent).append("<").append(name)
-        for ((attr, value) in attributes) {
-            builder.append(" ").append(attr).append("=\"").append(value).append("\"")
-        }
-        if (children.isEmpty()) {
-            builder.append(" />\n")
-        } else {
-            builder.append(">\n")
-            for (child in children) {
-                child.render(builder, "$indent  ")
-            }
-            builder.append(indent).append("</").append(name).append(">\n")
-        }
-    }
+    operator fun String.unaryPlus() { children.add(TextElement(this)) }
+    // ... render() serializes tag, attributes, and nested children
 }
 
 abstract class BodyContainer(name: String) : Tag(name) {
     fun h1(init: H1.() -> Unit) = initTag(H1(), init)
     fun p(init: P.() -> Unit) = initTag(P(), init)
     fun div(init: Div.() -> Unit) = initTag(Div(), init)
-    fun a(href: String, init: A.() -> Unit) {
-        val a = initTag(A(), init)
-        a.attributes["href"] = href
-    }
 }
 
 class Body : BodyContainer("body")
-class Div : BodyContainer("div")
-class Html : Tag("html") {
-    fun body(init: Body.() -> Unit) = initTag(Body(), init)
-}
+class Html : Tag("html") { fun body(init: Body.() -> Unit) = initTag(Body(), init) }
 
-fun html(init: Html.() -> Unit): Html {
-    val root = Html()
-    root.init()
-    return root
-}
+fun html(init: Html.() -> Unit): Html = Html().apply(init)
 ```
 
 ### Declarative Usage
@@ -208,3 +151,10 @@ Lambdas with receiver give code blocks direct access to member functions of a ta
 
 #### When NOT to Use
 - Flat object construction where standard Kotlin data classes with default and named arguments are simpler and carry zero syntactic overhead.
+
+---
+
+## Further Reading & References
+
+- **Kotlin Documentation**: [Delegation](https://kotlinlang.org/docs/delegation.html) and [Delegated Properties](https://kotlinlang.org/docs/delegated-properties.html).
+- **Kotlin Documentation**: [Type-Safe Builders](https://kotlinlang.org/docs/type-safe-builders.html).

@@ -7,7 +7,7 @@ description: "Modern Java 21 idioms: Record Pattern Matching, Sealed Types, and 
 
 # Java Modern Patterns
 
-Modern Java (Java 21 LTS) has fundamentally evolved beyond verbose, class-heavy object-oriented hierarchies. By embracing **Data-Oriented Programming (DOP)**—powered by Records, Sealed Interfaces, and Pattern Matching—and **Project Loom Virtual Threads**, Java provides lightweight concurrency and expressive algebraic domain modeling.
+Modern Java (Java 21 LTS) moves beyond class-heavy object-oriented hierarchies. By combining **Data-Oriented Programming (DOP)**—Records, Sealed Interfaces, and Pattern Matching—with **Project Loom Virtual Threads**, Java supports lightweight concurrency and algebraic domain modeling.
 
 ---
 
@@ -20,65 +20,33 @@ In Java 21, **Sealed Interfaces**, **Records**, and **Pattern Matching for `swit
 
 ### Implementation
 
+> Source: [`java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/patterns/idiomatic/RecordPatternMatching.java)
+
 ```java
-package com.designpattern.patterns.idiomatic;
+public sealed interface PaymentMethod permits CreditCard, BankTransfer, Crypto, Cash {}
 
-import java.util.Locale;
+public record CreditCard(String cardNumber, String holder, int expiryYear) implements PaymentMethod {}
+public record BankTransfer(String iban, String bic) implements PaymentMethod {}
+public record Crypto(String walletAddress, String network) implements PaymentMethod {}
+public record Cash(double amountReceived) implements PaymentMethod {}
 
-public class RecordPatternMatching {
-
-    // Sealed algebraic hierarchy
-    public sealed interface PaymentMethod permits CreditCard, BankTransfer, Crypto, Cash {}
-
-    public record CreditCard(String cardNumber, String holder, int expiryYear) implements PaymentMethod {}
-    public record BankTransfer(String iban, String bic) implements PaymentMethod {}
-    public record Crypto(String walletAddress, String network) implements PaymentMethod {}
-    public record Cash(double amountReceived) implements PaymentMethod {}
-
-    public sealed interface OrderStatus permits Placed, Shipped, Delivered, Cancelled {}
-
-    public record Placed(String orderId, double totalAmount) implements OrderStatus {}
-    public record Shipped(String orderId, String trackingNumber, String carrier) implements OrderStatus {}
-    public record Delivered(String orderId, long timestampEpochMs) implements OrderStatus {}
-    public record Cancelled(String orderId, String reason) implements OrderStatus {}
-
-    /**
-     * Pattern matching switch with Record deconstruction.
-     * Extracts fields directly at the match site.
-     */
-    public static String formatPayment(PaymentMethod method) {
-        return switch (method) {
-            case CreditCard(String num, String holder, int year) -> {
-                String last4 = num.length() > 4 ? num.substring(num.length() - 4) : num;
-                yield "CreditCard ending in " + last4 + " for " + holder + " (exp: " + year + ")";
-            }
-            case BankTransfer(String iban, String bic) ->
-                "BankTransfer to " + iban + " (BIC: " + bic + ")";
-            case Crypto(String addr, String net) ->
-                "Crypto on " + net + " to " + addr;
-            case Cash(double amount) ->
-                String.format(Locale.US, "Cash payment of $%.2f", amount);
-        };
-    }
-
-    /**
-     * Guarded pattern matching using 'when' clauses.
-     */
-    public static String describeOrderStatus(OrderStatus status) {
-        return switch (status) {
-            case Placed(String id, double total) when total >= 1000.0 ->
-                "High-value order " + id + " placed ($" + total + ")";
-            case Placed(String id, double total) ->
-                "Standard order " + id + " placed ($" + total + ")";
-            case Shipped(String id, String tracking, String carrier) ->
-                "Order " + id + " shipped via " + carrier + " [" + tracking + "]";
-            case Delivered(String id, long ts) ->
-                "Order " + id + " delivered at " + ts;
-            case Cancelled(String id, String reason) ->
-                "Order " + id + " cancelled: " + reason;
-        };
-    }
+// Pattern matching switch with record deconstruction and exhaustiveness checking
+public static String formatPayment(PaymentMethod method) {
+    return switch (method) {
+        case CreditCard(String num, String holder, int year) ->
+            "CreditCard ending in " + num.substring(Math.max(0, num.length() - 4))
+                + " for " + holder + " (exp: " + year + ")";
+        case BankTransfer(String iban, String bic) ->
+            "BankTransfer to " + iban + " (BIC: " + bic + ")";
+        case Crypto(String addr, String net) ->
+            "Crypto on " + net + " to " + addr;
+        case Cash(double amount) ->
+            String.format(Locale.US, "Cash payment of $%.2f", amount);
+    };
 }
+
+// Guarded pattern matching using `when` clauses (see full OrderStatus example in source)
+// case Placed(String id, double total) when total >= 1000.0 -> ...
 ```
 
 ### Comparison to GoF Patterns
@@ -105,66 +73,30 @@ In traditional Java, a `java.lang.Thread` mapped 1:1 to an operating system (OS)
 
 ### Implementation
 
+> Source: [`java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java`](https://github.com/sylhare/DesignPattern/blob/master/java/src/main/java/com/designpattern/patterns/idiomatic/VirtualThreadsConcurrency.java)
+
 ```java
-package com.designpattern.patterns.idiomatic;
+public record DashboardData(String userProfile, List<String> orders, int loyaltyPoints) {}
 
-import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.*;
-
-public class VirtualThreadsConcurrency {
-
-    /**
-     * Launches a task on a dedicated lightweight virtual thread.
-     */
-    public static Thread runOnVirtualThread(Runnable task) {
-        return Thread.ofVirtual()
-                .name("loom-task-", 1)
-                .start(task);
-    }
-
-    /**
-     * Executes tasks concurrently with virtual threads (thread-per-task executor).
-     */
-    public static <T> List<T> executeAll(List<Callable<T>> tasks, Duration timeout)
-            throws InterruptedException, ExecutionException, TimeoutException {
-        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            List<Future<T>> futures = executor.invokeAll(tasks, timeout.toMillis(), TimeUnit.MILLISECONDS);
-            List<T> results = new ArrayList<>(futures.size());
-            for (Future<T> future : futures) {
-                if (future.isCancelled()) {
-                    throw new TimeoutException("One or more virtual thread tasks timed out");
-                }
-                results.add(future.get());
-            }
-            return results;
-        }
-    }
-
-    /**
-     * Structured fan-out / fan-in: coordinates independent network calls concurrently.
-     */
-    public record DashboardData(String userProfile, List<String> orders, int loyaltyPoints) {}
-
-    public static DashboardData fetchDashboard(
-            Callable<String> profileFetcher,
-            Callable<List<String>> ordersFetcher,
-            Callable<Integer> pointsFetcher
-    ) throws ExecutionException, InterruptedException {
-        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            Future<String> profile = executor.submit(profileFetcher);
-            Future<List<String>> orders = executor.submit(ordersFetcher);
-            Future<Integer> points = executor.submit(pointsFetcher);
-
-            return new DashboardData(profile.get(), orders.get(), points.get());
-        }
+// Thread-per-task fan-out / fan-in using Project Loom virtual threads
+public static DashboardData fetchDashboard(
+        Callable<String> profileFetcher,
+        Callable<List<String>> ordersFetcher,
+        Callable<Integer> pointsFetcher
+) throws ExecutionException, InterruptedException {
+    try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+        Future<String> profile = executor.submit(profileFetcher);
+        Future<List<String>> orders = executor.submit(ordersFetcher);
+        Future<Integer> points = executor.submit(pointsFetcher);
+        return new DashboardData(profile.get(), orders.get(), points.get());
     }
 }
+
+// ... see source for runOnVirtualThread() and executeAll() with timeout handling
 ```
 
 ### Comparison to GoF Patterns
-- **GoF Worker Thread Pool**: In traditional Java, pools like `ThreadPoolExecutor` bounded the number of concurrent OS threads (e.g. 200 threads). With Virtual Threads, pooling is an anti-pattern for I/O tasks. Instead, an ephemeral virtual thread is spawned per task (`Executors.newVirtualThreadPerTaskExecutor()`), maximizing throughput with simple synchronous code.
+- **GoF Worker Thread Pool**: In traditional Java, pools like `ThreadPoolExecutor` bounded the number of concurrent OS threads (e.g. 200 threads). With Virtual Threads, pooling is an anti-pattern for I/O tasks. Instead, an ephemeral virtual thread is spawned per task (`Executors.newVirtualThreadPerTaskExecutor()`), allowing high concurrency with simple synchronous code.
 
 ### When to Use & When NOT to Use
 
@@ -174,3 +106,12 @@ public class VirtualThreadsConcurrency {
 
 #### When NOT to Use
 - CPU-intensive computational workloads (e.g. video rendering, cryptography, ML training) where thread count is constrained by physical CPU cores and platform threads are required.
+
+---
+
+## Further Reading & References
+
+- **Java Language Specs**: [JEP 409: Sealed Classes](https://openjdk.org/jeps/409), [JEP 440: Record Patterns](https://openjdk.org/jeps/440), [JEP 441: Pattern Matching for `switch`](https://openjdk.org/jeps/441).
+- **Project Loom**: [JEP 444: Virtual Threads](https://openjdk.org/jeps/444).
+- **Data-Oriented Programming**: Brian Goetz, [*Data Oriented Programming in Java*](https://www.infoq.com/articles/data-oriented-programming-java/).
+- **Effective Java**: Joshua Bloch, *Effective Java* (3rd Edition).

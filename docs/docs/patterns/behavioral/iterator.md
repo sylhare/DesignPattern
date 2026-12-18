@@ -16,6 +16,10 @@ The **Iterator Pattern** is a behavioral design pattern that lets you traverse e
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a TV remote's "Next Channel" button. You press the same button to step through channels one by one without needing to know whether they are stored on a cable box, a satellite dish, or a streaming app.
+
 Collections store data in diverse structures (arrays, linked lists, trees, hash maps). If client code directly accesses underlying pointers or indexing, two problems arise:
 1. Client code is tightly coupled to the storage structure.
 2. Multiple simultaneous traversals with independent positions become difficult or dangerous.
@@ -81,6 +85,8 @@ classDiagram
 
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
+
+> Source: [`typescript/src/patterns/behavioral/iterator.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/behavioral/iterator.ts)
 
 ```typescript
 export interface CustomIterator<T> {
@@ -149,6 +155,8 @@ func (s *SliceIterator[T]) Next() (T, bool) {
 </TabItem>
 <TabItem value="python" label="Python">
 
+> Source: [`python/src/design_patterns/patterns/behavioral/iterator.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/behavioral/iterator.py)
+
 ```python
 from typing import Generic, List, Optional, TypeVar
 
@@ -201,6 +209,8 @@ impl<T: Clone> Iterator for ItemIterator<T> {
 </TabItem>
 <TabItem value="java" label="Java">
 
+> Classic Java demo: [`Pattern/src/pattern/behavioral/iterator/IteratorDemo.java`](https://github.com/sylhare/DesignPattern/blob/master/Pattern/src/pattern/behavioral/iterator/IteratorDemo.java)
+
 ```java
 import java.util.List;
 import java.util.Iterator;
@@ -230,3 +240,11 @@ class ItemCollection<T>(private val items: List<T>) : Iterable<T> {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Refactoring.Guru**: [Iterator](https://refactoring.guru/design-patterns/iterator).
+- **Gang of Four (GoF)**: Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software* (Iterator, p. 257).
+- **Rust Book**: [Processing a Series of Items with Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html).

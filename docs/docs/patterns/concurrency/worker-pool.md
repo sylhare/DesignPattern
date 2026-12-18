@@ -16,13 +16,17 @@ The **Worker Pool Pattern** (also known as *Thread Pool*) maintains a fixed or d
 
 ## Problem Solved & Intent
 
+### Real-World Analogy
+
+Think of a bank branch with four teller windows and a single velvet-rope queue. Even if fifty customers walk in at once, the bank does not hire fifty temporary tellers; instead, customers wait in line and step up as soon as one of the four tellers finishes. Work stays steady, and the floor never runs out of space.
+
 Spawning an unbounded number of OS threads or async tasks for every incoming request (e.g. `10,000` concurrent requests) quickly crashes an application through:
 1. Out-of-memory errors due to thread stack allocations.
 2. Crippling CPU context-switching overhead.
 3. Overwhelming downstream databases or third-party APIs with connection flooding.
 
 The Worker Pool pattern solves this by:
-- Allocating a bounded pool of $N$ workers matching CPU cores or available I/O capacity.
+- Allocating a bounded pool of `N` workers matching CPU cores or available I/O capacity.
 - Buffering incoming work in a thread-safe task queue.
 - Reusing existing workers rather than continuously creating and destroying threads.
 - Providing controlled throughput and smooth backpressure during traffic spikes.
@@ -64,6 +68,8 @@ flowchart TD
 <Tabs groupId="language">
 <TabItem value="typescript" label="TypeScript" default>
 
+> Source: [`typescript/src/patterns/concurrency/worker-pool.ts`](https://github.com/sylhare/DesignPattern/blob/master/typescript/src/patterns/concurrency/worker-pool.ts)
+
 ```typescript
 export type Task<T> = () => Promise<T>;
 
@@ -72,10 +78,6 @@ export class WorkerPool {
   private readonly queue: Array<() => void> = [];
 
   constructor(private readonly concurrency: number) {}
-
-  get activeWorkers(): number {
-    return this.runningWorkers;
-  }
 
   async run<T>(task: Task<T>): Promise<T> {
     if (this.runningWorkers >= this.concurrency) {
@@ -87,8 +89,7 @@ export class WorkerPool {
       return await task();
     } finally {
       this.runningWorkers--;
-      const next = this.queue.shift();
-      if (next) next();
+      this.queue.shift()?.();
     }
   }
 
@@ -101,28 +102,19 @@ export class WorkerPool {
 </TabItem>
 <TabItem value="go" label="Go">
 
+> Source: [`go/pkg/patterns/concurrency/worker_pool.go`](https://github.com/sylhare/DesignPattern/blob/master/go/pkg/patterns/concurrency/worker_pool.go)
+
 ```go
 package concurrency
 
 import "sync"
 
-type Job struct {
-	ID    int
-	Input int
-}
+type Job struct{ ID, Input int }
+type Result struct{ JobID, Output int }
 
-type Result struct {
-	JobID  int
-	Output int
-}
+type WorkerPool struct{ numWorkers int }
 
-type WorkerPool struct {
-	numWorkers int
-}
-
-func NewWorkerPool(workers int) *WorkerPool {
-	return &WorkerPool{numWorkers: workers}
-}
+func NewWorkerPool(workers int) *WorkerPool { return &WorkerPool{numWorkers: workers} }
 
 func (wp *WorkerPool) Process(jobs []Job, processFn func(Job) Result) []Result {
 	jobsCh := make(chan Job, len(jobs))
@@ -133,18 +125,16 @@ func (wp *WorkerPool) Process(jobs []Job, processFn func(Job) Result) []Result {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			for job := range jobsCh {
-				resultsCh <- processFn(job)
-			}
+			for job := range jobsCh { resultsCh <- processFn(job) }
 		}()
 	}
 
 	for _, j := range jobs { jobsCh <- j }
 	close(jobsCh)
-
 	wg.Wait()
 	close(resultsCh)
 
+	// ... collect results from resultsCh
 	var results []Result
 	for res := range resultsCh { results = append(results, res) }
 	return results
@@ -153,6 +143,8 @@ func (wp *WorkerPool) Process(jobs []Job, processFn func(Job) Result) []Result {
 
 </TabItem>
 <TabItem value="python" label="Python">
+
+> Source: [`python/src/design_patterns/patterns/concurrency/worker_pool.py`](https://github.com/sylhare/DesignPattern/blob/master/python/src/design_patterns/patterns/concurrency/worker_pool.py)
 
 ```python
 import asyncio
@@ -163,13 +155,8 @@ R = TypeVar("R")
 
 class WorkerPool:
     def __init__(self, concurrency: int) -> None:
-        self._concurrency = concurrency
         self._semaphore = asyncio.Semaphore(concurrency)
         self._active_workers = 0
-
-    @property
-    def active_workers(self) -> int:
-        return self._active_workers
 
     async def run(self, coro_func: Callable[[], Coroutine[Any, Any, T]]) -> T:
         async with self._semaphore:
@@ -187,6 +174,8 @@ class WorkerPool:
 </TabItem>
 <TabItem value="rust" label="Rust">
 
+> Source: [`rust/src/patterns/concurrency/worker_pool.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/concurrency/worker_pool.rs)
+
 ```rust
 use std::sync::{mpsc, Arc, Mutex};
 use std::thread;
@@ -202,29 +191,21 @@ impl WorkerPool {
     pub fn new(size: usize) -> Self {
         let (sender, receiver) = mpsc::channel();
         let receiver = Arc::new(Mutex::new(receiver));
-        let mut workers = Vec::with_capacity(size);
-
-        for _ in 0..size {
-            let rx = Arc::clone(&receiver);
-            let handle = thread::spawn(move || {
-                while let Ok(job) = rx.lock().unwrap().recv() {
-                    job();
-                }
-            });
-            workers.push(handle);
-        }
-
+        let workers = (0..size)
+            .map(|_| {
+                let rx = Arc::clone(&receiver);
+                thread::spawn(move || {
+                    while let Ok(job) = rx.lock().unwrap().recv() { job(); }
+                })
+            })
+            .collect();
         Self { workers, sender: Some(sender) }
     }
 
-    pub fn execute<F>(&self, f: F)
-    where
-        F: FnOnce() + Send + 'static,
-    {
-        if let Some(ref sender) = self.sender {
-            let _ = sender.send(Box::new(f));
-        }
+    pub fn execute<F: FnOnce() + Send + 'static>(&self, f: F) {
+        if let Some(ref sender) = self.sender { let _ = sender.send(Box::new(f)); }
     }
+    // ... Drop implementation joins worker handles cleanly
 }
 ```
 
@@ -235,21 +216,14 @@ impl WorkerPool {
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.Callable;
 
 public class WorkerPoolDemo {
     public static void main(String[] args) throws Exception {
         int poolSize = Runtime.getRuntime().availableProcessors();
-        ExecutorService pool = Executors.newFixedThreadPool(poolSize);
-
-        Future<Integer> result = pool.submit(new Callable<Integer>() {
-            public Integer call() {
-                return 42 * 2;
-            }
-        });
-
-        System.out.println("Result: " + result.get());
-        pool.shutdown();
+        try (ExecutorService pool = Executors.newFixedThreadPool(poolSize)) {
+            Future<Integer> result = pool.submit(() -> 42 * 2);
+            System.out.println("Result: " + result.get());
+        }
     }
 }
 ```
@@ -280,3 +254,12 @@ class WorkerPool(private val concurrency: Int) {
 
 </TabItem>
 </Tabs>
+
+---
+
+## Further Reading & References
+
+- **Rust Book**: [Building a Multithreaded Web Server (ThreadPool) — The Rust Programming Language](https://doc.rust-lang.org/book/ch21-02-multithreaded.html).
+- **Go by Example**: [Worker Pools — Go by Example](https://gobyexample.com/worker-pools).
+- **Java Documentation**: [`ExecutorService` — Java SE API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html).
+- **Java Concurrency**: Brian Goetz et al., *Java Concurrency in Practice* (Chapter 6 & 8: Task Execution and Applying Thread Pools).

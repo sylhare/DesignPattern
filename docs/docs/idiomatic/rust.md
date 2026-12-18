@@ -20,14 +20,14 @@ The **Typestate Pattern** leverages Rust's type system and move semantics to enc
 
 ### Implementation
 
+> Source: [`rust/src/patterns/idiomatic/typestate.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/idiomatic/typestate.rs)
+
 ```rust
 use std::marker::PhantomData;
 
-// Zero-sized state markers
 pub struct Draft;
 pub struct UnderReview;
 pub struct Published;
-pub struct Archived;
 
 pub struct Post<S> {
     title: String,
@@ -37,61 +37,25 @@ pub struct Post<S> {
 
 impl Post<Draft> {
     pub fn new(title: impl Into<String>, content: impl Into<String>) -> Self {
-        Self {
-            title: title.into(),
-            content: content.into(),
-            _state: PhantomData,
-        }
+        Self { title: title.into(), content: content.into(), _state: PhantomData }
     }
 
-    pub fn edit(&mut self, new_content: impl Into<String>) {
-        self.content = new_content.into();
-    }
-
-    // Moving transition: consumes Post<Draft> and returns Post<UnderReview>
+    // Consumes Post<Draft> by value so it cannot be reused after transition
     pub fn submit_for_review(self) -> Post<UnderReview> {
-        Post {
-            title: self.title,
-            content: self.content,
-            _state: PhantomData,
-        }
+        Post { title: self.title, content: self.content, _state: PhantomData }
     }
 }
 
 impl Post<UnderReview> {
     pub fn approve(self) -> Post<Published> {
-        Post {
-            title: self.title,
-            content: self.content,
-            _state: PhantomData,
-        }
+        Post { title: self.title, content: self.content, _state: PhantomData }
     }
-
-    pub fn reject(self) -> Post<Draft> {
-        Post {
-            title: self.title,
-            content: self.content,
-            _state: PhantomData,
-        }
-    }
+    // ... reject(self) -> Post<Draft>
 }
 
 impl Post<Published> {
-    pub fn content(&self) -> &str {
-        &self.content
-    }
-
-    pub fn render(&self) -> String {
-        format!("{}: {}", self.title, self.content)
-    }
-
-    pub fn archive(self) -> Post<Archived> {
-        Post {
-            title: self.title,
-            content: self.content,
-            _state: PhantomData,
-        }
-    }
+    pub fn render(&self) -> String { format!("{}: {}", self.title, self.content) }
+    // ... archive(self) -> Post<Archived>
 }
 ```
 
@@ -130,36 +94,27 @@ In Rust, **Resource Acquisition Is Initialization (RAII)** is guaranteed by the 
 
 ### Implementation
 
+> Source: [`rust/src/patterns/idiomatic/raii_guard.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/idiomatic/raii_guard.rs)
+
 ```rust
 pub struct TransactionGuard<'a> {
     tx_id: String,
     committed: bool,
-    operations: Vec<String>,
     journal: &'a mut Vec<String>,
 }
 
 impl<'a> TransactionGuard<'a> {
     pub fn begin(tx_id: impl Into<String>, journal: &'a mut Vec<String>) -> Self {
         let id = tx_id.into();
-        journal.push(format!("BEGIN {}", id));
-        Self {
-            tx_id: id,
-            committed: false,
-            operations: Vec::new(),
-            journal,
-        }
-    }
-
-    pub fn record(&mut self, op: impl Into<String>) {
-        let op_str = op.into();
-        self.operations.push(op_str.clone());
-        self.journal.push(format!("EXEC {}: {}", self.tx_id, op_str));
+        journal.push(format!("BEGIN {id}"));
+        Self { tx_id: id, committed: false, journal }
     }
 
     pub fn commit(mut self) {
         self.committed = true;
         self.journal.push(format!("COMMIT {}", self.tx_id));
     }
+    // ... record(&mut self, op) in source
 }
 
 impl<'a> Drop for TransactionGuard<'a> {
@@ -193,6 +148,8 @@ Type aliases (e.g. `type UserId = u64; type OrderId = u64;`) in languages with s
 The **Newtype Pattern** wraps an existing type in a single-field tuple struct (`struct UserId(pub u64);`), creating a distinct nominal type with zero runtime overhead.
 
 ### Implementation
+
+> Source: [`rust/src/patterns/idiomatic/newtype.rs`](https://github.com/sylhare/DesignPattern/blob/master/rust/src/patterns/idiomatic/newtype.rs)
 
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -232,3 +189,10 @@ impl Email {
 
 #### When NOT to Use
 - Simple internal variables or temporary scratchpad calculations where wrapping primitive values produces unnecessary dereference ceremony (`val.0`).
+
+---
+
+## Further Reading & References
+
+- **The Rust Book**: [Encoding States and Behavior as Types](https://doc.rust-lang.org/book/ch18-03-oo-design-patterns.html#encoding-states-and-behavior-as-types) and [Running Code on Cleanup with the `Drop` Trait](https://doc.rust-lang.org/book/ch15-03-drop.html).
+- **Rust Design Patterns**: [RAII with Guards](https://rust-unofficial.github.io/patterns/patterns/behavioural/RAII.html) and [Newtype Idiom](https://rust-unofficial.github.io/patterns/patterns/behavioural/newtype.html).
