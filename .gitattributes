@@ -1,17 +1,33 @@
 # Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
 
-# Custom for Visual Studio
-*.cs     diff=csharp
+# Explicit text files
+*.java text diff=java
+*.kt text
+*.kts text
+*.go text
+*.rs text diff=rust
+*.py text diff=python
+*.ts text
+*.tsx text
+*.js text
+*.jsx text
+*.json text
+*.toml text
+*.yaml text
+*.yml text
+*.md text
+*.sh text eol=lf
+Makefile text eol=lf
 
-# Standard to msysgit
-*.doc	 diff=astextplain
-*.DOC	 diff=astextplain
-*.docx diff=astextplain
-*.DOCX diff=astextplain
-*.dot  diff=astextplain
-*.DOT  diff=astextplain
-*.pdf  diff=astextplain
-*.PDF	 diff=astextplain
-*.rtf	 diff=astextplain
-*.RTF	 diff=astextplain
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.jar binary
+*.class binary
+*.zip binary
+*.tar.gz binary

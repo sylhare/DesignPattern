@@ -1,0 +1,132 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, v2]
+  pull_request:
+    branches: [main, master, v2]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/typescript/package-lock.json
+      - name: Install dependencies
+        run: npm --prefix examples/typescript ci
+      - name: Typecheck
+        run: npm --prefix examples/typescript run typecheck
+      - name: Build
+        run: npm --prefix examples/typescript run build
+      - name: Test
+        run: npm --prefix examples/typescript test
+
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          enable-cache: true
+      - name: Setup Python
+        run: uv python install 3.12
+      - name: Lint with Ruff
+        run: uvx ruff check examples/python
+      - name: Run Pytest
+        run: uv run --directory examples/python --frozen pytest
+
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+          cache-dependency-path: examples/go/go.sum
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l examples/go/)
+          if [ -n "$unformatted" ]; then
+            echo "Unformatted Go files:"
+            echo "$unformatted"
+            exit 1
+          fi
+      - name: Vet
+        run: go -C examples/go vet ./...
+      - name: Build
+        run: go -C examples/go build ./...
+      - name: Run Go Tests
+        run: go -C examples/go test -race -v ./...
+
+  rust:
+    name: Rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: examples/rust
+      - name: Check formatting
+        run: cargo fmt --manifest-path examples/rust/Cargo.toml --check
+      - name: Lint with Clippy
+        run: cargo clippy --manifest-path examples/rust/Cargo.toml --all-targets -- -D warnings
+      - name: Run Cargo Tests
+        run: cargo test --manifest-path examples/rust/Cargo.toml --verbose
+
+  jvm:
+    name: Java & Kotlin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: 21
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build & Test Java
+        run: ./examples/java/gradlew -p examples/java check
+      - name: Build & Test Kotlin
+        run: ./examples/kotlin/gradlew -p examples/kotlin check
+
+  docs:
+    name: Documentation Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - name: Install dependencies
+        run: npm --prefix docs ci
+      - name: Typecheck
+        run: npm --prefix docs run typecheck
+      - name: Build Docusaurus
+        run: npm --prefix docs run build
