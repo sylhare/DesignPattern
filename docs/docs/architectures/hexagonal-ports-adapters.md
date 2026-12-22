@@ -93,10 +93,147 @@ flowchart LR
 
 Adapters depend on Ports; Ports define domain needs; Domain Core depends on nothing external.
 
-```mermaid
-flowchart RL
-    Adapters["Adapters (Outer Ring)"] --> Ports["Ports (Boundary)"]
-    Ports --> Domain["Domain Core (Inner Kernel)"]
+```escalidraw
+{
+  "elements": [
+    {
+      "id": "hex_banner",
+      "type": "rectangle",
+      "x": 20,
+      "y": 20,
+      "width": 700,
+      "height": 45,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#fff3bf",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "hex_banner_text",
+      "type": "text",
+      "x": 20,
+      "y": 32,
+      "width": 700,
+      "height": 25,
+      "text": "Dependencies Point Strictly Inward",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "hex_adapters",
+      "type": "rectangle",
+      "x": 20,
+      "y": 85,
+      "width": 200,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#f1f3f5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "hex_adapters_text",
+      "type": "text",
+      "x": 20,
+      "y": 100,
+      "width": 200,
+      "height": 40,
+      "text": "Adapters\n(Outer Ring)",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "hex_arr_1",
+      "type": "arrow",
+      "x": 220,
+      "y": 120,
+      "width": 50,
+      "height": 0,
+      "points": [[0, 0], [50, 0]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "hex_ports",
+      "type": "rectangle",
+      "x": 270,
+      "y": 85,
+      "width": 200,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#d0ebff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "hex_ports_text",
+      "type": "text",
+      "x": 270,
+      "y": 100,
+      "width": 200,
+      "height": 40,
+      "text": "Ports\n(Boundary Interfaces)",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "hex_arr_2",
+      "type": "arrow",
+      "x": 470,
+      "y": 120,
+      "width": 50,
+      "height": 0,
+      "points": [[0, 0], [50, 0]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "hex_domain",
+      "type": "rectangle",
+      "x": 520,
+      "y": 85,
+      "width": 200,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "hex_domain_text",
+      "type": "text",
+      "x": 520,
+      "y": 100,
+      "width": 200,
+      "height": 40,
+      "text": "Domain Core\n(Inner Kernel)",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    }
+  ]
+}
 ```
 
 

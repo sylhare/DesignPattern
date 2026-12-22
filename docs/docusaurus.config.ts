@@ -1,6 +1,8 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import {remarkEscalidraw} from '@sylhare/docusaurus-plugin-escalidraw';
+import rehypeRaw from 'rehype-raw';
 
 const config: Config = {
   title: 'Design Patterns Reference',
@@ -21,6 +23,7 @@ const config: Config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
+  plugins: ['@sylhare/docusaurus-plugin-escalidraw'],
 
   presets: [
     [
@@ -29,6 +32,21 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/sylhare/DesignPattern/tree/master/docs/',
+          beforeDefaultRemarkPlugins: [remarkEscalidraw],
+          rehypePlugins: [
+            [
+              rehypeRaw,
+              {
+                passThrough: [
+                  'mdxjsEsm',
+                  'mdxJsxFlowElement',
+                  'mdxJsxTextElement',
+                  'mdxTextExpression',
+                  'mdxFlowExpression',
+                ],
+              },
+            ],
+          ],
         },
         blog: false,
         theme: {

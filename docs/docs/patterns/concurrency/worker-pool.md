@@ -38,17 +38,277 @@ The Worker Pool pattern solves this by:
 
 ## Structural Diagram
 
-```mermaid
-flowchart TD
-    Client[Client / Producer] -->|submit task| Queue[(Work Queue)]
-    Queue --> Worker1[Worker 1]
-    Queue --> Worker2[Worker 2]
-    Queue --> Worker3[Worker 3]
-    Queue --> WorkerN[Worker N]
-    Worker1 --> Results[(Results Channel)]
-    Worker2 --> Results
-    Worker3 --> Results
-    WorkerN --> Results
+```escalidraw
+{
+  "elements": [
+    {
+      "id": "wp_client",
+      "type": "rectangle",
+      "x": 20,
+      "y": 110,
+      "width": 160,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e3fafc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "wp_client_text",
+      "type": "text",
+      "x": 20,
+      "y": 130,
+      "width": 160,
+      "height": 30,
+      "text": "Client / Producer",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "wp_arr_submit",
+      "type": "arrow",
+      "x": 180,
+      "y": 145,
+      "width": 120,
+      "height": 0,
+      "points": [[0, 0], [120, 0]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "wp_arr_submit_text",
+      "type": "text",
+      "x": 180,
+      "y": 118,
+      "width": 120,
+      "height": 20,
+      "text": "submit task",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "wp_queue",
+      "type": "rectangle",
+      "x": 300,
+      "y": 110,
+      "width": 150,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#fff3bf",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "wp_queue_text",
+      "type": "text",
+      "x": 300,
+      "y": 130,
+      "width": 150,
+      "height": 30,
+      "text": "Work Queue",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "wp_arr_w1",
+      "type": "arrow",
+      "x": 450,
+      "y": 125,
+      "width": 110,
+      "height": 75,
+      "points": [[0, 0], [110, -75]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "wp_arr_w2",
+      "type": "arrow",
+      "x": 450,
+      "y": 145,
+      "width": 110,
+      "height": 0,
+      "points": [[0, 0], [110, 0]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "wp_arr_w3",
+      "type": "arrow",
+      "x": 450,
+      "y": 165,
+      "width": 110,
+      "height": 75,
+      "points": [[0, 0], [110, 75]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "wp_worker1",
+      "type": "rectangle",
+      "x": 560,
+      "y": 20,
+      "width": 130,
+      "height": 60,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "wp_worker1_text",
+      "type": "text",
+      "x": 560,
+      "y": 35,
+      "width": 130,
+      "height": 30,
+      "text": "Worker 1",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "wp_worker2",
+      "type": "rectangle",
+      "x": 560,
+      "y": 115,
+      "width": 130,
+      "height": 60,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "wp_worker2_text",
+      "type": "text",
+      "x": 560,
+      "y": 130,
+      "width": 130,
+      "height": 30,
+      "text": "Worker 2",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "wp_worker3",
+      "type": "rectangle",
+      "x": 560,
+      "y": 210,
+      "width": 130,
+      "height": 60,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "wp_worker3_text",
+      "type": "text",
+      "x": 560,
+      "y": 225,
+      "width": 130,
+      "height": 30,
+      "text": "Worker 3",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "wp_arr_res1",
+      "type": "arrow",
+      "x": 690,
+      "y": 50,
+      "width": 110,
+      "height": 75,
+      "points": [[0, 0], [110, 75]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "wp_arr_res2",
+      "type": "arrow",
+      "x": 690,
+      "y": 145,
+      "width": 110,
+      "height": 0,
+      "points": [[0, 0], [110, 0]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "wp_arr_res3",
+      "type": "arrow",
+      "x": 690,
+      "y": 240,
+      "width": 110,
+      "height": 75,
+      "points": [[0, 0], [110, -75]],
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "wp_results",
+      "type": "rectangle",
+      "x": 800,
+      "y": 110,
+      "width": 160,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "wp_results_text",
+      "type": "text",
+      "x": 800,
+      "y": 130,
+      "width": 160,
+      "height": 30,
+      "text": "Results Channel",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    }
+  ]
+}
 ```
 
 

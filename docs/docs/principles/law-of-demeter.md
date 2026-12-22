@@ -16,17 +16,310 @@ deeply into collaborator internals.
 
 > *"Each unit should have only limited knowledge about other units: only units 'closely' related to the current unit. Talk only to your immediate friends; don't talk to strangers."*
 
-```mermaid
-flowchart TD
-    subgraph Allowed ["Allowed Direct Friends"]
-        M[Current Method / Object] --> This[this / self]
-        M --> Param[Method Parameters]
-        M --> Created[Objects instantiated locally]
-        M --> Fields[Direct fields / instance variables]
-    end
-    subgraph Forbidden ["Forbidden Strangers"]
-        M -.->|Train Wreck| Stranger["Stranger (a.getB().getC().doWork())"]
-    end
+```escalidraw
+{
+  "elements": [
+    {
+      "id": "lod_source",
+      "type": "rectangle",
+      "x": 310,
+      "y": 140,
+      "width": 220,
+      "height": 65,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e3fafc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "lod_source_text",
+      "type": "text",
+      "x": 310,
+      "y": 155,
+      "width": 220,
+      "height": 35,
+      "text": "Current Method / Object",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "lod_this",
+      "type": "rectangle",
+      "x": 20,
+      "y": 30,
+      "width": 180,
+      "height": 55,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "lod_this_text",
+      "type": "text",
+      "x": 20,
+      "y": 42,
+      "width": 180,
+      "height": 30,
+      "text": "this / self",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "lod_arr_this",
+      "type": "arrow",
+      "x": 310,
+      "y": 150,
+      "width": 110,
+      "height": 75,
+      "points": [[0, 0], [-110, -75]],
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "lod_label_this",
+      "type": "text",
+      "x": 215,
+      "y": 90,
+      "width": 60,
+      "height": 20,
+      "text": "Allowed",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2b8a3e"
+    },
+    {
+      "id": "lod_param",
+      "type": "rectangle",
+      "x": 20,
+      "y": 230,
+      "width": 180,
+      "height": 55,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "lod_param_text",
+      "type": "text",
+      "x": 20,
+      "y": 242,
+      "width": 180,
+      "height": 30,
+      "text": "Method Parameters",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "lod_arr_param",
+      "type": "arrow",
+      "x": 310,
+      "y": 195,
+      "width": 110,
+      "height": 50,
+      "points": [[0, 0], [-110, 50]],
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "lod_label_param",
+      "type": "text",
+      "x": 215,
+      "y": 200,
+      "width": 60,
+      "height": 20,
+      "text": "Allowed",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2b8a3e"
+    },
+    {
+      "id": "lod_created",
+      "type": "rectangle",
+      "x": 640,
+      "y": 30,
+      "width": 200,
+      "height": 55,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "lod_created_text",
+      "type": "text",
+      "x": 640,
+      "y": 42,
+      "width": 200,
+      "height": 30,
+      "text": "Objects Created Locally",
+      "fontSize": 15,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "lod_arr_created",
+      "type": "arrow",
+      "x": 530,
+      "y": 150,
+      "width": 110,
+      "height": 75,
+      "points": [[0, 0], [110, -75]],
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "lod_label_created",
+      "type": "text",
+      "x": 565,
+      "y": 90,
+      "width": 60,
+      "height": 20,
+      "text": "Allowed",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2b8a3e"
+    },
+    {
+      "id": "lod_fields",
+      "type": "rectangle",
+      "x": 640,
+      "y": 230,
+      "width": 200,
+      "height": 55,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "lod_fields_text",
+      "type": "text",
+      "x": 640,
+      "y": 242,
+      "width": 200,
+      "height": 30,
+      "text": "Direct Fields / Collaborators",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "lod_arr_fields",
+      "type": "arrow",
+      "x": 530,
+      "y": 195,
+      "width": 110,
+      "height": 50,
+      "points": [[0, 0], [110, 50]],
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "lod_label_fields",
+      "type": "text",
+      "x": 565,
+      "y": 200,
+      "width": 60,
+      "height": 20,
+      "text": "Allowed",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2b8a3e"
+    },
+    {
+      "id": "lod_stranger",
+      "type": "rectangle",
+      "x": 240,
+      "y": 350,
+      "width": 360,
+      "height": 55,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffe3e3",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "lod_stranger_text",
+      "type": "text",
+      "x": 240,
+      "y": 362,
+      "width": 360,
+      "height": 30,
+      "text": "Stranger: a.getB().getC().doWork()",
+      "fontSize": 15,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "lod_arr_stranger",
+      "type": "arrow",
+      "x": 420,
+      "y": 205,
+      "width": 0,
+      "height": 145,
+      "points": [[0, 0], [0, 145]],
+      "strokeColor": "#e03131",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "lod_label_stranger",
+      "type": "text",
+      "x": 435,
+      "y": 268,
+      "width": 190,
+      "height": 20,
+      "text": "FORBIDDEN (Train Wreck)",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "middle",
+      "strokeColor": "#e03131"
+    }
+  ]
+}
 ```
 
 

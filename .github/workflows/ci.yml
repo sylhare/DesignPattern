@@ -116,6 +116,9 @@ jobs:
   docs:
     name: Documentation Build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node.js
@@ -126,6 +129,8 @@ jobs:
           cache-dependency-path: docs/package-lock.json
       - name: Install dependencies
         run: npm --prefix docs ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Typecheck
         run: npm --prefix docs run typecheck
       - name: Build Docusaurus
