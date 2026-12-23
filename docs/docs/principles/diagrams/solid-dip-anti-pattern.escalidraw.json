@@ -1,0 +1,86 @@
+{
+  "elements": [
+    {
+      "id": "dip_anti_service",
+      "type": "rectangle",
+      "x": 20,
+      "y": 20,
+      "width": 170,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#e3fafc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "dip_anti_service_text",
+      "type": "text",
+      "x": 20,
+      "y": 35,
+      "width": 170,
+      "height": 40,
+      "text": "OrderService\n(High-Level)",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "id": "dip_anti_arrow",
+      "type": "arrow",
+      "x": 190,
+      "y": 55,
+      "width": 130,
+      "height": 0,
+      "points": [[0, 0], [130, 0]],
+      "strokeColor": "#e03131",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "dip_anti_arrow_text",
+      "type": "text",
+      "x": 190,
+      "y": 28,
+      "width": 130,
+      "height": 20,
+      "text": "Direct Coupling",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#e03131"
+    },
+    {
+      "id": "dip_anti_driver",
+      "type": "rectangle",
+      "x": 320,
+      "y": 20,
+      "width": 170,
+      "height": 70,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#ffe3e3",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "dip_anti_driver_text",
+      "type": "text",
+      "x": 320,
+      "y": 35,
+      "width": 170,
+      "height": 40,
+      "text": "MySQLDriver\n(Low-Level Concrete)",
+      "fontSize": 16,
+      "fontFamily": 1,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#1e1e1e"
+    }
+  ]
+}
